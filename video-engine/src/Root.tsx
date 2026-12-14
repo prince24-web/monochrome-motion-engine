@@ -24,6 +24,12 @@ import openingDemoRaw from './data/opening-demo.json';
 import smartBrokeRaw from './data/smart-people-broke.json';
 import sunkCostRaw from './data/sunk-cost-trap.json';
 import visibilityRaw from './data/visibility-paradox.json';
+import rwaParityRaw from './data/rwa-parity-demo.json';
+import {
+  getRwaParityTotalFrames,
+  RwaParityComposition,
+  RwaParityStoryboard,
+} from './RwaParityComposition';
 import {
   DopamineComposition,
   DopamineStoryboard,
@@ -86,6 +92,7 @@ const environmentWillpower = environmentRaw as EnvironmentStoryboard;
 const visibilityParadox = visibilityRaw as VisibilityStoryboard;
 const sunkCostTrap = sunkCostRaw as SunkCostStoryboard;
 const onePercentSignal = onePercentSignalRaw as SignalStoryboard;
+const rwaParityDemo = rwaParityRaw as RwaParityStoryboard;
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -242,6 +249,17 @@ export const RemotionRoot: React.FC = () => {
         height={onePercentSignal.height}
         defaultProps={{
           storyboard: onePercentSignal,
+        }}
+      />
+      <Composition
+        id="RwaParityDemo"
+        component={RwaParityComposition}
+        durationInFrames={getRwaParityTotalFrames(rwaParityDemo)}
+        fps={rwaParityDemo.fps}
+        width={rwaParityDemo.width}
+        height={rwaParityDemo.height}
+        defaultProps={{
+          storyboard: rwaParityDemo,
         }}
       />
     </>

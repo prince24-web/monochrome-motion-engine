@@ -1,0 +1,57 @@
+﻿{
+    "title":  "RWA Parity — Long Tail Solana Hackathon Demo",
+    "fps":  60,
+    "width":  1920,
+    "height":  1080,
+    "audioFile":  "audio/rwa-parity-demo.wav",
+    "scenes":  [
+                   {
+                       "id":  "scene-1-wall-street-gap",
+                       "type":  "wall-street-gap",
+                       "durationSec":  16.15,
+                       "narration":  "Wall Street closes at 4 PM Eastern and all weekend. Solana DEXes never close. Tokenized stocks like NVIDIA, Tesla, QQQ, and Gold trade onchain twenty-four seven — and when traditional markets go dark, thin Solana pools routinely split one to ten percent away from global reference prices."
+                   },
+                   {
+                       "id":  "scene-2-slippage-trap",
+                       "type":  "slippage-trap",
+                       "durationSec":  16.84,
+                       "narration":  "Spot a one-point-five percent spread and it looks like free arbitrage. Until you size the trade and DEX price impact plus pool fees eat two percent. Worse, the same stock trades across multiple Solana issuers with wildly different liquidity — one pool holds millions, another holds sixteen hundred dollars."
+                   },
+                   {
+                       "id":  "scene-3-meet-rwa-parity",
+                       "type":  "meet-rwa-parity",
+                       "durationSec":  11.34,
+                       "narration":  "Meet RWA Parity. Powered by CoinGecko\u0027s dedicated RWA and Solana Onchain APIs, it discovers live dislocations, proves whether they historically snap back, and calculates your true net edge after real Solana swap slippage."
+                   },
+                   {
+                       "id":  "scene-4-live-parity-board",
+                       "type":  "app-parity-board",
+                       "durationSec":  16.5,
+                       "narration":  "At the top, the US Market Clock tracks NYSE sessions and gap risk in real time. Below it, the Parity Board dynamically monitors nineteen Solana RWAs across forty-plus issuer tokens — over thirty million dollars in Solana DEX liquidity — ranked by widest spread, with zero hardcoded mocks."
+                   },
+                   {
+                       "id":  "scene-5-dislocation-inspector",
+                       "type":  "app-dislocation-inspector",
+                       "durationSec":  16.5,
+                       "narration":  "Click NVIDIA and you immediately see cross-issuer parity across xStocks, Backpack, and Ondo — automatically flagging thin pools. We align one hundred sixty-eight hourly Solana DEX candles against CoinGecko\u0027s global reference price to compute the seven-day Z-score, empirical twenty-four-hour mean-reversion rate, and interactive spread and price overlay charts."
+                   },
+                   {
+                       "id":  "scene-6-true-net-edge",
+                       "type":  "app-true-net-edge",
+                       "durationSec":  19.93,
+                       "narration":  "Here is where risk is actually handled. Enter any USDC trade size and RWA Parity routes live mainnet quotes through Raydium, with Jupiter fallback. It subtracts real price impact, pool fees, and Solana gas to give a clear verdict — and sweeps four trade sizes to solve the exact Max Profitable Size before slippage wipes out the spread."
+                   },
+                   {
+                       "id":  "scene-7-dryrun-paper-desk",
+                       "type":  "app-dryrun-paper-desk",
+                       "durationSec":  18.9,
+                       "narration":  "Hit Dry-Run on Mainnet to verify the live Solana slot, Token-2022 mint program, active pool state, and priority fee for zero lamports spent. Or open a risk-free paper trade on our ten-thousand-dollar virtual desk to track live spread convergence — and connect Phantom or Solflare to scan any mainnet wallet\u0027s SPL and Token-2022 RWA holdings."
+                   },
+                   {
+                       "id":  "scene-8-rwa-parity-finale",
+                       "type":  "rwa-parity-finale",
+                       "durationSec":  9.63,
+                       "narration":  "RWA Parity brings institutional pricing, seven-day reversion math, and slippage-aware execution to Solana\u0027s long tail of tokenized real-world assets. Live now at rwa-parity-delta.vercel.app — powered by CoinGecko API."
+                   }
+               ]
+}
