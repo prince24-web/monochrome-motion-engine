@@ -20,5 +20,44 @@
     "caption": "OpenAI, Stripe, and Shopify Launch Agentic Commerce Protocol",
     "sourceId": "s8",
     "sourceUrl": "https://content.fortune.com/img-assets/wp-content/uploads/2019/04/fortune-logo-1600x900-black.jpg?resize=1200,600"
+  },
+  {
+    "path": "/assets/patrick-collison-28cropped-29-jpg-c5fc05.jpg",
+    "width": 1399,
+    "height": 1867,
+    "kind": "image",
+    "subject": null,
+    "caption": null,
+    "sourceId": null,
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Patrick_Collison_%28cropped%29.jpg?utm_source=commons.wikimedia.org"
+  },
+  {
+    "path": "/assets/tnw-usa-2014-2816083597180-29-jpg-cc6819.jpg",
+    "width": 3200,
+    "height": 2133,
+    "kind": "image",
+    "subject": null,
+    "caption": null,
+    "sourceId": null,
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/TNW_USA_2014_%2816083597180%29.jpg?utm_source=commons.wikimedia.org"
+  },
+  {
+    "path": "/assets/article-paulgraham-com-eac3af.png",
+    "width": 2560,
+    "height": 1800,
+    "kind": "article",
+    "subject": null,
+    "caption": "Collison installation",
+    "sourceId": "s4",
+    "sourceUrl": "https://paulgraham.com/ds.html",
+    "headline": "Do Things that Don't Scale",
+    "highlight": [
+      {
+        "x": 218,
+        "y": 1320,
+        "w": 253,
+        "h": 32
+      }
+    ]
   }
 ]
