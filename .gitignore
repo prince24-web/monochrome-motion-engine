@@ -2,9 +2,15 @@
 .env.*
 node_modules/
 video-engine/node_modules/
+kinetic-skill/node_modules/
 __pycache__/
 out/
 video-engine/out/
 dist/
 video-engine/public/audio/.cache/
 video-engine/.audio-backups/
+kinetic/projects/*/clips/
+kinetic/projects/*/video/audio/*.wav
+kinetic/projects/*/video/renders/
+kinetic/projects/*/*.mp4
+voice-auditions/

@@ -1,0 +1,22 @@
+{
+  "name": "kinetic",
+  "description": "Make narrated motion-graphics videos (YouTube video essays and shorts) in Claude Code: research, script, voice, Canvas motion design with sound effects, seamless joins and export. Free and open source; bring your own ElevenLabs key for narration.",
+  "version": "2.1.6",
+  "author": {
+    "name": "Kinetic"
+  },
+  "homepage": "https://github.com/kineticvideo/kinetic-skill",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "motion graphics",
+    "youtube",
+    "video essay",
+    "shorts",
+    "explainer",
+    "animation",
+    "narration",
+    "canvas"
+  ],
+  "repository": "https://github.com/kineticvideo/kinetic-skill"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "stripe",
+  "title": "How Stripe Quietly Took Over Internet Payments",
+  "format": "horizontal",
+  "voice": {
+    "gemini": "Orus"
+  },
+  "style": {
+    "colors": {
+      "background": "#F8F9FB",
+      "text": "#111318",
+      "accent": "#5B4BFF",
+      "secondary": "#E11D48"
+    },
+    "font": "Inter",
+    "vibe": "energetic",
+    "sound": "subtle",
+    "notes": "Light-mode adaptation of BetterWay's minimalist vector and UI motion-graphics style: soft alabaster paper canvas (#F8F9FB) with subtle light dot/grid texture, crisp white floating cards (#FFFFFF) with hairline #E5E7EB borders and soft elevation shadows, deep ink typography (#111318), electric indigo (#5B4BFF) primary highlights and active states, crimson (#E11D48) for drops/errors/losses, and emerald (#10B981) for growth/revenue metrics."
+  }
+}

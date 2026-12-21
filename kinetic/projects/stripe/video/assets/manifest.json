@@ -1,0 +1,24 @@
+[
+  {
+    "path": "/assets/article-stripe-com-dd98e2.png",
+    "width": 2560,
+    "height": 1800,
+    "kind": "article",
+    "subject": null,
+    "caption": "1.9 trillion",
+    "sourceId": "s1",
+    "sourceUrl": "https://stripe.com/annual-letter/2025",
+    "headline": "Page not found",
+    "highlight": []
+  },
+  {
+    "path": "/assets/stripe-logo-eb698f.jpg",
+    "width": 1200,
+    "height": 600,
+    "kind": "logo",
+    "subject": "Stripe logo",
+    "caption": "OpenAI, Stripe, and Shopify Launch Agentic Commerce Protocol",
+    "sourceId": "s8",
+    "sourceUrl": "https://content.fortune.com/img-assets/wp-content/uploads/2019/04/fortune-logo-1600x900-black.jpg?resize=1200,600"
+  }
+]

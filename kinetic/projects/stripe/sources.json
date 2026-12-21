@@ -1,0 +1,66 @@
+[
+  {
+    "id": "s1",
+    "title": "Stripe 2025 Annual Letter",
+    "publisher": "Stripe",
+    "date": "2026-02-24",
+    "url": "https://stripe.com/annual-letter/2025",
+    "notes": "Stripe processed $1.9 trillion in total payment volume in 2025, up 34% year over year and roughly 1.6% of global GDP. Stripe remained robustly profitable. Powers roughly 90% of the Dow Jones and 80% of the Nasdaq 100. Revenue and Finance Automation suite (Billing, Invoicing, Tax) tracking toward a $1 billion annual run rate."
+  },
+  {
+    "id": "s2",
+    "title": "Stripe 2024 Annual Letter",
+    "publisher": "Stripe",
+    "date": "2025-02-27",
+    "url": "https://stripe.com/annual-letter/2024",
+    "notes": "Stripe processed $1.4 trillion in total payment volume in 2024, up 38% year over year and around 1.3% of global GDP. Stripe announced it was fully profitable in 2024 and expects to remain profitable going forward. Powers 78% of the Forbes AI 50."
+  },
+  {
+    "id": "s3",
+    "title": "Stripe Tender Offer at $159 Billion Valuation",
+    "publisher": "Stripe Newsroom",
+    "date": "2026-02-24",
+    "url": "https://stripe.com/newsroom",
+    "notes": "In February 2026, Stripe closed an employee tender offer backed by Thrive Capital, Coatue, and Andreessen Horowitz alongside corporate share repurchases, valuing the company at $159 billion, up from $91.5 billion in February 2025."
+  },
+  {
+    "id": "s4",
+    "title": "Do Things That Don't Scale",
+    "publisher": "Paul Graham",
+    "date": "2013-07-01",
+    "url": "https://paulgraham.com/ds.html",
+    "notes": "Paul Graham coined the term 'Collison installation' describing how Patrick and John Collison physically took fellow Y Combinator founders' laptops and integrated Stripe on the spot instead of waiting for them to sign up."
+  },
+  {
+    "id": "s5",
+    "title": "Stripe (company) — History and Funding",
+    "publisher": "Wikipedia",
+    "date": "2026-02-01",
+    "url": "https://en.wikipedia.org/wiki/Stripe,_Inc.",
+    "notes": "Founded by Irish brothers Patrick and John Collison (Patrick attended MIT, John attended Harvard) after selling their earlier startup Auctomatic for $5 million. Started as /dev/payments in 2009-2010, went through Y Combinator, and raised a $2 million seed round in early 2011 from Peter Thiel, Elon Musk, Sequoia Capital, Andreessen Horowitz, and SV Angel. Reached $95 billion valuation in March 2021 ($600M round), laid off 14% of staff in November 2022, and raised $6.5 billion at a $50 billion valuation in March 2023."
+  },
+  {
+    "id": "s6",
+    "title": "Stripe Completes $1.1 Billion Acquisition of Bridge",
+    "publisher": "Stripe / Fintech News",
+    "date": "2025-02-04",
+    "url": "https://stripe.com/blog",
+    "notes": "Stripe acquired stablecoin orchestration platform Bridge for $1.1 billion in February 2025, its largest acquisition ever. Bridge lets businesses accept, store, convert, and issue stablecoins without managing blockchain complexity, with transaction volume quadrupling after the deal."
+  },
+  {
+    "id": "s7",
+    "title": "Stripe Pricing and Product Suite (Payments, Connect, Billing, Radar)",
+    "publisher": "Stripe",
+    "date": "2026-01-15",
+    "url": "https://stripe.com/pricing",
+    "notes": "Standard US online card processing is 2.9% plus 30 cents per successful charge. Most of that goes to card networks (Visa, Mastercard) and issuing banks as interchange fees, leaving Stripe a small net take rate. Higher-margin software layers include Stripe Connect (marketplaces/platforms), Stripe Billing (subscriptions and usage-based billing, ~0.7% fee), and Stripe Radar (machine learning fraud detection)."
+  },
+  {
+    "id": "s8",
+    "title": "OpenAI, Stripe, and Shopify Launch Agentic Commerce Protocol",
+    "publisher": "Fortune",
+    "date": "2025-09-29",
+    "url": "https://fortune.com/tag/stripe/",
+    "notes": "OpenAI and Stripe co-developed the Agentic Commerce Protocol (ACP) to enable instant in-chat checkout inside ChatGPT, connecting to Shopify merchants and Etsy sellers. Stripe powers major AI leaders including OpenAI and Anthropic, though mega-scale platforms like OpenAI also route across multiple processors such as Adyen."
+  }
+]

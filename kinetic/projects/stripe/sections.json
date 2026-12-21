@@ -1,0 +1,236 @@
+[
+  {
+    "id": "sec01",
+    "index": 0,
+    "segmentIds": [
+      "b01"
+    ],
+    "start": 0,
+    "end": 30.906,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Three sleek light-mode checkout cards (ChatGPT Plus, ride-share, online store) peel back to reveal Stripe's hidden payment layer underneath, expanding into a $1.9T global GDP ring and a $159B valuation bar towering over PayPal and major banks.",
+      "opensWith": "Clean alabaster paper grid with three floating white checkout cards animating a payment confirmation checkmark.",
+      "endsOn": "The $159B Stripe valuation pillar settles right-of-center while a clean checkout button outline slides in from the left."
+    },
+    "summary": "The opening section establishes the video's light-mode editorial aesthetic: a crisp alabaster paper canvas with a subtle architectural dot grid, floating white UI cards with hairline borders and soft shadows, deep ink typography, emerald confirmation accents, and electric indigo highlights. Three everyday checkout cards—ChatGPT Plus, a city ride-share, and an online store—snap in with green confirmation checkmarks before peeling upward to reveal a hidden payment infrastructure slab underneath, where electric indigo packets converge onto the Stripe wordmark. That reveal expands smoothly into a circular data ring counting up to .9 trillion in 2025 payment volume before shifting left to isolate Stripe's 1.6 percent slice of global GDP beside a floating breakdown card. The ring then gives way to a valuation chart where Stripe's electric indigo pillar surges from its .5 billion baseline to  billion, towering over PayPal and major traditional banks. In the final beat, the comparison bars clear away while Stripe's  billion pillar stays anchored on the right and a clean, unbranded checkout button outline slides in from the left to carry directly into the next section."
+  },
+  {
+    "id": "sec02",
+    "index": 1,
+    "segmentIds": [
+      "b02"
+    ],
+    "start": 30.906,
+    "end": 62.022,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Split-screen checkout contrast: a loud yellow PayPal button hijacking a store page versus a clean white merchant checkout with Stripe silently pulsing underneath, widening into an 80% Nasdaq-100 logo matrix that rewinds on a timeline dial back to 2009.",
+      "opensWith": "The checkout button outline splits into a side-by-side comparison of PayPal's branded checkout versus a native merchant page.",
+      "endsOn": "A crisp horizontal timeline scrub zooms backward from 2026 to a bold 2009 marker."
+    }
+  },
+  {
+    "id": "sec03",
+    "index": 2,
+    "segmentIds": [
+      "b03"
+    ],
+    "start": 62.022,
+    "end": 91.058,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "An isometric obstacle course of 2009 payment friction: stacked bank application folders, a chattering fax-line waveform, Authorize.net gateway hops, and PCI compliance padlocks stretching across a 30-day calendar just to clear a single $10 charge.",
+      "opensWith": "The 2009 marker expands into a tangled bureaucratic flowchart of bank forms and gateway nodes.",
+      "endsOn": "A 30-day calendar grid locks around a stalled $10 invoice badge as two university pins drop onto a US East Coast outline."
+    }
+  },
+  {
+    "id": "sec04",
+    "index": 3,
+    "segmentIds": [
+      "b04"
+    ],
+    "start": 91.058,
+    "end": 132.254,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Portrait cards of Patrick (MIT) and John Collison (Harvard) link to their $5M Auctomatic sale badge, then glide onto a Berkeley street-walk path that transforms into a dark-ink terminal window typing '/dev/payments' against a gray suit-and-tie sales org chart.",
+      "opensWith": "Two East Coast pins expand into portrait cards of Patrick and John Collison with MIT and Harvard tags.",
+      "endsOn": "The '/dev/payments' terminal window zooms forward into a crisp code editor frame."
+    }
+  },
+  {
+    "id": "sec05",
+    "index": 4,
+    "segmentIds": [
+      "b05",
+      "b06"
+    ],
+    "start": 132.254,
+    "end": 183.611,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Seven clean syntax-highlighted lines of code snap into the editor while tangled banking/compliance wires collapse neatly beneath them; then a Y Combinator badge and $2M seed cap-table constellation light up Sequoia, Andreessen Horowitz, Peter Thiel, and Elon Musk.",
+      "opensWith": "The code editor frame opens with seven crisp lines of Stripe API code typing into place.",
+      "endsOn": "The YC orange square expands into a top-down desk view of a laptop opening."
+    }
+  },
+  {
+    "id": "sec06",
+    "index": 5,
+    "segmentIds": [
+      "b07",
+      "b08"
+    ],
+    "start": 183.611,
+    "end": 233.843,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Playful top-down laptop animation illustrating the 'Collison installation' alongside a real highlighted screenshot of Paul Graham's essay, contrasting legacy processors chasing giant retail chains while Stripe seeds hackathons and startup tutorials.",
+      "opensWith": "A sleek minimalist laptop opens center-screen as terminal commands rapidly install Stripe on the spot.",
+      "endsOn": "Small glowing startup nodes cluster along the bottom edge, ready to surge upward."
+    }
+  },
+  {
+    "id": "sec07",
+    "index": 6,
+    "segmentIds": [
+      "b09",
+      "b10"
+    ],
+    "start": 233.843,
+    "end": 288.96,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Compounding growth curves launch from those early startup nodes—Lyft, Instacart, DoorDash, Shopify—before morphing into a 50-tile Forbes AI 50 grid where 78% illuminate in electric indigo around OpenAI and Anthropic badges.",
+      "opensWith": "Small startup nodes rise into parallel volume ribbons labeled Lyft, Instacart, DoorDash, and Shopify.",
+      "endsOn": "An animated single-transaction card slides forward out of the AI grid for fee dissection."
+    }
+  },
+  {
+    "id": "sec08",
+    "index": 7,
+    "segmentIds": [
+      "b11",
+      "b12"
+    ],
+    "start": 288.96,
+    "end": 335.597,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "A $100 transaction bar slices cleanly into 2.9% + 30¢, peeling away the large Visa/Mastercard interchange share to reveal Stripe's thin net sliver, then showing enterprise multi-processor routing splitting traffic between Stripe and Adyen.",
+      "opensWith": "The single-transaction card expands into a horizontal $100 fee-breakdown bar.",
+      "endsOn": "Stripe's thin net-margin sliver rotates upright to become the base layer of an architectural software stack."
+    }
+  },
+  {
+    "id": "sec09",
+    "index": 8,
+    "segmentIds": [
+      "b13",
+      "b14"
+    ],
+    "start": 335.597,
+    "end": 384.376,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Layered isometric software blocks stack atop the payment rail—Connect splitting marketplace payouts, Billing metering AI usage, Radar scanning fraud in real time—summing to a $1B annual software run-rate counter.",
+      "opensWith": "The base payment rail locks at bottom-center as three crisp white isometric software layers drop onto it.",
+      "endsOn": "The $1B run-rate curve extends rightward into a full-screen valuation chart starting in 2021."
+    }
+  },
+  {
+    "id": "sec10",
+    "index": 9,
+    "segmentIds": [
+      "b15",
+      "b16"
+    ],
+    "start": 384.376,
+    "end": 421.172,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "A dramatic light-mode valuation rollercoaster chart surges to $95B in March 2021, then turns crimson through 2022 interest-rate hikes, a 14% workforce reduction grid, and the March 2023 drop to $50B.",
+      "opensWith": "The valuation line climbs steeply to a glowing $95B peak labeled March 2021.",
+      "endsOn": "The crimson curve bottoms out at $50B in March 2023, beginning to bend upward in indigo."
+    }
+  },
+  {
+    "id": "sec11",
+    "index": 10,
+    "segmentIds": [
+      "b17",
+      "b18"
+    ],
+    "start": 421.172,
+    "end": 459.453,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "The valuation curve rebounds past $1.4T volume, profitability, $91.5B, and $159B, framed beside a floating CNBC video window of John Collison and a real highlighted Stripe annual-letter card explaining why private tender offers beat an IPO.",
+      "opensWith": "The $50B trough rebounds sharply upward across 2024 profitability and 2025–2026 tender-offer milestones.",
+      "endsOn": "The $159B milestone splits into two forward-looking rails extending right across the canvas."
+    }
+  },
+  {
+    "id": "sec12",
+    "index": 11,
+    "segmentIds": [
+      "b19",
+      "b20"
+    ],
+    "start": 459.453,
+    "end": 494.524,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Side-by-side race diagram comparing a slow multi-hop international bank wire (3–5 days, FX fees) against a single-hop Bridge stablecoin transfer (minutes), anchored by the $1.1B acquisition card and a 4x volume multiplier.",
+      "opensWith": "The top forward rail opens onto a $1.1B Bridge acquisition card and a 1:1 USD-to-stablecoin coin graphic.",
+      "endsOn": "The fast stablecoin rail curves smoothly into a clean chat-prompt interface."
+    }
+  },
+  {
+    "id": "sec13",
+    "index": 12,
+    "segmentIds": [
+      "b21",
+      "b22"
+    ],
+    "start": 494.524,
+    "end": 539.667,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "A floating light-mode browser plays the real ChatGPT Instant Checkout video clip while an Agentic Commerce Protocol diagram links the AI prompt straight to Shopify and Etsy merchants, bypassing traditional Amazon and Google search bars.",
+      "opensWith": "The chat-prompt interface expands to reveal the live ChatGPT Instant Checkout demo clip in a crisp window.",
+      "endsOn": "The checkout confirmation pulse radiates outward into a calm architectural overview of all Stripe rails."
+    }
+  },
+  {
+    "id": "sec14",
+    "index": 13,
+    "segmentIds": [
+      "b23"
+    ],
+    "start": 539.667,
+    "end": 563.464,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Resolved closing visual: a clean architectural blueprint showing every layer Stripe quietly powers—software, marketplaces, stablecoins, and AI agents—converging around a $1.9T counter before settling into a blank, unbranded checkout button.",
+      "opensWith": "The radiating pulse settles into a unified four-rail architectural diagram feeding a central $1.9T counter.",
+      "endsOn": "All rails fade cleanly behind a single minimalist white 'Pay' button on the alabaster paper canvas."
+    }
+  }
+]

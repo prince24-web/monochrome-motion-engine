@@ -1,0 +1,77 @@
+name: Render Kinetic Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Kinetic project id (e.g. stripe)'
+        required: true
+        default: 'stripe'
+        type: string
+      sections:
+        description: 'Comma-separated section ids (e.g. sec01) or "all" to render every section and export'
+        required: true
+        default: 'sec01'
+        type: string
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'kinetic-skill/package-lock.json'
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Kinetic dependencies
+        working-directory: kinetic-skill
+        run: npm ci --omit=dev
+
+      - name: Install Playwright Chromium headless shell
+        working-directory: kinetic-skill
+        run: npx playwright-core install chromium-headless-shell
+
+      - name: Render sections in the cloud
+        run: |
+          chmod +x ./kinetic-skill/bin/kinetic
+          PROJ="${{ inputs.project }}"
+          SECS="${{ inputs.sections }}"
+          if [ ! -f "kinetic/projects/$PROJ/video/audio/narration.wav" ] && [ -f "kinetic/projects/$PROJ/video/audio/narration.m4a" ]; then
+            echo "=== Decoding narration.m4a to narration.wav ==="
+            ffmpeg -y -hide_banner -loglevel error -i "kinetic/projects/$PROJ/video/audio/narration.m4a" -ar 48000 -ac 2 "kinetic/projects/$PROJ/video/audio/narration.wav"
+          fi
+          if [ "$SECS" = "all" ]; then
+            IDS=$(node -e "const fs=require('fs');const s=JSON.parse(fs.readFileSync('kinetic/projects/$PROJ/sections.json','utf8'));console.log(s.map(x=>x.id).join(' '))")
+            for sec in $IDS; do
+              echo "=== Rendering $sec ==="
+              ./kinetic-skill/bin/kinetic render "$PROJ" "$sec"
+            done
+            echo "=== Exporting final MP4 ==="
+            ./kinetic-skill/bin/kinetic export "$PROJ"
+          else
+            IFS=',' read -ra LIST <<< "$SECS"
+            for sec in "${LIST[@]}"; do
+              sec=$(echo "$sec" | xargs)
+              echo "=== Rendering $sec ==="
+              ./kinetic-skill/bin/kinetic render "$PROJ" "$sec"
+            done
+          fi
+
+      - name: Upload rendered video artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kinetic-${{ inputs.project }}-${{ inputs.sections }}
+          path: |
+            kinetic/projects/${{ inputs.project }}/*.mp4
+            kinetic/projects/${{ inputs.project }}/video/renders/*.mp4
+          retention-days: 7

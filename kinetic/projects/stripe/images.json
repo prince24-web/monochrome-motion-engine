@@ -1,0 +1,75 @@
+{
+  "done": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+  ],
+  "images": [
+    {
+      "id": "i1",
+      "sourceId": "s3",
+      "url": "https://images.stripeassets.com/fzn2n1nzq965/3I8VZjmeW0Kb4uNFyYdYx3/953c5936e18e5f8f42417f7cb7409d4f/newsroom-stripe-default-social-card.png?q=80",
+      "kind": "image"
+    },
+    {
+      "id": "i2",
+      "sourceId": "s3",
+      "url": "https://images.stripeassets.com/fzn2n1nzq965/2oPJn4rvfHw1NQp9CvOKPU/e06da2e9493916099a0f83525a3d0b38/IDC-MarketScape-social-card-1620x810.png?q=80&w=1104&fm=jpg",
+      "kind": "image"
+    },
+    {
+      "id": "i3",
+      "sourceId": "s6",
+      "url": "https://images.stripeassets.com/fzn2n1nzq965/1GdeUNWpnN1rxEKVgKy8dL/3eb96b4ae1ffb87717c384fe36141a1a/blog-stripe-default-social-card.png?q=80",
+      "kind": "image"
+    },
+    {
+      "id": "i4",
+      "sourceId": "s6",
+      "url": "https://images.stripeassets.com/fzn2n1nzq965/3kkPsPjoi6oR3daNSHSIoA/f065f378e4ae9f25478076e38295201e/index-vault-blog-flow-v2--1250x1250.png?w=1080&q=80",
+      "kind": "image",
+      "alt": "Blog > Stripe Vault > Index image"
+    },
+    {
+      "id": "i5",
+      "sourceId": "s7",
+      "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/stripe-c6inukeo.jpg",
+      "kind": "image"
+    },
+    {
+      "id": "i6",
+      "sourceId": "s7",
+      "url": "https://images.stripeassets.com/fzn2n1nzq965/2rGeYdMakljTZ3JCsqscrV/7dd637fee1fc7c281c3a3aaab51293b1/Payments-sliver-mobile.png?w=738&q=90",
+      "kind": "image"
+    },
+    {
+      "id": "i7",
+      "sourceId": "s7",
+      "url": "https://images.stripeassets.com/fzn2n1nzq965/4sw0ZvG1rxIZJmPgKlce9p/1f383d3aa3c531a37decff2e4d1cdfe5/Revenue-sliver-mobile.png?w=738&q=90",
+      "kind": "image"
+    },
+    {
+      "id": "i8",
+      "sourceId": "s7",
+      "url": "https://images.stripeassets.com/fzn2n1nzq965/4iFnsRuGTaqT72SQ7zt2vs/7cfc280d7e6c1f9d55ee36d3906edd2f/EF-sliver-mobile.png?w=738&q=90",
+      "kind": "image"
+    },
+    {
+      "id": "i9",
+      "sourceId": "s7",
+      "url": "https://images.stripeassets.com/fzn2n1nzq965/30UguW7gyoYLYI1B9TE1F1/77f84df937f89c0b2d21a98eee1e510a/MM-sliver-mobile.png?w=738&q=90",
+      "kind": "image"
+    },
+    {
+      "id": "i10",
+      "sourceId": "s8",
+      "url": "https://content.fortune.com/img-assets/wp-content/uploads/2019/04/fortune-logo-1600x900-black.jpg?resize=1200,600",
+      "kind": "logo"
+    }
+  ]
+}
