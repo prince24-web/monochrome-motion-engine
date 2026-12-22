@@ -1,0 +1,273 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalDurationSec": 465.338,
+  "totalFrames": 13960,
+  "segments": [
+    {
+      "id": "s01_intro_comment",
+      "startSec": 0.0,
+      "endSec": 7.757,
+      "durationSec": 7.757,
+      "padAfterSec": 0.3,
+      "text": "Six months ago, someone left this comment under my video: The Art of Winning at Anything, Even If You're Lost Right Now."
+    },
+    {
+      "id": "s02_intro_50k",
+      "startSec": 8.057,
+      "endSec": 13.764,
+      "durationSec": 5.706,
+      "padAfterSec": 0.3,
+      "text": "Today, this channel crossed 50,000 subscribers. In March, it had only 28."
+    },
+    {
+      "id": "s03_intro_luck",
+      "startSec": 14.064,
+      "endSec": 22.393,
+      "durationSec": 8.33,
+      "padAfterSec": 0.3,
+      "text": "People say channels blow up because of luck or the algorithm. Mine changed because of one month where I didn't upload anything at all."
+    },
+    {
+      "id": "s04_intro_five",
+      "startSec": 22.693,
+      "endSec": 36.752,
+      "durationSec": 14.059,
+      "padAfterSec": 0.9,
+      "text": "Everything I did after that month came from the ideas in The Art of Winning. So for this 50K special, I'll show you the five things I did to get here, and you can use every single one of them in any aspect of your life."
+    },
+    {
+      "id": "s05_ch1_funny",
+      "startSec": 37.652,
+      "endSec": 50.864,
+      "durationSec": 13.212,
+      "padAfterSec": 0.3,
+      "text": "Back in March, I was making the exact same videos every self-improvement channel makes, like how to be funny. There were already thousands of those, made by channels way bigger than mine. So why would anyone pick mine?"
+    },
+    {
+      "id": "s06_ch1_april",
+      "startSec": 51.164,
+      "endSec": 59.643,
+      "durationSec": 8.478,
+      "padAfterSec": 0.3,
+      "text": "For all of April, I stopped uploading and asked myself one question: What could I make that nobody else on YouTube could?"
+    },
+    {
+      "id": "s07_ch1_thiel",
+      "startSec": 59.943,
+      "endSec": 71.858,
+      "durationSec": 11.915,
+      "padAfterSec": 0.3,
+      "text": "Peter Thiel has this line: Competition is for losers. If you're trying to be the best at something, you're fighting everyone who's already doing it. If you're the only one doing it, there's nobody left to fight."
+    },
+    {
+      "id": "s08_ch1_skills",
+      "startSec": 72.158,
+      "endSec": 85.892,
+      "durationSec": 13.734,
+      "padAfterSec": 0.3,
+      "text": "So I looked at what I already had. I played competitive chess for years, I write code, I've worked in cybersecurity, and I'm a little too obsessed with storytelling, psychology, and science. Almost nobody was mixing those."
+    },
+    {
+      "id": "s09_ch1_rule",
+      "startSec": 86.192,
+      "endSec": 99.11,
+      "durationSec": 12.918,
+      "padAfterSec": 0.3,
+      "text": "So that became the rule. Every video would take one big question and answer it with all of them at once. The Art of Winning was the first one: a chess comeback explained with game theory and psychology."
+    },
+    {
+      "id": "s10_ch1_lesson",
+      "startSec": 99.41,
+      "endSec": 108.313,
+      "durationSec": 8.903,
+      "padAfterSec": 0.4,
+      "text": "And you can do this anywhere. Take two or three things you're already decent at, put them together, and suddenly you're in a category of one."
+    },
+    {
+      "id": "s11_ch1_bridge",
+      "startSec": 108.713,
+      "endSec": 113.216,
+      "durationSec": 4.504,
+      "padAfterSec": 0.9,
+      "text": "So I uploaded it, and for two whole days, almost nobody clicked."
+    },
+    {
+      "id": "s12_ch2_original",
+      "startSec": 114.116,
+      "endSec": 125.327,
+      "durationSec": 11.21,
+      "padAfterSec": 0.3,
+      "text": "It was called: How Smart People Keep Winning at Everything, No BS Guide. Yeah. It was getting about 40 views an hour. The video stayed exactly the same."
+    },
+    {
+      "id": "s13_ch2_repackage",
+      "startSec": 125.627,
+      "endSec": 139.97,
+      "durationSec": 14.343,
+      "padAfterSec": 0.3,
+      "text": "I changed the title to The Art of Winning at Anything, Even If You're Lost Right Now, made a new thumbnail, and it jumped to 647 views an hour. Six days later, it had 120,000 views."
+    },
+    {
+      "id": "s14_ch2_scroll",
+      "startSec": 140.27,
+      "endSec": 155.014,
+      "durationSec": 14.744,
+      "padAfterSec": 0.3,
+      "text": "Think about how you use YouTube. You're scrolling, you see a title and a thumbnail for about a second, and you decide right there. So if a good video is dying, fix the title or the thumbnail first, because you don't have to remake anything to do that."
+    },
+    {
+      "id": "s15_ch2_creativity",
+      "startSec": 155.314,
+      "endSec": 172.536,
+      "durationSec": 17.221,
+      "padAfterSec": 0.3,
+      "text": "I've done it a bunch of times since. My creativity video was called Never Run Out of Creative Ideas Again, which sounds like a productivity app. I renamed it I Found the Unlimited Creativity Glitch, and views per hour doubled. People click on a secret way faster than on a promise."
+    },
+    {
+      "id": "s16_ch2_luck_thumb",
+      "startSec": 172.836,
+      "endSec": 191.251,
+      "durationSec": 18.415,
+      "padAfterSec": 0.4,
+      "text": "My luck video's thumbnail said Subs: 0 to 5K. I changed it to 0 to 100,000 and deleted the word Subs. So now the number could be money, followers, cricket runs, whatever the person scrolling wanted it to be. Views per hour went up 41 percent."
+    },
+    {
+      "id": "s17_ch2_bridge",
+      "startSec": 191.651,
+      "endSec": 196.458,
+      "durationSec": 4.808,
+      "padAfterSec": 0.9,
+      "text": "And The Art of Winning title worked so well that other people started using it."
+    },
+    {
+      "id": "s18_ch3_versions",
+      "startSec": 197.358,
+      "endSec": 211.238,
+      "durationSec": 13.879,
+      "padAfterSec": 0.3,
+      "text": "Seven channels made their own versions: The Art of Winning in Tech, in Business, in Ecommerce, and my personal favorite, The Art of Winning in a GTA 5 Race. Together, they got 2.9 million views."
+    },
+    {
+      "id": "s19_ch3_lattice",
+      "startSec": 211.538,
+      "endSec": 229.563,
+      "durationSec": 18.025,
+      "padAfterSec": 0.3,
+      "text": "A tech channel called Lattice got one and a half million on its own, and then put thumbnail and title credit: Dekosophy in the description. Most polite robbery I've ever been a victim of, and I can't even be mad because I did it first. I got the phrase The Art of doing X from a blog I was reading."
+    },
+    {
+      "id": "s20_ch3_ludwig",
+      "startSec": 229.863,
+      "endSec": 245.493,
+      "durationSec": 15.629,
+      "padAfterSec": 0.3,
+      "text": "Even Ludwig does this. Years ago, he saw a video called How I Accidentally Wrote The Office Theme Song with 22 million views. So he made How I Accidentally Won a Chess Tournament, that got 5 million, and he's been accidentally doing things ever since."
+    },
+    {
+      "id": "s21_ch3_lesson",
+      "startSec": 245.793,
+      "endSec": 263.502,
+      "durationSec": 17.71,
+      "padAfterSec": 0.4,
+      "text": "A title like that works in any topic because everyone wants the same things: to win, to get lucky, to stand out. It's the same with a presentation, a pitch, or a business idea. Find a structure that's already working and put your own idea inside it."
+    },
+    {
+      "id": "s22_ch3_bridge",
+      "startSec": 263.902,
+      "endSec": 268.793,
+      "durationSec": 4.891,
+      "padAfterSec": 0.9,
+      "text": "But getting clicks and growing a channel turned out to be two very different things."
+    },
+    {
+      "id": "s23_ch4_fluke",
+      "startSec": 269.693,
+      "endSec": 281.959,
+      "durationSec": 12.266,
+      "padAfterSec": 0.3,
+      "text": "After Winning, my luck video hit too. And for a moment, I thought I'd cracked it. Then the next few videos got a few thousand views each and just stopped. And I started wondering if Winning had been a fluke after all."
+    },
+    {
+      "id": "s24_ch4_todd",
+      "startSec": 282.259,
+      "endSec": 296.972,
+      "durationSec": 14.713,
+      "padAfterSec": 0.3,
+      "text": "A few months later, Todd Beaupre, who runs growth and discovery at YouTube, said something that explained all of it. Your subscribers skip about 90 percent of your uploads, even the good ones, because they follow hundreds of channels and only have time for a few."
+    },
+    {
+      "id": "s25_ch4_home",
+      "startSec": 297.272,
+      "endSec": 309.785,
+      "durationSec": 12.512,
+      "padAfterSec": 0.3,
+      "text": "Most people find your videos on their home page or sitting next to something they're already watching. So when one video goes quiet, it says very little about you. Most of your own subscribers never even saw it."
+    },
+    {
+      "id": "s26_ch4_vidiq",
+      "startSec": 310.085,
+      "endSec": 330.06,
+      "durationSec": 19.976,
+      "padAfterSec": 0.3,
+      "text": "What actually matters early on is how many shots you take. VidIQ looked at 33 million small channels over a year. The ones that upload very few videos had a 0.2 percent chance of hitting a thousand subscribers. The ones that uploaded 52 or more videos had about a one in three chance."
+    },
+    {
+      "id": "s27_ch4_risk",
+      "startSec": 330.36,
+      "endSec": 350.742,
+      "durationSec": 20.382,
+      "padAfterSec": 0.9,
+      "text": "So I kept going. If a type of video worked, I made more of it, and every now and then, I'd take a weird risk. One of those risks was The Worst Piece Principle, the first time you ever heard my real voice. And while I was stressing about new uploads, my old videos were quietly doing something I didn't expect."
+    },
+    {
+      "id": "s28_ch5_charisma",
+      "startSec": 351.642,
+      "endSec": 367.857,
+      "durationSec": 16.215,
+      "padAfterSec": 0.3,
+      "text": "This is the one that's not in The Art of Winning, because I hadn't figured it out yet. My charisma video came out before Winning and just sat there doing nothing until the channel started moving. Then it took off with it, and now it's at 531,000 views."
+    },
+    {
+      "id": "s29_ch5_winning_time",
+      "startSec": 368.157,
+      "endSec": 380.857,
+      "durationSec": 12.7,
+      "padAfterSec": 0.3,
+      "text": "Winning had about 578,000 views after its first month, and it's at 1.4 million today. So most of the views on my viral video came months after it went viral."
+    },
+    {
+      "id": "s30_ch5_nineteen",
+      "startSec": 381.157,
+      "endSec": 403.517,
+      "durationSec": 22.36,
+      "padAfterSec": 0.4,
+      "text": "YouTube's head of discovery once said they showed one creator's videos to the same viewer 19 times before that person finally noticed. YouTube doesn't give up on a good video, even after you've moved on from it. Outside YouTube, a good essay, a good project, or a good reputation keeps working for you long after you're done with it."
+    },
+    {
+      "id": "s31_outro_recap",
+      "startSec": 403.917,
+      "endSec": 428.234,
+      "durationSec": 24.316,
+      "padAfterSec": 0.4,
+      "text": "So that's the whole system. Find a game where you're the only one playing. When a good video stalls, fix the title and thumbnail before you give up on it. Borrow structures that already work and fill them with your own ideas. Keep taking shots and don't let one quiet video convince you it's over. And give your work time, because the good stuff keeps working long after you've moved on."
+    },
+    {
+      "id": "s32_outro_fleming",
+      "startSec": 428.634,
+      "endSec": 449.799,
+      "durationSec": 21.165,
+      "padAfterSec": 0.4,
+      "text": "Ian Fleming wrote that once is happenstance, twice is coincidence, and the third time it's enemy action. Winning blowing up could have been luck. The luck video right after it could have been coincidence. 50,000 subscribers six months later is the third time, and that's a system."
+    },
+    {
+      "id": "s33_outro_thanks",
+      "startSec": 450.199,
+      "endSec": 460.338,
+      "durationSec": 10.139,
+      "padAfterSec": 5.0,
+      "text": "To the 28 people who were here in March, and everyone who showed up after, I'm very grateful to you. You're the ones who turned one lucky video into a system."
+    }
+  ]
+}

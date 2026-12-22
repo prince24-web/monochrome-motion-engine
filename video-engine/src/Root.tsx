@@ -77,6 +77,11 @@ import {
   VisibilityComposition,
   VisibilityStoryboard,
 } from './VisibilityComposition';
+import dekosophyTimingsRaw from './data/dekosophy-timings.json';
+import {
+  ArtOfWinningYouTube,
+  DekosophyTimings,
+} from './dekosophy/ArtOfWinningYouTube';
 
 const openingDemo = openingDemoRaw as VideoStoryboard;
 const fullOnePercent = fullOnePercentRaw as VideoStoryboard;
@@ -93,6 +98,7 @@ const visibilityParadox = visibilityRaw as VisibilityStoryboard;
 const sunkCostTrap = sunkCostRaw as SunkCostStoryboard;
 const onePercentSignal = onePercentSignalRaw as SignalStoryboard;
 const rwaParityDemo = rwaParityRaw as RwaParityStoryboard;
+const dekosophyTimings = dekosophyTimingsRaw as DekosophyTimings;
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -260,6 +266,17 @@ export const RemotionRoot: React.FC = () => {
         height={rwaParityDemo.height}
         defaultProps={{
           storyboard: rwaParityDemo,
+        }}
+      />
+      <Composition
+        id="ArtOfWinningYouTube"
+        component={ArtOfWinningYouTube}
+        durationInFrames={dekosophyTimings.totalFrames}
+        fps={dekosophyTimings.fps}
+        width={dekosophyTimings.width}
+        height={dekosophyTimings.height}
+        defaultProps={{
+          timings: dekosophyTimings,
         }}
       />
     </>
