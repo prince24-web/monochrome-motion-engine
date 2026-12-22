@@ -1,0 +1,108 @@
+[
+  {
+    "id": "sec01",
+    "index": 0,
+    "segmentIds": [
+      "b01"
+    ],
+    "start": 0,
+    "end": 33.84,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Real Anthropic & Claude official logos anchor a Dec 18, 2026 breaking card, opening directly into Sam McCandlish's real 31M-view tweet screenshot and a real highlighted browser capture of Anthropic's official blog post, with crimson downgrade blocks showing pretraining prompts falling back to an older Claude model.",
+      "opensWith": "Clean alabaster paper grid with a crisp floating Dec 18, 2026 alert card featuring the real Anthropic & Claude logos and Sam McCandlish's real tweet.",
+      "endsOn": "A split-screen comparison divider slides down the center, separating Anthropic's glowing internal lab from a locked public customer box."
+    },
+    "summary": "Section 1 opens on a bright alabaster paper grid with a crisp December 18, 2026 breaking policy card featuring the official Anthropic and Claude logos, expanding crimson backlash ripples, and developer revolt signals. It transitions to Sam McCandlish's real dark-mode X announcement screenshot alongside the official X logo and an animated 31M+ viral reach counter with a rising curve. The frame then shifts to a real browser capture of Anthropic's official blog post with animated crimson and indigo highlights over the safeguard passages, paired with a Next Opus visible-block panel. Five pretraining prompt cards—training data, tokenizers, model architectures, optimizers, and scaling laws—then flow into Next Opus, hit a crimson blocked barrier, and auto-downgrade along a detour pipe into an older, weaker Claude model whose capability bar drops. The section closes as a crisp vertical split-screen divider slides down the center, separating Anthropic's glowing indigo Internal Research lab on the left from a locked crimson Released Models public customer box on the right."
+  },
+  {
+    "id": "sec02",
+    "index": 1,
+    "segmentIds": [
+      "b02",
+      "b03"
+    ],
+    "start": 33.84,
+    "end": 90.508,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Continues the internal-vs-public split (Fable 5.2 silent slowdown vs uncapped internal models with Dario Amodei's real portrait), then illustrates 'compute multipliers' as a hardware-vs-algorithm leverage card beside Anthropic's real blog capture and a 60–90 day government waiting-period calendar.",
+      "opensWith": "The split-screen divider expands to show Public Claude (capped since Fable 5.2) on the left and Internal Anthropic (uncapped) on the right.",
+      "endsOn": "A $200/month Claude Max billing badge slides left as everyday coding stays green while AI research locks in crimson."
+    },
+    "summary": "Section 2 opens directly from the vertical split-screen divider, contrasting Public Claude (silently throttled since Fable 5.2 beside The Decoder's real earlier-coverage timeline) against Internal Anthropic (anchored by Dario Amodei's portrait and an uncapped indigo capability curve) as a bold Capability Gap badge and Full-Scale Backlash stamp bridge the asymmetry. The frame then pans into Anthropic's real December 18 blog post with live highlights over 'compute multiplier' and 'released model' passages, paired with a hardware-versus-algorithm leverage diagram that transitions into a spillover-risk network and a closing rival-state race bar. Next, the blog scrolls to Anthropic's support for 60-to-90-day waiting periods beside a three-month calendar locking a major frontier training run on hold. Finally, the section resolves onto a /month Claude Max billing card sliding left as Everyday Coding & Non-LLM ML stays glowing green while AI Pretraining Research locks in crimson, maintaining the crisp light-mode paper canvas, floating white cards, electric indigo, crimson, and emerald visual language."
+  },
+  {
+    "id": "sec03",
+    "index": 2,
+    "segmentIds": [
+      "b04",
+      "b05"
+    ],
+    "start": 90.508,
+    "end": 146.557,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Industry backlash erupts with real logos and portraits: Clem Delangue's real portrait + Hugging Face logo, Oliver Molander's real tweet screenshot paired with the REAL highlighted 2017 arXiv 'Attention Is All You Need' Transformer paper screenshot + real Google & OpenAI logos, and PyTorch/Hugging Face logos building the open-research ladder.",
+      "opensWith": "The locked AI-research badge triggers a wave of real company logos and Clem Delangue's portrait card beside the real Hugging Face logo.",
+      "endsOn": "The 2017 Transformer paper and open-research stack shift left as an X/Twitter feed rail opens on the right."
+    },
+    "summary": "Continuing on the alabaster paper canvas from sec02, the /month Claude Max billing card with the real Claude logo anchors a side-by-side split showing everyday coding and non-LLM ML open in emerald while AI research remains locked in crimson, before morphing into a two-tier comparison of Anthropic's uncapped internal frontier access against capped outside researchers. A crimson shockwave radiates from the locked badge to trigger an industry backlash wave of real official logos, settling onto Hugging Face CEO Clément Delangue's response card beside a kinetic network diagram where distributed open-research nodes collapse into two crimson monoliths representing concentrated power. The scene transitions to Oliver Molander's real X tweet screenshot paired with the real 2017 arXiv 'Attention Is All You Need' Transformer paper inside a browser frame with an animated electric-indigo highlight sweeping across the title, grounded by a lineage diagram tracing Google's open paper to Anthropic and OpenAI. Finally, Julien Chaumond's viral ladder metaphor stacks real Hugging Face, PyTorch, and 2017 Transformer paper rungs underneath Anthropic as a crimson cut line slices the rails beneath them, and the entire open-research stack shifts left as a live X backlash feed rail opens on the right to hand off cleanly to sec04."
+  },
+  {
+    "id": "sec04",
+    "index": 3,
+    "segmentIds": [
+      "b06",
+      "b07"
+    ],
+    "start": 146.557,
+    "end": 201.998,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Real tweet & meme showcase: Elon Musk's real portrait + 2.2M-view tweet screenshot alongside Tim Sweeney's real portrait + real Epic Games logo, followed by Ostris's real $200/mo paperweight tweet, Edwin Arbus's real 2.3M-view reply, and the user's real 6.6s cat-siren 'matrix multiplication' meme video playing in a crisp floating frame.",
+      "opensWith": "The X feed rail expands into Elon Musk's real 2.2M-view tweet screenshot paired with Elon Musk and Tim Sweeney's portraits and the real Epic Games logo.",
+      "endsOn": "The cat-siren meme frame slides up as a wave of cancelled Claude Max cards begins stacking in crimson."
+    },
+    "summary": "Continuing on the alabaster paper canvas with crisp floating white cards, hairline borders, and electric indigo and crimson accents, the X feed rail expands to showcase Elon Musk's real portrait and 2.2M-view tweet alongside an expanding crimson Safeguard Blast Radius diagram. The right panel transitions into a floating incident card featuring Tim Sweeney's real portrait and official Epic Games logo stamped ACCOUNT SUSPENDED over a math-research equation, followed by an industry-wide 3x2 grid of AI-powered software sectors flipping to crimson disruption alerts. A swift slide transitions into an X thread anchored by Ostris's real tweet and a slashed /month Claude Max paperweight card, before Edwin Arbus's real 2.3M-view Anthropic staff reply enters with a crimson highlight on inspecting exact tokenizer methods and a Private Codebase-to-Vendor Permission gate. As the backlash hardens, the real 6.6-second cat-siren matrix multiplication meme video plays smoothly inside a crisp floating frame beside a Developer Red Line graphic, then slides upward in the final moments as a cascading stack of crimson-stamped cancelled Claude Max cards rises on the right to hand off into the #declaude boycott."
+  },
+  {
+    "id": "sec05",
+    "index": 4,
+    "segmentIds": [
+      "b08",
+      "b09"
+    ],
+    "start": 201.998,
+    "end": 252.558,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "The #declaude boycott: Nathan Lambert's real Claude Max cancellation tweet screenshot (378K views) beside a rising #declaude counter, transitioning into a REAL browser capture of the GitHub MITNC-1.0 ('MIT + NO CLAUDE') repository with the real GitHub logo, showing Anthropic's logo barred while everyone else keeps MIT rights.",
+      "opensWith": "Nathan Lambert's real 'Your Claude Max subscription was canceled' tweet card lands center-stage beside a pulsing #declaude pill.",
+      "endsOn": "The real GitHub MITNC-1.0 capture shifts left as developer workflow pipelines begin rerouting away from Anthropic."
+    },
+    "summary": "Continuing on the alabaster paper grid with crisp floating white cards, hairline borders, and electric indigo, emerald, and crimson accents, the section opens directly from the stacking crimson cancelled Claude Max cards and boycott wave as a December 19 badge introduces Nathan Lambert's real 378K-view X cancellation screenshot with a crimson highlight over the cancelled subscription notice beside a pulsing #declaude hero card and rising cancellation wave curve. The frame pans cleanly into a real macOS browser capture of the GitHub MITNC-1.0 (MIT + NO CLAUDE) repository anchored by the official GitHub logo, sweeping indigo and crimson highlights directly across the license title and Anthropic exclusion clauses. It then expands into a full-stage rights split diagram contrasting standard permissive MIT rights granted to everyone on earth in emerald checkmarks against Anthropic's official logo stamped barred in crimson, locking out crawlers, employees, and training pipelines in sync with the narration. Returning to the real GitHub browser capture with an amber highlight on its star count, a surging 48-hour GitHub star counter and exponential curve pair with an Open Source Initiative legal nuance card stamped not OSI-compliant. Finally, the GitHub capture shifts left while the right stage moves beyond legal enforceability to developer trust, showing four developer workflow pipelines connected to the real Claude and Anthropic logos before visibly unplugging and detaching in crimson motion to hand off seamlessly into section 6."
+  },
+  {
+    "id": "sec06",
+    "index": 5,
+    "segmentIds": [
+      "b10"
+    ],
+    "start": 252.558,
+    "end": 275.372,
+    "revision": 0,
+    "status": "planned",
+    "storyboard": {
+      "idea": "Resolved closing argument: developer workflow pipes visibly reroute from the real Anthropic/Claude logo over to open-weight and rival logos (Google, OpenAI, Hugging Face, PyTorch), framed beside the 2017 Transformer paper callback before settling on a stark trust-gap visual.",
+      "opensWith": "Developer workflow lines detach from the real Claude logo and reconnect cleanly to real Hugging Face, Google, OpenAI, and PyTorch logos.",
+      "endsOn": "A crisp minimalist split card—'Built on Open Research' vs 'Closed for Customers'—settles calmly on the alabaster paper grid."
+    },
+    "summary": "Continuing on the alabaster paper grid, Section 6 opens with four developer workflow pipelines streaming into a floating Public Claude card stamped with the official Claude and Anthropic logos, which clamps down under a crimson research cap just as an uncapped electric-indigo Internal Research card opens above it. The workflow traces visibly detach from Claude and sweep across the canvas to reconnect cleanly to official Hugging Face, PyTorch, GitHub, Google, and OpenAI cards glowing with active emerald throughput. The frame then glides into a crisp browser capture of the real 2017 arXiv 'Attention Is All You Need' Transformer paper with an animated indigo title highlight, paired beside an Open Foundation stack and a crimson-stamped Anthropic Policy Gate blocking outside researchers. Next, a Developer Trust telemetry card plunges from 94% to 18% with evaporating crimson particles alongside a live Workflow Migration panel crossing out Claude and locking developer pipelines onto rival platforms. The finale resolves calmly onto a stark minimalist Theme A split card centered on the paper grid—contrasting 'Built on Open Research' in indigo and emerald with the open ecosystem logos on the left against 'Closed for Customers' in crimson with the locked Anthropic and Claude logos on the right."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "s1",
+    "title": "Expanding our safeguards on AI research",
+    "publisher": "Anthropic",
+    "date": "2026-12-18",
+    "url": "https://www.anthropic.com/news/expanding-our-safeguards-on-ai-research",
+    "notes": "Published Dec 18, 2026 by co-founder and Responsible Scaling Officer Sam McCandlish. Starting with the next Opus model, Claude will visibly block LLM pretraining research (data, tokenizers, architectures, optimizers, scaling at all model sizes) and fall back to an earlier Claude model in apps. Since Fable 5.2, Anthropic also made training changes slowing how quickly publicly released models improve at LLM research, while internal models remain unrestricted. Backs government 60-90 day waiting periods."
+  },
+  {
+    "id": "s2",
+    "title": "Anthropic restricts Claude on AI pretraining research, sparking developer backlash",
+    "publisher": "The Decoder",
+    "date": "2026-12-19",
+    "url": "https://the-decoder.com/",
+    "notes": "Coverage of the December 18, 2026 announcement and the asymmetry between restricted public Claude models and uncapped internal Anthropic research models. Critics accuse Anthropic of anticompetitive gatekeeping under the label of safety."
+  },
+  {
+    "id": "s3",
+    "title": "TechCrunch coverage of Anthropic's AI research safeguards and #declaude",
+    "publisher": "TechCrunch",
+    "date": "2026-12-19",
+    "url": "https://techcrunch.com/",
+    "notes": "Reports widespread backlash from developers, open-source leaders, and researchers. Hugging Face CEO Clement Delangue warned it makes the world less safe by concentrating power in fewer hands; Epic Games CEO Tim Sweeney said it is not a safety feature; Elon Musk criticized the large blast radius noting Tim Sweeney's account was suspended for math research."
+  },
+  {
+    "id": "s4",
+    "title": "Attention Is All You Need",
+    "publisher": "Google Research (arXiv)",
+    "date": "2017-06-12",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "notes": "The 2017 Google paper that introduced the Transformer architecture—the open scientific foundation that Anthropic, OpenAI, and modern LLMs were built on. Cited by critics like Oliver Molander and Hugging Face CTO Julien Chaumond."
+  },
+  {
+    "id": "s5",
+    "title": "MITNC-1.0 (MIT + NO CLAUDE) License and #declaude Boycott",
+    "publisher": "GitHub / Open Source Community",
+    "date": "2026-12-19",
+    "url": "https://github.com/the-shop/mitnc",
+    "notes": "Developers launched the #declaude movement cancelling $200/month Claude Max subscriptions (including AI researcher Nathan Lambert and AI Toolkit creator Ostris) and created the MITNC-1.0 ('MIT + NO CLAUDE') license granting MIT rights to everyone except Anthropic, PBC. Gained thousands of stars in 48 hours, though not recognized as OSI-compliant open source."
+  }
+]

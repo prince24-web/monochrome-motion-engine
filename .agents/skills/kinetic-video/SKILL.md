@@ -58,5 +58,12 @@ Define `section-designer` once per conversation using `kinetic-skill/agents/sect
 When `status` says every section is rendered and joins are clean:
 `.\kinetic-skill\bin\kinetic.cmd export <id>`. The final MP4 lands in the project folder.
 
+## Mandatory Channel Media Rules (Real Material First — Never Generic Motion Graphics)
+Follow `kinetic/brand.json` (`mediaRules`) on EVERY video:
+1. **Real Logos Only (Zero Fake Logos):** Whenever any company or product is named, fetch its real official logo (via `prepare-image` from Wikimedia Commons, Simple Icons/CDNs, or official press pages) BEFORE designing sections. Never draw substitute/from-scratch logos in Canvas code.
+2. **Frequent Real Pictures & Video Clips:** Gather real portraits, product photos, and **5–8+ short B-roll/interview/demo video clips** (extracted to 30fps JPEG sequences in `video/assets/clips/`) spread across the entire video—not just 1–2 clips.
+3. **More Real Article Screenshots & Browser Shots:** Use `kinetic capture` (with `--highlight` on the exact stat/quote) on multiple cited articles, press releases, tweets, and live product/browser pages across the documentary so every act feels grounded in real journalism.
+4. **Per-Section Standard:** Every section designer prompt must explicitly name the real logos, real photos, real article/browser captures, and/or real video clips to weave into that section alongside Theme A light-mode motion graphics.
+
 ## Script style
 Default style preferences live in `kinetic-skill/preferences/script-style.md`. Custom channel preferences go in `kinetic/script-style.md` (this workspace) or `~/.kinetic/script-style.md` (global), overriding the default.

@@ -1,0 +1,5230 @@
+{
+  "voiceKey": "gemini:Puck",
+  "totalDuration": 275.372,
+  "wavPath": "audio/narration.wav",
+  "segments": [
+    {
+      "segmentId": "b01",
+      "textHash": "f9b620a1fd64",
+      "spokenText": "On December 18, 2026, Anthropic published a policy post that triggered one of the loudest developer revolts in recent AI history. Co-founder Sam McCandlish announced on X, in a post that quickly passed 31 million views, that starting with their next Opus model, Claude will visibly block users from doing large language model pretraining research. Any prompt involving training data, tokenizers, model architectures, optimizers, or scaling laws will be blocked and automatically downgraded to an older, weaker Claude model.",
+      "audioPath": "audio/b01-f9b620a1fd64.wav",
+      "audioDuration": 33.065,
+      "words": [
+        {
+          "text": "On",
+          "start": 0.06,
+          "end": 0.186,
+          "charStart": 0,
+          "charEnd": 2
+        },
+        {
+          "text": "December",
+          "start": 0.231,
+          "end": 0.736,
+          "charStart": 3,
+          "charEnd": 11
+        },
+        {
+          "text": "18,",
+          "start": 0.781,
+          "end": 1.046,
+          "charStart": 12,
+          "charEnd": 15
+        },
+        {
+          "text": "2026,",
+          "start": 1.09,
+          "end": 1.482,
+          "charStart": 16,
+          "charEnd": 21
+        },
+        {
+          "text": "Anthropic",
+          "start": 1.526,
+          "end": 2.095,
+          "charStart": 22,
+          "charEnd": 31
+        },
+        {
+          "text": "published",
+          "start": 2.14,
+          "end": 2.708,
+          "charStart": 32,
+          "charEnd": 41
+        },
+        {
+          "text": "a",
+          "start": 2.753,
+          "end": 2.816,
+          "charStart": 42,
+          "charEnd": 43
+        },
+        {
+          "text": "policy",
+          "start": 2.86,
+          "end": 3.239,
+          "charStart": 44,
+          "charEnd": 50
+        },
+        {
+          "text": "post",
+          "start": 3.284,
+          "end": 3.537,
+          "charStart": 51,
+          "charEnd": 55
+        },
+        {
+          "text": "that",
+          "start": 3.581,
+          "end": 3.834,
+          "charStart": 56,
+          "charEnd": 60
+        },
+        {
+          "text": "triggered",
+          "start": 3.878,
+          "end": 4.447,
+          "charStart": 61,
+          "charEnd": 70
+        },
+        {
+          "text": "one",
+          "start": 4.491,
+          "end": 4.681,
+          "charStart": 71,
+          "charEnd": 74
+        },
+        {
+          "text": "of",
+          "start": 4.725,
+          "end": 4.851,
+          "charStart": 75,
+          "charEnd": 77
+        },
+        {
+          "text": "the",
+          "start": 4.896,
+          "end": 5.085,
+          "charStart": 78,
+          "charEnd": 81
+        },
+        {
+          "text": "loudest",
+          "start": 5.129,
+          "end": 5.572,
+          "charStart": 82,
+          "charEnd": 89
+        },
+        {
+          "text": "developer",
+          "start": 5.616,
+          "end": 6.185,
+          "charStart": 90,
+          "charEnd": 99
+        },
+        {
+          "text": "revolts",
+          "start": 6.229,
+          "end": 6.672,
+          "charStart": 100,
+          "charEnd": 107
+        },
+        {
+          "text": "in",
+          "start": 6.716,
+          "end": 6.842,
+          "charStart": 108,
+          "charEnd": 110
+        },
+        {
+          "text": "recent",
+          "start": 6.887,
+          "end": 7.266,
+          "charStart": 111,
+          "charEnd": 117
+        },
+        {
+          "text": "AI",
+          "start": 7.31,
+          "end": 7.437,
+          "charStart": 118,
+          "charEnd": 120
+        },
+        {
+          "text": "history.",
+          "start": 7.481,
+          "end": 8.189,
+          "charStart": 121,
+          "charEnd": 136
+        },
+        {
+          "text": "Co-founder",
+          "start": 8.233,
+          "end": 8.865,
+          "charStart": 137,
+          "charEnd": 147
+        },
+        {
+          "text": "Sam",
+          "start": 8.909,
+          "end": 9.099,
+          "charStart": 148,
+          "charEnd": 151
+        },
+        {
+          "text": "McCandlish",
+          "start": 9.143,
+          "end": 9.775,
+          "charStart": 152,
+          "charEnd": 162
+        },
+        {
+          "text": "announced",
+          "start": 9.82,
+          "end": 10.388,
+          "charStart": 163,
+          "charEnd": 172
+        },
+        {
+          "text": "on",
+          "start": 10.433,
+          "end": 10.559,
+          "charStart": 173,
+          "charEnd": 175
+        },
+        {
+          "text": "X,",
+          "start": 10.603,
+          "end": 10.806,
+          "charStart": 176,
+          "charEnd": 178
+        },
+        {
+          "text": "in",
+          "start": 10.85,
+          "end": 10.976,
+          "charStart": 179,
+          "charEnd": 181
+        },
+        {
+          "text": "a",
+          "start": 11.021,
+          "end": 11.084,
+          "charStart": 182,
+          "charEnd": 183
+        },
+        {
+          "text": "post",
+          "start": 11.128,
+          "end": 11.381,
+          "charStart": 184,
+          "charEnd": 188
+        },
+        {
+          "text": "that",
+          "start": 11.425,
+          "end": 11.678,
+          "charStart": 189,
+          "charEnd": 193
+        },
+        {
+          "text": "quickly",
+          "start": 11.722,
+          "end": 12.165,
+          "charStart": 194,
+          "charEnd": 201
+        },
+        {
+          "text": "passed",
+          "start": 12.209,
+          "end": 12.588,
+          "charStart": 202,
+          "charEnd": 208
+        },
+        {
+          "text": "31",
+          "start": 12.632,
+          "end": 12.759,
+          "charStart": 209,
+          "charEnd": 211
+        },
+        {
+          "text": "million",
+          "start": 12.803,
+          "end": 13.246,
+          "charStart": 212,
+          "charEnd": 219
+        },
+        {
+          "text": "views,",
+          "start": 13.29,
+          "end": 13.745,
+          "charStart": 220,
+          "charEnd": 226
+        },
+        {
+          "text": "that",
+          "start": 13.789,
+          "end": 14.042,
+          "charStart": 227,
+          "charEnd": 231
+        },
+        {
+          "text": "starting",
+          "start": 14.086,
+          "end": 14.592,
+          "charStart": 232,
+          "charEnd": 240
+        },
+        {
+          "text": "with",
+          "start": 14.636,
+          "end": 14.889,
+          "charStart": 241,
+          "charEnd": 245
+        },
+        {
+          "text": "their",
+          "start": 14.933,
+          "end": 15.249,
+          "charStart": 246,
+          "charEnd": 251
+        },
+        {
+          "text": "next",
+          "start": 15.294,
+          "end": 15.546,
+          "charStart": 252,
+          "charEnd": 256
+        },
+        {
+          "text": "Opus",
+          "start": 15.591,
+          "end": 15.844,
+          "charStart": 257,
+          "charEnd": 261
+        },
+        {
+          "text": "model,",
+          "start": 15.888,
+          "end": 16.343,
+          "charStart": 262,
+          "charEnd": 268
+        },
+        {
+          "text": "Claude",
+          "start": 16.387,
+          "end": 16.766,
+          "charStart": 269,
+          "charEnd": 275
+        },
+        {
+          "text": "will",
+          "start": 16.811,
+          "end": 17.063,
+          "charStart": 276,
+          "charEnd": 280
+        },
+        {
+          "text": "visibly",
+          "start": 17.108,
+          "end": 17.55,
+          "charStart": 281,
+          "charEnd": 288
+        },
+        {
+          "text": "block",
+          "start": 17.594,
+          "end": 17.91,
+          "charStart": 289,
+          "charEnd": 294
+        },
+        {
+          "text": "users",
+          "start": 17.955,
+          "end": 18.271,
+          "charStart": 295,
+          "charEnd": 300
+        },
+        {
+          "text": "from",
+          "start": 18.315,
+          "end": 18.568,
+          "charStart": 301,
+          "charEnd": 305
+        },
+        {
+          "text": "doing",
+          "start": 18.612,
+          "end": 18.928,
+          "charStart": 306,
+          "charEnd": 311
+        },
+        {
+          "text": "large",
+          "start": 18.972,
+          "end": 19.288,
+          "charStart": 312,
+          "charEnd": 317
+        },
+        {
+          "text": "language",
+          "start": 19.333,
+          "end": 19.838,
+          "charStart": 318,
+          "charEnd": 326
+        },
+        {
+          "text": "model",
+          "start": 19.883,
+          "end": 20.199,
+          "charStart": 327,
+          "charEnd": 332
+        },
+        {
+          "text": "pretraining",
+          "start": 20.243,
+          "end": 20.938,
+          "charStart": 333,
+          "charEnd": 344
+        },
+        {
+          "text": "research.",
+          "start": 20.982,
+          "end": 21.754,
+          "charStart": 345,
+          "charEnd": 361
+        },
+        {
+          "text": "Any",
+          "start": 21.798,
+          "end": 21.988,
+          "charStart": 362,
+          "charEnd": 365
+        },
+        {
+          "text": "prompt",
+          "start": 22.032,
+          "end": 22.411,
+          "charStart": 366,
+          "charEnd": 372
+        },
+        {
+          "text": "involving",
+          "start": 22.455,
+          "end": 23.024,
+          "charStart": 373,
+          "charEnd": 382
+        },
+        {
+          "text": "training",
+          "start": 23.068,
+          "end": 23.574,
+          "charStart": 383,
+          "charEnd": 391
+        },
+        {
+          "text": "data,",
+          "start": 23.618,
+          "end": 24.01,
+          "charStart": 392,
+          "charEnd": 397
+        },
+        {
+          "text": "tokenizers,",
+          "start": 24.054,
+          "end": 24.826,
+          "charStart": 398,
+          "charEnd": 409
+        },
+        {
+          "text": "model",
+          "start": 24.87,
+          "end": 25.186,
+          "charStart": 410,
+          "charEnd": 415
+        },
+        {
+          "text": "architectures,",
+          "start": 25.23,
+          "end": 26.191,
+          "charStart": 416,
+          "charEnd": 430
+        },
+        {
+          "text": "optimizers,",
+          "start": 26.235,
+          "end": 27.006,
+          "charStart": 431,
+          "charEnd": 442
+        },
+        {
+          "text": "or",
+          "start": 27.051,
+          "end": 27.177,
+          "charStart": 443,
+          "charEnd": 445
+        },
+        {
+          "text": "scaling",
+          "start": 27.221,
+          "end": 27.664,
+          "charStart": 446,
+          "charEnd": 453
+        },
+        {
+          "text": "laws",
+          "start": 27.708,
+          "end": 27.961,
+          "charStart": 454,
+          "charEnd": 458
+        },
+        {
+          "text": "will",
+          "start": 28.005,
+          "end": 28.258,
+          "charStart": 459,
+          "charEnd": 463
+        },
+        {
+          "text": "be",
+          "start": 28.302,
+          "end": 28.429,
+          "charStart": 464,
+          "charEnd": 466
+        },
+        {
+          "text": "blocked",
+          "start": 28.473,
+          "end": 28.915,
+          "charStart": 467,
+          "charEnd": 474
+        },
+        {
+          "text": "and",
+          "start": 28.96,
+          "end": 29.149,
+          "charStart": 475,
+          "charEnd": 478
+        },
+        {
+          "text": "automatically",
+          "start": 29.193,
+          "end": 30.015,
+          "charStart": 479,
+          "charEnd": 492
+        },
+        {
+          "text": "downgraded",
+          "start": 30.059,
+          "end": 30.692,
+          "charStart": 493,
+          "charEnd": 503
+        },
+        {
+          "text": "to",
+          "start": 30.736,
+          "end": 30.862,
+          "charStart": 504,
+          "charEnd": 506
+        },
+        {
+          "text": "an",
+          "start": 30.906,
+          "end": 31.033,
+          "charStart": 507,
+          "charEnd": 509
+        },
+        {
+          "text": "older,",
+          "start": 31.077,
+          "end": 31.532,
+          "charStart": 510,
+          "charEnd": 516
+        },
+        {
+          "text": "weaker",
+          "start": 31.576,
+          "end": 31.956,
+          "charStart": 517,
+          "charEnd": 523
+        },
+        {
+          "text": "Claude",
+          "start": 32,
+          "end": 32.379,
+          "charStart": 524,
+          "charEnd": 530
+        },
+        {
+          "text": "model.",
+          "start": 32.423,
+          "end": 33.005,
+          "charStart": 531,
+          "charEnd": 544
+        }
+      ],
+      "opensSection": true,
+      "start": 0.6,
+      "end": 33.665
+    },
+    {
+      "segmentId": "b02",
+      "textHash": "6b914eb9f540",
+      "spokenText": "Anthropic also revealed something that confirmed months of user suspicion. Since Fable 5.2, they had already changed how they train publicly released models to intentionally slow down how fast those models improve at AI research. Their own internal models inside Anthropic face none of these limits . That gap between what Anthropic keeps for themselves and what they allow paying customers to do is what turned a safety announcement into a full-scale backlash.",
+      "audioPath": "audio/b02-6b914eb9f540.wav",
+      "audioDuration": 18.187,
+      "words": [
+        {
+          "text": "Anthropic",
+          "start": 0.06,
+          "end": 0.416,
+          "charStart": 0,
+          "charEnd": 9
+        },
+        {
+          "text": "also",
+          "start": 0.444,
+          "end": 0.602,
+          "charStart": 10,
+          "charEnd": 14
+        },
+        {
+          "text": "revealed",
+          "start": 0.63,
+          "end": 0.946,
+          "charStart": 15,
+          "charEnd": 23
+        },
+        {
+          "text": "something",
+          "start": 0.974,
+          "end": 1.33,
+          "charStart": 24,
+          "charEnd": 33
+        },
+        {
+          "text": "that",
+          "start": 1.358,
+          "end": 1.516,
+          "charStart": 34,
+          "charEnd": 38
+        },
+        {
+          "text": "confirmed",
+          "start": 1.544,
+          "end": 1.9,
+          "charStart": 39,
+          "charEnd": 48
+        },
+        {
+          "text": "months",
+          "start": 1.928,
+          "end": 2.165,
+          "charStart": 49,
+          "charEnd": 55
+        },
+        {
+          "text": "of",
+          "start": 2.193,
+          "end": 2.272,
+          "charStart": 56,
+          "charEnd": 58
+        },
+        {
+          "text": "user",
+          "start": 2.3,
+          "end": 2.458,
+          "charStart": 59,
+          "charEnd": 63
+        },
+        {
+          "text": "suspicion.",
+          "start": 2.486,
+          "end": 3.008,
+          "charStart": 64,
+          "charEnd": 74
+        },
+        {
+          "text": "Since",
+          "start": 3.036,
+          "end": 3.233,
+          "charStart": 75,
+          "charEnd": 80
+        },
+        {
+          "text": "Fable",
+          "start": 3.261,
+          "end": 3.459,
+          "charStart": 81,
+          "charEnd": 86
+        },
+        {
+          "text": "5.2,",
+          "start": 3.487,
+          "end": 3.819,
+          "charStart": 87,
+          "charEnd": 91
+        },
+        {
+          "text": "they",
+          "start": 3.847,
+          "end": 4.005,
+          "charStart": 92,
+          "charEnd": 96
+        },
+        {
+          "text": "had",
+          "start": 4.033,
+          "end": 4.151,
+          "charStart": 97,
+          "charEnd": 100
+        },
+        {
+          "text": "already",
+          "start": 4.179,
+          "end": 4.456,
+          "charStart": 101,
+          "charEnd": 108
+        },
+        {
+          "text": "changed",
+          "start": 4.484,
+          "end": 4.761,
+          "charStart": 109,
+          "charEnd": 116
+        },
+        {
+          "text": "how",
+          "start": 4.788,
+          "end": 4.907,
+          "charStart": 117,
+          "charEnd": 120
+        },
+        {
+          "text": "they",
+          "start": 4.935,
+          "end": 5.093,
+          "charStart": 121,
+          "charEnd": 125
+        },
+        {
+          "text": "train",
+          "start": 5.121,
+          "end": 5.319,
+          "charStart": 126,
+          "charEnd": 131
+        },
+        {
+          "text": "publicly",
+          "start": 5.346,
+          "end": 5.663,
+          "charStart": 132,
+          "charEnd": 140
+        },
+        {
+          "text": "released",
+          "start": 5.691,
+          "end": 6.007,
+          "charStart": 141,
+          "charEnd": 149
+        },
+        {
+          "text": "models",
+          "start": 6.035,
+          "end": 6.272,
+          "charStart": 150,
+          "charEnd": 156
+        },
+        {
+          "text": "to",
+          "start": 6.3,
+          "end": 6.379,
+          "charStart": 157,
+          "charEnd": 159
+        },
+        {
+          "text": "intentionally",
+          "start": 6.407,
+          "end": 6.921,
+          "charStart": 160,
+          "charEnd": 173
+        },
+        {
+          "text": "slow",
+          "start": 6.949,
+          "end": 7.107,
+          "charStart": 174,
+          "charEnd": 178
+        },
+        {
+          "text": "down",
+          "start": 7.135,
+          "end": 7.293,
+          "charStart": 179,
+          "charEnd": 183
+        },
+        {
+          "text": "how",
+          "start": 7.321,
+          "end": 7.44,
+          "charStart": 184,
+          "charEnd": 187
+        },
+        {
+          "text": "fast",
+          "start": 7.467,
+          "end": 7.626,
+          "charStart": 188,
+          "charEnd": 192
+        },
+        {
+          "text": "those",
+          "start": 7.653,
+          "end": 7.851,
+          "charStart": 193,
+          "charEnd": 198
+        },
+        {
+          "text": "models",
+          "start": 7.879,
+          "end": 8.116,
+          "charStart": 199,
+          "charEnd": 205
+        },
+        {
+          "text": "improve",
+          "start": 8.144,
+          "end": 8.421,
+          "charStart": 206,
+          "charEnd": 213
+        },
+        {
+          "text": "at",
+          "start": 8.449,
+          "end": 8.528,
+          "charStart": 214,
+          "charEnd": 216
+        },
+        {
+          "text": "AI",
+          "start": 8.555,
+          "end": 8.635,
+          "charStart": 217,
+          "charEnd": 219
+        },
+        {
+          "text": "research.",
+          "start": 8.662,
+          "end": 9.145,
+          "charStart": 220,
+          "charEnd": 236
+        },
+        {
+          "text": "Their",
+          "start": 9.173,
+          "end": 9.37,
+          "charStart": 237,
+          "charEnd": 242
+        },
+        {
+          "text": "own",
+          "start": 9.398,
+          "end": 9.517,
+          "charStart": 243,
+          "charEnd": 246
+        },
+        {
+          "text": "internal",
+          "start": 9.545,
+          "end": 9.861,
+          "charStart": 247,
+          "charEnd": 255
+        },
+        {
+          "text": "models",
+          "start": 9.889,
+          "end": 10.126,
+          "charStart": 256,
+          "charEnd": 262
+        },
+        {
+          "text": "inside",
+          "start": 10.154,
+          "end": 10.391,
+          "charStart": 263,
+          "charEnd": 269
+        },
+        {
+          "text": "Anthropic",
+          "start": 10.419,
+          "end": 10.775,
+          "charStart": 270,
+          "charEnd": 279
+        },
+        {
+          "text": "face",
+          "start": 10.803,
+          "end": 10.961,
+          "charStart": 280,
+          "charEnd": 284
+        },
+        {
+          "text": "none",
+          "start": 10.989,
+          "end": 11.147,
+          "charStart": 285,
+          "charEnd": 289
+        },
+        {
+          "text": "of",
+          "start": 11.175,
+          "end": 11.254,
+          "charStart": 290,
+          "charEnd": 292
+        },
+        {
+          "text": "these",
+          "start": 11.282,
+          "end": 11.479,
+          "charStart": 293,
+          "charEnd": 298
+        },
+        {
+          "text": "limits",
+          "start": 11.507,
+          "end": 11.745,
+          "charStart": 299,
+          "charEnd": 305
+        },
+        {
+          "text": ".",
+          "start": 11.772,
+          "end": 11.938,
+          "charStart": 318,
+          "charEnd": 319
+        },
+        {
+          "text": "That",
+          "start": 11.966,
+          "end": 12.124,
+          "charStart": 320,
+          "charEnd": 324
+        },
+        {
+          "text": "gap",
+          "start": 12.152,
+          "end": 12.271,
+          "charStart": 325,
+          "charEnd": 328
+        },
+        {
+          "text": "between",
+          "start": 12.299,
+          "end": 12.576,
+          "charStart": 329,
+          "charEnd": 336
+        },
+        {
+          "text": "what",
+          "start": 12.603,
+          "end": 12.762,
+          "charStart": 337,
+          "charEnd": 341
+        },
+        {
+          "text": "Anthropic",
+          "start": 12.789,
+          "end": 13.145,
+          "charStart": 342,
+          "charEnd": 351
+        },
+        {
+          "text": "keeps",
+          "start": 13.173,
+          "end": 13.371,
+          "charStart": 352,
+          "charEnd": 357
+        },
+        {
+          "text": "for",
+          "start": 13.399,
+          "end": 13.517,
+          "charStart": 358,
+          "charEnd": 361
+        },
+        {
+          "text": "themselves",
+          "start": 13.545,
+          "end": 13.941,
+          "charStart": 362,
+          "charEnd": 372
+        },
+        {
+          "text": "and",
+          "start": 13.968,
+          "end": 14.087,
+          "charStart": 373,
+          "charEnd": 376
+        },
+        {
+          "text": "what",
+          "start": 14.115,
+          "end": 14.273,
+          "charStart": 377,
+          "charEnd": 381
+        },
+        {
+          "text": "they",
+          "start": 14.301,
+          "end": 14.459,
+          "charStart": 382,
+          "charEnd": 386
+        },
+        {
+          "text": "allow",
+          "start": 14.487,
+          "end": 14.685,
+          "charStart": 387,
+          "charEnd": 392
+        },
+        {
+          "text": "paying",
+          "start": 14.712,
+          "end": 14.95,
+          "charStart": 393,
+          "charEnd": 399
+        },
+        {
+          "text": "customers",
+          "start": 14.977,
+          "end": 15.333,
+          "charStart": 400,
+          "charEnd": 409
+        },
+        {
+          "text": "to",
+          "start": 15.361,
+          "end": 15.44,
+          "charStart": 410,
+          "charEnd": 412
+        },
+        {
+          "text": "do",
+          "start": 15.468,
+          "end": 15.547,
+          "charStart": 413,
+          "charEnd": 415
+        },
+        {
+          "text": "is",
+          "start": 15.575,
+          "end": 15.654,
+          "charStart": 416,
+          "charEnd": 418
+        },
+        {
+          "text": "what",
+          "start": 15.682,
+          "end": 15.84,
+          "charStart": 419,
+          "charEnd": 423
+        },
+        {
+          "text": "turned",
+          "start": 15.868,
+          "end": 16.105,
+          "charStart": 424,
+          "charEnd": 430
+        },
+        {
+          "text": "a",
+          "start": 16.133,
+          "end": 16.172,
+          "charStart": 431,
+          "charEnd": 432
+        },
+        {
+          "text": "safety",
+          "start": 16.2,
+          "end": 16.437,
+          "charStart": 433,
+          "charEnd": 439
+        },
+        {
+          "text": "announcement",
+          "start": 16.465,
+          "end": 16.94,
+          "charStart": 440,
+          "charEnd": 452
+        },
+        {
+          "text": "into",
+          "start": 16.968,
+          "end": 17.126,
+          "charStart": 453,
+          "charEnd": 457
+        },
+        {
+          "text": "a",
+          "start": 17.154,
+          "end": 17.193,
+          "charStart": 458,
+          "charEnd": 459
+        },
+        {
+          "text": "full-scale",
+          "start": 17.221,
+          "end": 17.617,
+          "charStart": 460,
+          "charEnd": 470
+        },
+        {
+          "text": "backlash.",
+          "start": 17.644,
+          "end": 18.127,
+          "charStart": 471,
+          "charEnd": 480
+        }
+      ],
+      "opensSection": false,
+      "start": 34.015,
+      "end": 52.202
+    },
+    {
+      "segmentId": "b03",
+      "textHash": "2408e8bbd28b",
+      "spokenText": "Anthropic's stated reason comes down to what they call compute multipliers, which are software discoveries that let a lab train a far stronger model using the same hardware. They argue that if publicly available Claude models help outside labs discover those shortcuts, it could trigger rapid, uncontrolled model progress or help rival states close the capability gap. In the same post, Anthropic even voiced support for government rules that would impose 60 to 90 day waiting periods before major training runs can begin.",
+      "audioPath": "audio/b03-2408e8bbd28b.wav",
+      "audioDuration": 37.231,
+      "words": [
+        {
+          "text": "Anthropic's",
+          "start": 0.06,
+          "end": 0.858,
+          "charStart": 0,
+          "charEnd": 11
+        },
+        {
+          "text": "stated",
+          "start": 0.908,
+          "end": 1.343,
+          "charStart": 12,
+          "charEnd": 18
+        },
+        {
+          "text": "reason",
+          "start": 1.394,
+          "end": 1.829,
+          "charStart": 19,
+          "charEnd": 25
+        },
+        {
+          "text": "comes",
+          "start": 1.88,
+          "end": 2.243,
+          "charStart": 26,
+          "charEnd": 31
+        },
+        {
+          "text": "down",
+          "start": 2.293,
+          "end": 2.583,
+          "charStart": 32,
+          "charEnd": 36
+        },
+        {
+          "text": "to",
+          "start": 2.634,
+          "end": 2.779,
+          "charStart": 37,
+          "charEnd": 39
+        },
+        {
+          "text": "what",
+          "start": 2.83,
+          "end": 3.12,
+          "charStart": 40,
+          "charEnd": 44
+        },
+        {
+          "text": "they",
+          "start": 3.171,
+          "end": 3.461,
+          "charStart": 45,
+          "charEnd": 49
+        },
+        {
+          "text": "call",
+          "start": 3.512,
+          "end": 3.802,
+          "charStart": 50,
+          "charEnd": 54
+        },
+        {
+          "text": "compute",
+          "start": 3.852,
+          "end": 4.36,
+          "charStart": 55,
+          "charEnd": 62
+        },
+        {
+          "text": "multipliers,",
+          "start": 4.411,
+          "end": 5.368,
+          "charStart": 63,
+          "charEnd": 75
+        },
+        {
+          "text": "which",
+          "start": 5.419,
+          "end": 5.781,
+          "charStart": 76,
+          "charEnd": 81
+        },
+        {
+          "text": "are",
+          "start": 5.832,
+          "end": 6.049,
+          "charStart": 82,
+          "charEnd": 85
+        },
+        {
+          "text": "software",
+          "start": 6.1,
+          "end": 6.68,
+          "charStart": 86,
+          "charEnd": 94
+        },
+        {
+          "text": "discoveries",
+          "start": 6.731,
+          "end": 7.529,
+          "charStart": 95,
+          "charEnd": 106
+        },
+        {
+          "text": "that",
+          "start": 7.579,
+          "end": 7.869,
+          "charStart": 107,
+          "charEnd": 111
+        },
+        {
+          "text": "let",
+          "start": 7.92,
+          "end": 8.138,
+          "charStart": 112,
+          "charEnd": 115
+        },
+        {
+          "text": "a",
+          "start": 8.188,
+          "end": 8.261,
+          "charStart": 116,
+          "charEnd": 117
+        },
+        {
+          "text": "lab",
+          "start": 8.312,
+          "end": 8.529,
+          "charStart": 118,
+          "charEnd": 121
+        },
+        {
+          "text": "train",
+          "start": 8.58,
+          "end": 8.943,
+          "charStart": 122,
+          "charEnd": 127
+        },
+        {
+          "text": "a",
+          "start": 8.993,
+          "end": 9.066,
+          "charStart": 128,
+          "charEnd": 129
+        },
+        {
+          "text": "far",
+          "start": 9.117,
+          "end": 9.334,
+          "charStart": 130,
+          "charEnd": 133
+        },
+        {
+          "text": "stronger",
+          "start": 9.385,
+          "end": 9.965,
+          "charStart": 134,
+          "charEnd": 142
+        },
+        {
+          "text": "model",
+          "start": 10.016,
+          "end": 10.378,
+          "charStart": 143,
+          "charEnd": 148
+        },
+        {
+          "text": "using",
+          "start": 10.429,
+          "end": 10.792,
+          "charStart": 149,
+          "charEnd": 154
+        },
+        {
+          "text": "the",
+          "start": 10.842,
+          "end": 11.06,
+          "charStart": 155,
+          "charEnd": 158
+        },
+        {
+          "text": "same",
+          "start": 11.111,
+          "end": 11.401,
+          "charStart": 159,
+          "charEnd": 163
+        },
+        {
+          "text": "hardware.",
+          "start": 11.451,
+          "end": 12.336,
+          "charStart": 164,
+          "charEnd": 180
+        },
+        {
+          "text": "They",
+          "start": 12.387,
+          "end": 12.677,
+          "charStart": 181,
+          "charEnd": 185
+        },
+        {
+          "text": "argue",
+          "start": 12.728,
+          "end": 13.09,
+          "charStart": 186,
+          "charEnd": 191
+        },
+        {
+          "text": "that",
+          "start": 13.141,
+          "end": 13.431,
+          "charStart": 192,
+          "charEnd": 196
+        },
+        {
+          "text": "if",
+          "start": 13.482,
+          "end": 13.627,
+          "charStart": 197,
+          "charEnd": 199
+        },
+        {
+          "text": "publicly",
+          "start": 13.678,
+          "end": 14.258,
+          "charStart": 200,
+          "charEnd": 208
+        },
+        {
+          "text": "available",
+          "start": 14.308,
+          "end": 14.961,
+          "charStart": 209,
+          "charEnd": 218
+        },
+        {
+          "text": "Claude",
+          "start": 15.012,
+          "end": 15.447,
+          "charStart": 219,
+          "charEnd": 225
+        },
+        {
+          "text": "models",
+          "start": 15.498,
+          "end": 15.933,
+          "charStart": 226,
+          "charEnd": 232
+        },
+        {
+          "text": "help",
+          "start": 15.983,
+          "end": 16.273,
+          "charStart": 233,
+          "charEnd": 237
+        },
+        {
+          "text": "outside",
+          "start": 16.324,
+          "end": 16.832,
+          "charStart": 238,
+          "charEnd": 245
+        },
+        {
+          "text": "labs",
+          "start": 16.882,
+          "end": 17.173,
+          "charStart": 246,
+          "charEnd": 250
+        },
+        {
+          "text": "discover",
+          "start": 17.223,
+          "end": 17.803,
+          "charStart": 251,
+          "charEnd": 259
+        },
+        {
+          "text": "those",
+          "start": 17.854,
+          "end": 18.217,
+          "charStart": 260,
+          "charEnd": 265
+        },
+        {
+          "text": "shortcuts,",
+          "start": 18.267,
+          "end": 19.08,
+          "charStart": 266,
+          "charEnd": 276
+        },
+        {
+          "text": "it",
+          "start": 19.13,
+          "end": 19.275,
+          "charStart": 277,
+          "charEnd": 279
+        },
+        {
+          "text": "could",
+          "start": 19.326,
+          "end": 19.689,
+          "charStart": 280,
+          "charEnd": 285
+        },
+        {
+          "text": "trigger",
+          "start": 19.739,
+          "end": 20.247,
+          "charStart": 286,
+          "charEnd": 293
+        },
+        {
+          "text": "rapid,",
+          "start": 20.298,
+          "end": 20.82,
+          "charStart": 294,
+          "charEnd": 300
+        },
+        {
+          "text": "uncontrolled",
+          "start": 20.871,
+          "end": 21.741,
+          "charStart": 301,
+          "charEnd": 313
+        },
+        {
+          "text": "model",
+          "start": 21.791,
+          "end": 22.154,
+          "charStart": 314,
+          "charEnd": 319
+        },
+        {
+          "text": "progress",
+          "start": 22.205,
+          "end": 22.785,
+          "charStart": 320,
+          "charEnd": 328
+        },
+        {
+          "text": "or",
+          "start": 22.836,
+          "end": 22.981,
+          "charStart": 329,
+          "charEnd": 331
+        },
+        {
+          "text": "help",
+          "start": 23.031,
+          "end": 23.321,
+          "charStart": 332,
+          "charEnd": 336
+        },
+        {
+          "text": "rival",
+          "start": 23.372,
+          "end": 23.735,
+          "charStart": 337,
+          "charEnd": 342
+        },
+        {
+          "text": "states",
+          "start": 23.786,
+          "end": 24.221,
+          "charStart": 343,
+          "charEnd": 349
+        },
+        {
+          "text": "close",
+          "start": 24.271,
+          "end": 24.634,
+          "charStart": 350,
+          "charEnd": 355
+        },
+        {
+          "text": "the",
+          "start": 24.685,
+          "end": 24.902,
+          "charStart": 356,
+          "charEnd": 359
+        },
+        {
+          "text": "capability",
+          "start": 24.953,
+          "end": 25.678,
+          "charStart": 360,
+          "charEnd": 370
+        },
+        {
+          "text": "gap.",
+          "start": 25.729,
+          "end": 26.251,
+          "charStart": 371,
+          "charEnd": 382
+        },
+        {
+          "text": "In",
+          "start": 26.302,
+          "end": 26.447,
+          "charStart": 383,
+          "charEnd": 385
+        },
+        {
+          "text": "the",
+          "start": 26.497,
+          "end": 26.715,
+          "charStart": 386,
+          "charEnd": 389
+        },
+        {
+          "text": "same",
+          "start": 26.766,
+          "end": 27.056,
+          "charStart": 390,
+          "charEnd": 394
+        },
+        {
+          "text": "post,",
+          "start": 27.107,
+          "end": 27.556,
+          "charStart": 395,
+          "charEnd": 400
+        },
+        {
+          "text": "Anthropic",
+          "start": 27.607,
+          "end": 28.259,
+          "charStart": 401,
+          "charEnd": 410
+        },
+        {
+          "text": "even",
+          "start": 28.31,
+          "end": 28.6,
+          "charStart": 411,
+          "charEnd": 415
+        },
+        {
+          "text": "voiced",
+          "start": 28.651,
+          "end": 29.086,
+          "charStart": 416,
+          "charEnd": 422
+        },
+        {
+          "text": "support",
+          "start": 29.137,
+          "end": 29.644,
+          "charStart": 423,
+          "charEnd": 430
+        },
+        {
+          "text": "for",
+          "start": 29.695,
+          "end": 29.913,
+          "charStart": 431,
+          "charEnd": 434
+        },
+        {
+          "text": "government",
+          "start": 29.963,
+          "end": 30.689,
+          "charStart": 435,
+          "charEnd": 445
+        },
+        {
+          "text": "rules",
+          "start": 30.739,
+          "end": 31.102,
+          "charStart": 446,
+          "charEnd": 451
+        },
+        {
+          "text": "that",
+          "start": 31.153,
+          "end": 31.443,
+          "charStart": 452,
+          "charEnd": 456
+        },
+        {
+          "text": "would",
+          "start": 31.493,
+          "end": 31.856,
+          "charStart": 457,
+          "charEnd": 462
+        },
+        {
+          "text": "impose",
+          "start": 31.907,
+          "end": 32.342,
+          "charStart": 463,
+          "charEnd": 469
+        },
+        {
+          "text": "60",
+          "start": 32.393,
+          "end": 32.538,
+          "charStart": 470,
+          "charEnd": 472
+        },
+        {
+          "text": "to",
+          "start": 32.588,
+          "end": 32.733,
+          "charStart": 473,
+          "charEnd": 475
+        },
+        {
+          "text": "90",
+          "start": 32.784,
+          "end": 32.929,
+          "charStart": 476,
+          "charEnd": 478
+        },
+        {
+          "text": "day",
+          "start": 32.98,
+          "end": 33.197,
+          "charStart": 479,
+          "charEnd": 482
+        },
+        {
+          "text": "waiting",
+          "start": 33.248,
+          "end": 33.756,
+          "charStart": 483,
+          "charEnd": 490
+        },
+        {
+          "text": "periods",
+          "start": 33.807,
+          "end": 34.314,
+          "charStart": 491,
+          "charEnd": 498
+        },
+        {
+          "text": "before",
+          "start": 34.365,
+          "end": 34.8,
+          "charStart": 499,
+          "charEnd": 505
+        },
+        {
+          "text": "major",
+          "start": 34.851,
+          "end": 35.213,
+          "charStart": 506,
+          "charEnd": 511
+        },
+        {
+          "text": "training",
+          "start": 35.264,
+          "end": 35.844,
+          "charStart": 512,
+          "charEnd": 520
+        },
+        {
+          "text": "runs",
+          "start": 35.895,
+          "end": 36.185,
+          "charStart": 521,
+          "charEnd": 525
+        },
+        {
+          "text": "can",
+          "start": 36.236,
+          "end": 36.453,
+          "charStart": 526,
+          "charEnd": 529
+        },
+        {
+          "text": "begin.",
+          "start": 36.504,
+          "end": 37.171,
+          "charStart": 530,
+          "charEnd": 543
+        }
+      ],
+      "opensSection": true,
+      "start": 53.102,
+      "end": 90.333
+    },
+    {
+      "segmentId": "b04",
+      "textHash": "83b7756a7cfc",
+      "spokenText": "Everyday coding and non-language machine learning work, like recommendation engines or fraud detection, remain open. Still, for independent AI researchers and startups paying 200 dollars a month for Claude Max, the message landed clearly: Anthropic trusts themselves to build frontier models with uncapped AI tools, while restricting the rest of the field from doing the same .",
+      "audioPath": "audio/b04-83b7756a7cfc.wav",
+      "audioDuration": 20.296,
+      "words": [
+        {
+          "text": "Everyday",
+          "start": 0.06,
+          "end": 0.492,
+          "charStart": 0,
+          "charEnd": 8
+        },
+        {
+          "text": "coding",
+          "start": 0.53,
+          "end": 0.853,
+          "charStart": 9,
+          "charEnd": 15
+        },
+        {
+          "text": "and",
+          "start": 0.891,
+          "end": 1.053,
+          "charStart": 16,
+          "charEnd": 19
+        },
+        {
+          "text": "non-language",
+          "start": 1.091,
+          "end": 1.739,
+          "charStart": 20,
+          "charEnd": 32
+        },
+        {
+          "text": "machine",
+          "start": 1.776,
+          "end": 2.154,
+          "charStart": 33,
+          "charEnd": 40
+        },
+        {
+          "text": "learning",
+          "start": 2.192,
+          "end": 2.624,
+          "charStart": 41,
+          "charEnd": 49
+        },
+        {
+          "text": "work,",
+          "start": 2.662,
+          "end": 2.996,
+          "charStart": 50,
+          "charEnd": 55
+        },
+        {
+          "text": "like",
+          "start": 3.034,
+          "end": 3.25,
+          "charStart": 56,
+          "charEnd": 60
+        },
+        {
+          "text": "recommendation",
+          "start": 3.288,
+          "end": 4.043,
+          "charStart": 61,
+          "charEnd": 75
+        },
+        {
+          "text": "engines",
+          "start": 4.081,
+          "end": 4.459,
+          "charStart": 76,
+          "charEnd": 83
+        },
+        {
+          "text": "or",
+          "start": 4.497,
+          "end": 4.605,
+          "charStart": 84,
+          "charEnd": 86
+        },
+        {
+          "text": "fraud",
+          "start": 4.643,
+          "end": 4.912,
+          "charStart": 87,
+          "charEnd": 92
+        },
+        {
+          "text": "detection,",
+          "start": 4.95,
+          "end": 5.555,
+          "charStart": 93,
+          "charEnd": 103
+        },
+        {
+          "text": "remain",
+          "start": 5.592,
+          "end": 5.916,
+          "charStart": 104,
+          "charEnd": 110
+        },
+        {
+          "text": "open.",
+          "start": 5.954,
+          "end": 6.397,
+          "charStart": 111,
+          "charEnd": 123
+        },
+        {
+          "text": "Still,",
+          "start": 6.434,
+          "end": 6.823,
+          "charStart": 124,
+          "charEnd": 130
+        },
+        {
+          "text": "for",
+          "start": 6.861,
+          "end": 7.023,
+          "charStart": 131,
+          "charEnd": 134
+        },
+        {
+          "text": "independent",
+          "start": 7.061,
+          "end": 7.654,
+          "charStart": 135,
+          "charEnd": 146
+        },
+        {
+          "text": "AI",
+          "start": 7.692,
+          "end": 7.8,
+          "charStart": 147,
+          "charEnd": 149
+        },
+        {
+          "text": "researchers",
+          "start": 7.838,
+          "end": 8.432,
+          "charStart": 150,
+          "charEnd": 161
+        },
+        {
+          "text": "and",
+          "start": 8.469,
+          "end": 8.631,
+          "charStart": 162,
+          "charEnd": 165
+        },
+        {
+          "text": "startups",
+          "start": 8.669,
+          "end": 9.101,
+          "charStart": 166,
+          "charEnd": 174
+        },
+        {
+          "text": "paying",
+          "start": 9.139,
+          "end": 9.463,
+          "charStart": 175,
+          "charEnd": 181
+        },
+        {
+          "text": "200",
+          "start": 9.5,
+          "end": 9.662,
+          "charStart": 182,
+          "charEnd": 185
+        },
+        {
+          "text": "dollars",
+          "start": 9.7,
+          "end": 10.078,
+          "charStart": 186,
+          "charEnd": 193
+        },
+        {
+          "text": "a",
+          "start": 10.116,
+          "end": 10.17,
+          "charStart": 194,
+          "charEnd": 195
+        },
+        {
+          "text": "month",
+          "start": 10.207,
+          "end": 10.477,
+          "charStart": 196,
+          "charEnd": 201
+        },
+        {
+          "text": "for",
+          "start": 10.515,
+          "end": 10.677,
+          "charStart": 202,
+          "charEnd": 205
+        },
+        {
+          "text": "Claude",
+          "start": 10.715,
+          "end": 11.039,
+          "charStart": 206,
+          "charEnd": 212
+        },
+        {
+          "text": "Max,",
+          "start": 11.076,
+          "end": 11.357,
+          "charStart": 213,
+          "charEnd": 217
+        },
+        {
+          "text": "the",
+          "start": 11.395,
+          "end": 11.557,
+          "charStart": 218,
+          "charEnd": 221
+        },
+        {
+          "text": "message",
+          "start": 11.595,
+          "end": 11.972,
+          "charStart": 222,
+          "charEnd": 229
+        },
+        {
+          "text": "landed",
+          "start": 12.01,
+          "end": 12.334,
+          "charStart": 230,
+          "charEnd": 236
+        },
+        {
+          "text": "clearly:",
+          "start": 12.372,
+          "end": 12.868,
+          "charStart": 237,
+          "charEnd": 245
+        },
+        {
+          "text": "Anthropic",
+          "start": 12.906,
+          "end": 13.392,
+          "charStart": 246,
+          "charEnd": 255
+        },
+        {
+          "text": "trusts",
+          "start": 13.43,
+          "end": 13.754,
+          "charStart": 256,
+          "charEnd": 262
+        },
+        {
+          "text": "themselves",
+          "start": 13.791,
+          "end": 14.331,
+          "charStart": 263,
+          "charEnd": 273
+        },
+        {
+          "text": "to",
+          "start": 14.369,
+          "end": 14.477,
+          "charStart": 274,
+          "charEnd": 276
+        },
+        {
+          "text": "build",
+          "start": 14.515,
+          "end": 14.784,
+          "charStart": 277,
+          "charEnd": 282
+        },
+        {
+          "text": "frontier",
+          "start": 14.822,
+          "end": 15.254,
+          "charStart": 283,
+          "charEnd": 291
+        },
+        {
+          "text": "models",
+          "start": 15.292,
+          "end": 15.616,
+          "charStart": 292,
+          "charEnd": 298
+        },
+        {
+          "text": "with",
+          "start": 15.653,
+          "end": 15.869,
+          "charStart": 299,
+          "charEnd": 303
+        },
+        {
+          "text": "uncapped",
+          "start": 15.907,
+          "end": 16.339,
+          "charStart": 304,
+          "charEnd": 312
+        },
+        {
+          "text": "AI",
+          "start": 16.377,
+          "end": 16.485,
+          "charStart": 313,
+          "charEnd": 315
+        },
+        {
+          "text": "tools,",
+          "start": 16.522,
+          "end": 16.911,
+          "charStart": 316,
+          "charEnd": 322
+        },
+        {
+          "text": "while",
+          "start": 16.949,
+          "end": 17.219,
+          "charStart": 323,
+          "charEnd": 328
+        },
+        {
+          "text": "restricting",
+          "start": 17.257,
+          "end": 17.85,
+          "charStart": 329,
+          "charEnd": 340
+        },
+        {
+          "text": "the",
+          "start": 17.888,
+          "end": 18.05,
+          "charStart": 341,
+          "charEnd": 344
+        },
+        {
+          "text": "rest",
+          "start": 18.088,
+          "end": 18.304,
+          "charStart": 345,
+          "charEnd": 349
+        },
+        {
+          "text": "of",
+          "start": 18.341,
+          "end": 18.449,
+          "charStart": 350,
+          "charEnd": 352
+        },
+        {
+          "text": "the",
+          "start": 18.487,
+          "end": 18.649,
+          "charStart": 353,
+          "charEnd": 356
+        },
+        {
+          "text": "field",
+          "start": 18.687,
+          "end": 18.957,
+          "charStart": 357,
+          "charEnd": 362
+        },
+        {
+          "text": "from",
+          "start": 18.995,
+          "end": 19.21,
+          "charStart": 363,
+          "charEnd": 367
+        },
+        {
+          "text": "doing",
+          "start": 19.248,
+          "end": 19.518,
+          "charStart": 368,
+          "charEnd": 373
+        },
+        {
+          "text": "the",
+          "start": 19.556,
+          "end": 19.718,
+          "charStart": 374,
+          "charEnd": 377
+        },
+        {
+          "text": "same",
+          "start": 19.756,
+          "end": 19.972,
+          "charStart": 378,
+          "charEnd": 382
+        },
+        {
+          "text": ".",
+          "start": 20.009,
+          "end": 20.236,
+          "charStart": 395,
+          "charEnd": 396
+        }
+      ],
+      "opensSection": false,
+      "start": 90.683,
+      "end": 110.979
+    },
+    {
+      "segmentId": "b05",
+      "textHash": "c518a235d099",
+      "spokenText": "Within hours, prominent leaders across AI and software called the decision out publicly. Hugging Face CEO Clement Delangue told McCandlish directly that restricting research makes the world less safe by concentrating extreme power in fewer hands. Critics like Oliver Molander pointed out an obvious historical irony: Anthropic and OpenAI would never have existed if Google researchers had patented or locked down the 2017 Transformer paper instead of publishing it openly. Hugging Face co-founder Julien Chaumond captured that sentiment in a viral cartoon showing Anthropic sawing off a ladder made of open research, PyTorch, and the Transformer paper.",
+      "audioPath": "audio/b05-c518a235d099.wav",
+      "audioDuration": 34.503,
+      "words": [
+        {
+          "text": "Within",
+          "start": 0.06,
+          "end": 0.382,
+          "charStart": 0,
+          "charEnd": 6
+        },
+        {
+          "text": "hours,",
+          "start": 0.419,
+          "end": 0.806,
+          "charStart": 7,
+          "charEnd": 13
+        },
+        {
+          "text": "prominent",
+          "start": 0.843,
+          "end": 1.326,
+          "charStart": 14,
+          "charEnd": 23
+        },
+        {
+          "text": "leaders",
+          "start": 1.364,
+          "end": 1.739,
+          "charStart": 24,
+          "charEnd": 31
+        },
+        {
+          "text": "across",
+          "start": 1.777,
+          "end": 2.099,
+          "charStart": 32,
+          "charEnd": 38
+        },
+        {
+          "text": "AI",
+          "start": 2.137,
+          "end": 2.244,
+          "charStart": 39,
+          "charEnd": 41
+        },
+        {
+          "text": "and",
+          "start": 2.281,
+          "end": 2.442,
+          "charStart": 42,
+          "charEnd": 45
+        },
+        {
+          "text": "software",
+          "start": 2.48,
+          "end": 2.909,
+          "charStart": 46,
+          "charEnd": 54
+        },
+        {
+          "text": "called",
+          "start": 2.947,
+          "end": 3.269,
+          "charStart": 55,
+          "charEnd": 61
+        },
+        {
+          "text": "the",
+          "start": 3.306,
+          "end": 3.467,
+          "charStart": 62,
+          "charEnd": 65
+        },
+        {
+          "text": "decision",
+          "start": 3.505,
+          "end": 3.934,
+          "charStart": 66,
+          "charEnd": 74
+        },
+        {
+          "text": "out",
+          "start": 3.972,
+          "end": 4.133,
+          "charStart": 75,
+          "charEnd": 78
+        },
+        {
+          "text": "publicly.",
+          "start": 4.17,
+          "end": 4.825,
+          "charStart": 79,
+          "charEnd": 95
+        },
+        {
+          "text": "Hugging",
+          "start": 4.862,
+          "end": 5.238,
+          "charStart": 96,
+          "charEnd": 103
+        },
+        {
+          "text": "Face",
+          "start": 5.275,
+          "end": 5.49,
+          "charStart": 104,
+          "charEnd": 108
+        },
+        {
+          "text": "CEO",
+          "start": 5.528,
+          "end": 5.689,
+          "charStart": 109,
+          "charEnd": 112
+        },
+        {
+          "text": "Clement",
+          "start": 5.726,
+          "end": 6.102,
+          "charStart": 113,
+          "charEnd": 120
+        },
+        {
+          "text": "Delangue",
+          "start": 6.139,
+          "end": 6.569,
+          "charStart": 121,
+          "charEnd": 129
+        },
+        {
+          "text": "told",
+          "start": 6.606,
+          "end": 6.821,
+          "charStart": 130,
+          "charEnd": 134
+        },
+        {
+          "text": "McCandlish",
+          "start": 6.858,
+          "end": 7.395,
+          "charStart": 135,
+          "charEnd": 145
+        },
+        {
+          "text": "directly",
+          "start": 7.432,
+          "end": 7.862,
+          "charStart": 146,
+          "charEnd": 154
+        },
+        {
+          "text": "that",
+          "start": 7.899,
+          "end": 8.114,
+          "charStart": 155,
+          "charEnd": 159
+        },
+        {
+          "text": "restricting",
+          "start": 8.151,
+          "end": 8.742,
+          "charStart": 160,
+          "charEnd": 171
+        },
+        {
+          "text": "research",
+          "start": 8.779,
+          "end": 9.208,
+          "charStart": 172,
+          "charEnd": 180
+        },
+        {
+          "text": "makes",
+          "start": 9.246,
+          "end": 9.514,
+          "charStart": 181,
+          "charEnd": 186
+        },
+        {
+          "text": "the",
+          "start": 9.552,
+          "end": 9.713,
+          "charStart": 187,
+          "charEnd": 190
+        },
+        {
+          "text": "world",
+          "start": 9.75,
+          "end": 10.019,
+          "charStart": 191,
+          "charEnd": 196
+        },
+        {
+          "text": "less",
+          "start": 10.056,
+          "end": 10.271,
+          "charStart": 197,
+          "charEnd": 201
+        },
+        {
+          "text": "safe",
+          "start": 10.308,
+          "end": 10.523,
+          "charStart": 202,
+          "charEnd": 206
+        },
+        {
+          "text": "by",
+          "start": 10.561,
+          "end": 10.668,
+          "charStart": 207,
+          "charEnd": 209
+        },
+        {
+          "text": "concentrating",
+          "start": 10.705,
+          "end": 11.403,
+          "charStart": 210,
+          "charEnd": 223
+        },
+        {
+          "text": "extreme",
+          "start": 11.441,
+          "end": 11.816,
+          "charStart": 224,
+          "charEnd": 231
+        },
+        {
+          "text": "power",
+          "start": 11.854,
+          "end": 12.122,
+          "charStart": 232,
+          "charEnd": 237
+        },
+        {
+          "text": "in",
+          "start": 12.16,
+          "end": 12.267,
+          "charStart": 238,
+          "charEnd": 240
+        },
+        {
+          "text": "fewer",
+          "start": 12.304,
+          "end": 12.573,
+          "charStart": 241,
+          "charEnd": 246
+        },
+        {
+          "text": "hands.",
+          "start": 12.61,
+          "end": 13.104,
+          "charStart": 247,
+          "charEnd": 260
+        },
+        {
+          "text": "Critics",
+          "start": 13.141,
+          "end": 13.517,
+          "charStart": 261,
+          "charEnd": 268
+        },
+        {
+          "text": "like",
+          "start": 13.555,
+          "end": 13.769,
+          "charStart": 269,
+          "charEnd": 273
+        },
+        {
+          "text": "Oliver",
+          "start": 13.807,
+          "end": 14.129,
+          "charStart": 274,
+          "charEnd": 280
+        },
+        {
+          "text": "Molander",
+          "start": 14.166,
+          "end": 14.596,
+          "charStart": 281,
+          "charEnd": 289
+        },
+        {
+          "text": "pointed",
+          "start": 14.633,
+          "end": 15.009,
+          "charStart": 290,
+          "charEnd": 297
+        },
+        {
+          "text": "out",
+          "start": 15.046,
+          "end": 15.207,
+          "charStart": 298,
+          "charEnd": 301
+        },
+        {
+          "text": "an",
+          "start": 15.245,
+          "end": 15.352,
+          "charStart": 302,
+          "charEnd": 304
+        },
+        {
+          "text": "obvious",
+          "start": 15.39,
+          "end": 15.765,
+          "charStart": 305,
+          "charEnd": 312
+        },
+        {
+          "text": "historical",
+          "start": 15.803,
+          "end": 16.339,
+          "charStart": 313,
+          "charEnd": 323
+        },
+        {
+          "text": "irony:",
+          "start": 16.377,
+          "end": 16.763,
+          "charStart": 324,
+          "charEnd": 330
+        },
+        {
+          "text": "Anthropic",
+          "start": 16.801,
+          "end": 17.284,
+          "charStart": 331,
+          "charEnd": 340
+        },
+        {
+          "text": "and",
+          "start": 17.321,
+          "end": 17.482,
+          "charStart": 341,
+          "charEnd": 344
+        },
+        {
+          "text": "OpenAI",
+          "start": 17.52,
+          "end": 17.842,
+          "charStart": 345,
+          "charEnd": 351
+        },
+        {
+          "text": "would",
+          "start": 17.879,
+          "end": 18.148,
+          "charStart": 352,
+          "charEnd": 357
+        },
+        {
+          "text": "never",
+          "start": 18.185,
+          "end": 18.453,
+          "charStart": 358,
+          "charEnd": 363
+        },
+        {
+          "text": "have",
+          "start": 18.491,
+          "end": 18.706,
+          "charStart": 364,
+          "charEnd": 368
+        },
+        {
+          "text": "existed",
+          "start": 18.743,
+          "end": 19.119,
+          "charStart": 369,
+          "charEnd": 376
+        },
+        {
+          "text": "if",
+          "start": 19.156,
+          "end": 19.264,
+          "charStart": 377,
+          "charEnd": 379
+        },
+        {
+          "text": "Google",
+          "start": 19.301,
+          "end": 19.623,
+          "charStart": 380,
+          "charEnd": 386
+        },
+        {
+          "text": "researchers",
+          "start": 19.661,
+          "end": 20.251,
+          "charStart": 387,
+          "charEnd": 398
+        },
+        {
+          "text": "had",
+          "start": 20.288,
+          "end": 20.449,
+          "charStart": 399,
+          "charEnd": 402
+        },
+        {
+          "text": "patented",
+          "start": 20.487,
+          "end": 20.916,
+          "charStart": 403,
+          "charEnd": 411
+        },
+        {
+          "text": "or",
+          "start": 20.954,
+          "end": 21.061,
+          "charStart": 412,
+          "charEnd": 414
+        },
+        {
+          "text": "locked",
+          "start": 21.099,
+          "end": 21.421,
+          "charStart": 415,
+          "charEnd": 421
+        },
+        {
+          "text": "down",
+          "start": 21.458,
+          "end": 21.673,
+          "charStart": 422,
+          "charEnd": 426
+        },
+        {
+          "text": "the",
+          "start": 21.71,
+          "end": 21.871,
+          "charStart": 427,
+          "charEnd": 430
+        },
+        {
+          "text": "2017",
+          "start": 21.909,
+          "end": 22.123,
+          "charStart": 431,
+          "charEnd": 435
+        },
+        {
+          "text": "Transformer",
+          "start": 22.161,
+          "end": 22.751,
+          "charStart": 436,
+          "charEnd": 447
+        },
+        {
+          "text": "paper",
+          "start": 22.789,
+          "end": 23.057,
+          "charStart": 448,
+          "charEnd": 453
+        },
+        {
+          "text": "instead",
+          "start": 23.095,
+          "end": 23.47,
+          "charStart": 454,
+          "charEnd": 461
+        },
+        {
+          "text": "of",
+          "start": 23.508,
+          "end": 23.615,
+          "charStart": 462,
+          "charEnd": 464
+        },
+        {
+          "text": "publishing",
+          "start": 23.653,
+          "end": 24.189,
+          "charStart": 465,
+          "charEnd": 475
+        },
+        {
+          "text": "it",
+          "start": 24.227,
+          "end": 24.334,
+          "charStart": 476,
+          "charEnd": 478
+        },
+        {
+          "text": "openly.",
+          "start": 24.372,
+          "end": 24.919,
+          "charStart": 479,
+          "charEnd": 493
+        },
+        {
+          "text": "Hugging",
+          "start": 24.957,
+          "end": 25.332,
+          "charStart": 494,
+          "charEnd": 501
+        },
+        {
+          "text": "Face",
+          "start": 25.37,
+          "end": 25.584,
+          "charStart": 502,
+          "charEnd": 506
+        },
+        {
+          "text": "co-founder",
+          "start": 25.622,
+          "end": 26.158,
+          "charStart": 507,
+          "charEnd": 517
+        },
+        {
+          "text": "Julien",
+          "start": 26.196,
+          "end": 26.518,
+          "charStart": 518,
+          "charEnd": 524
+        },
+        {
+          "text": "Chaumond",
+          "start": 26.556,
+          "end": 26.985,
+          "charStart": 525,
+          "charEnd": 533
+        },
+        {
+          "text": "captured",
+          "start": 27.022,
+          "end": 27.452,
+          "charStart": 534,
+          "charEnd": 542
+        },
+        {
+          "text": "that",
+          "start": 27.489,
+          "end": 27.704,
+          "charStart": 543,
+          "charEnd": 547
+        },
+        {
+          "text": "sentiment",
+          "start": 27.741,
+          "end": 28.224,
+          "charStart": 548,
+          "charEnd": 557
+        },
+        {
+          "text": "in",
+          "start": 28.262,
+          "end": 28.369,
+          "charStart": 558,
+          "charEnd": 560
+        },
+        {
+          "text": "a",
+          "start": 28.407,
+          "end": 28.46,
+          "charStart": 561,
+          "charEnd": 562
+        },
+        {
+          "text": "viral",
+          "start": 28.498,
+          "end": 28.766,
+          "charStart": 563,
+          "charEnd": 568
+        },
+        {
+          "text": "cartoon",
+          "start": 28.804,
+          "end": 29.179,
+          "charStart": 569,
+          "charEnd": 576
+        },
+        {
+          "text": "showing",
+          "start": 29.217,
+          "end": 29.592,
+          "charStart": 577,
+          "charEnd": 584
+        },
+        {
+          "text": "Anthropic",
+          "start": 29.63,
+          "end": 30.113,
+          "charStart": 585,
+          "charEnd": 594
+        },
+        {
+          "text": "sawing",
+          "start": 30.15,
+          "end": 30.472,
+          "charStart": 595,
+          "charEnd": 601
+        },
+        {
+          "text": "off",
+          "start": 30.51,
+          "end": 30.671,
+          "charStart": 602,
+          "charEnd": 605
+        },
+        {
+          "text": "a",
+          "start": 30.709,
+          "end": 30.762,
+          "charStart": 606,
+          "charEnd": 607
+        },
+        {
+          "text": "ladder",
+          "start": 30.8,
+          "end": 31.122,
+          "charStart": 608,
+          "charEnd": 614
+        },
+        {
+          "text": "made",
+          "start": 31.159,
+          "end": 31.374,
+          "charStart": 615,
+          "charEnd": 619
+        },
+        {
+          "text": "of",
+          "start": 31.411,
+          "end": 31.519,
+          "charStart": 620,
+          "charEnd": 622
+        },
+        {
+          "text": "open",
+          "start": 31.556,
+          "end": 31.771,
+          "charStart": 623,
+          "charEnd": 627
+        },
+        {
+          "text": "research,",
+          "start": 31.808,
+          "end": 32.356,
+          "charStart": 628,
+          "charEnd": 637
+        },
+        {
+          "text": "PyTorch,",
+          "start": 32.393,
+          "end": 32.887,
+          "charStart": 638,
+          "charEnd": 646
+        },
+        {
+          "text": "and",
+          "start": 32.925,
+          "end": 33.085,
+          "charStart": 647,
+          "charEnd": 650
+        },
+        {
+          "text": "the",
+          "start": 33.123,
+          "end": 33.284,
+          "charStart": 651,
+          "charEnd": 654
+        },
+        {
+          "text": "Transformer",
+          "start": 33.322,
+          "end": 33.912,
+          "charStart": 655,
+          "charEnd": 666
+        },
+        {
+          "text": "paper.",
+          "start": 33.949,
+          "end": 34.443,
+          "charStart": 667,
+          "charEnd": 673
+        }
+      ],
+      "opensSection": true,
+      "start": 111.879,
+      "end": 146.382
+    },
+    {
+      "segmentId": "b06",
+      "textHash": "cb9847dba0ab",
+      "spokenText": "Even broader tech leaders questioned how aggressively Anthropic enforces these boundaries. Elon Musk posted to over two million viewers that the blast radius of Anthropic's safeguards has been way too large, pointing out that Epic Games CEO Tim Sweeney once had his account suspended just for doing math research. Musk warned that because almost every future software product will involve AI, overly broad blocks risk disrupting legitimate technology work across the industry.",
+      "audioPath": "audio/b06-cb9847dba0ab.wav",
+      "audioDuration": 23.809,
+      "words": [
+        {
+          "text": "Even",
+          "start": 0.06,
+          "end": 0.263,
+          "charStart": 0,
+          "charEnd": 4
+        },
+        {
+          "text": "broader",
+          "start": 0.299,
+          "end": 0.654,
+          "charStart": 5,
+          "charEnd": 12
+        },
+        {
+          "text": "tech",
+          "start": 0.689,
+          "end": 0.892,
+          "charStart": 13,
+          "charEnd": 17
+        },
+        {
+          "text": "leaders",
+          "start": 0.928,
+          "end": 1.283,
+          "charStart": 18,
+          "charEnd": 25
+        },
+        {
+          "text": "questioned",
+          "start": 1.319,
+          "end": 1.826,
+          "charStart": 26,
+          "charEnd": 36
+        },
+        {
+          "text": "how",
+          "start": 1.862,
+          "end": 2.014,
+          "charStart": 37,
+          "charEnd": 40
+        },
+        {
+          "text": "aggressively",
+          "start": 2.05,
+          "end": 2.659,
+          "charStart": 41,
+          "charEnd": 53
+        },
+        {
+          "text": "Anthropic",
+          "start": 2.694,
+          "end": 3.151,
+          "charStart": 54,
+          "charEnd": 63
+        },
+        {
+          "text": "enforces",
+          "start": 3.187,
+          "end": 3.593,
+          "charStart": 64,
+          "charEnd": 72
+        },
+        {
+          "text": "these",
+          "start": 3.628,
+          "end": 3.882,
+          "charStart": 73,
+          "charEnd": 78
+        },
+        {
+          "text": "boundaries.",
+          "start": 3.918,
+          "end": 4.638,
+          "charStart": 79,
+          "charEnd": 90
+        },
+        {
+          "text": "Elon",
+          "start": 4.674,
+          "end": 4.877,
+          "charStart": 91,
+          "charEnd": 95
+        },
+        {
+          "text": "Musk",
+          "start": 4.913,
+          "end": 5.116,
+          "charStart": 96,
+          "charEnd": 100
+        },
+        {
+          "text": "posted",
+          "start": 5.151,
+          "end": 5.456,
+          "charStart": 101,
+          "charEnd": 107
+        },
+        {
+          "text": "to",
+          "start": 5.491,
+          "end": 5.593,
+          "charStart": 108,
+          "charEnd": 110
+        },
+        {
+          "text": "over",
+          "start": 5.628,
+          "end": 5.831,
+          "charStart": 111,
+          "charEnd": 115
+        },
+        {
+          "text": "two",
+          "start": 5.867,
+          "end": 6.019,
+          "charStart": 116,
+          "charEnd": 119
+        },
+        {
+          "text": "million",
+          "start": 6.055,
+          "end": 6.41,
+          "charStart": 120,
+          "charEnd": 127
+        },
+        {
+          "text": "viewers",
+          "start": 6.445,
+          "end": 6.801,
+          "charStart": 128,
+          "charEnd": 135
+        },
+        {
+          "text": "that",
+          "start": 6.836,
+          "end": 7.039,
+          "charStart": 136,
+          "charEnd": 140
+        },
+        {
+          "text": "the",
+          "start": 7.075,
+          "end": 7.227,
+          "charStart": 141,
+          "charEnd": 144
+        },
+        {
+          "text": "blast",
+          "start": 7.263,
+          "end": 7.516,
+          "charStart": 145,
+          "charEnd": 150
+        },
+        {
+          "text": "radius",
+          "start": 7.552,
+          "end": 7.857,
+          "charStart": 151,
+          "charEnd": 157
+        },
+        {
+          "text": "of",
+          "start": 7.892,
+          "end": 7.994,
+          "charStart": 158,
+          "charEnd": 160
+        },
+        {
+          "text": "Anthropic's",
+          "start": 8.029,
+          "end": 8.587,
+          "charStart": 161,
+          "charEnd": 172
+        },
+        {
+          "text": "safeguards",
+          "start": 8.623,
+          "end": 9.131,
+          "charStart": 173,
+          "charEnd": 183
+        },
+        {
+          "text": "has",
+          "start": 9.166,
+          "end": 9.318,
+          "charStart": 184,
+          "charEnd": 187
+        },
+        {
+          "text": "been",
+          "start": 9.354,
+          "end": 9.557,
+          "charStart": 188,
+          "charEnd": 192
+        },
+        {
+          "text": "way",
+          "start": 9.592,
+          "end": 9.745,
+          "charStart": 193,
+          "charEnd": 196
+        },
+        {
+          "text": "too",
+          "start": 9.78,
+          "end": 9.933,
+          "charStart": 197,
+          "charEnd": 200
+        },
+        {
+          "text": "large,",
+          "start": 9.968,
+          "end": 10.334,
+          "charStart": 201,
+          "charEnd": 207
+        },
+        {
+          "text": "pointing",
+          "start": 10.369,
+          "end": 10.775,
+          "charStart": 208,
+          "charEnd": 216
+        },
+        {
+          "text": "out",
+          "start": 10.811,
+          "end": 10.963,
+          "charStart": 217,
+          "charEnd": 220
+        },
+        {
+          "text": "that",
+          "start": 10.998,
+          "end": 11.201,
+          "charStart": 221,
+          "charEnd": 225
+        },
+        {
+          "text": "Epic",
+          "start": 11.237,
+          "end": 11.44,
+          "charStart": 226,
+          "charEnd": 230
+        },
+        {
+          "text": "Games",
+          "start": 11.476,
+          "end": 11.729,
+          "charStart": 231,
+          "charEnd": 236
+        },
+        {
+          "text": "CEO",
+          "start": 11.765,
+          "end": 11.917,
+          "charStart": 237,
+          "charEnd": 240
+        },
+        {
+          "text": "Tim",
+          "start": 11.953,
+          "end": 12.105,
+          "charStart": 241,
+          "charEnd": 244
+        },
+        {
+          "text": "Sweeney",
+          "start": 12.141,
+          "end": 12.496,
+          "charStart": 245,
+          "charEnd": 252
+        },
+        {
+          "text": "once",
+          "start": 12.531,
+          "end": 12.734,
+          "charStart": 253,
+          "charEnd": 257
+        },
+        {
+          "text": "had",
+          "start": 12.77,
+          "end": 12.922,
+          "charStart": 258,
+          "charEnd": 261
+        },
+        {
+          "text": "his",
+          "start": 12.958,
+          "end": 13.11,
+          "charStart": 262,
+          "charEnd": 265
+        },
+        {
+          "text": "account",
+          "start": 13.146,
+          "end": 13.501,
+          "charStart": 266,
+          "charEnd": 273
+        },
+        {
+          "text": "suspended",
+          "start": 13.536,
+          "end": 13.993,
+          "charStart": 274,
+          "charEnd": 283
+        },
+        {
+          "text": "just",
+          "start": 14.029,
+          "end": 14.232,
+          "charStart": 284,
+          "charEnd": 288
+        },
+        {
+          "text": "for",
+          "start": 14.267,
+          "end": 14.42,
+          "charStart": 289,
+          "charEnd": 292
+        },
+        {
+          "text": "doing",
+          "start": 14.455,
+          "end": 14.709,
+          "charStart": 293,
+          "charEnd": 298
+        },
+        {
+          "text": "math",
+          "start": 14.744,
+          "end": 14.947,
+          "charStart": 299,
+          "charEnd": 303
+        },
+        {
+          "text": "research.",
+          "start": 14.983,
+          "end": 15.602,
+          "charStart": 304,
+          "charEnd": 320
+        },
+        {
+          "text": "Musk",
+          "start": 15.638,
+          "end": 15.841,
+          "charStart": 321,
+          "charEnd": 325
+        },
+        {
+          "text": "warned",
+          "start": 15.876,
+          "end": 16.181,
+          "charStart": 326,
+          "charEnd": 332
+        },
+        {
+          "text": "that",
+          "start": 16.216,
+          "end": 16.419,
+          "charStart": 333,
+          "charEnd": 337
+        },
+        {
+          "text": "because",
+          "start": 16.455,
+          "end": 16.81,
+          "charStart": 338,
+          "charEnd": 345
+        },
+        {
+          "text": "almost",
+          "start": 16.846,
+          "end": 17.15,
+          "charStart": 346,
+          "charEnd": 352
+        },
+        {
+          "text": "every",
+          "start": 17.186,
+          "end": 17.44,
+          "charStart": 353,
+          "charEnd": 358
+        },
+        {
+          "text": "future",
+          "start": 17.475,
+          "end": 17.78,
+          "charStart": 359,
+          "charEnd": 365
+        },
+        {
+          "text": "software",
+          "start": 17.815,
+          "end": 18.221,
+          "charStart": 366,
+          "charEnd": 374
+        },
+        {
+          "text": "product",
+          "start": 18.257,
+          "end": 18.612,
+          "charStart": 375,
+          "charEnd": 382
+        },
+        {
+          "text": "will",
+          "start": 18.648,
+          "end": 18.851,
+          "charStart": 383,
+          "charEnd": 387
+        },
+        {
+          "text": "involve",
+          "start": 18.886,
+          "end": 19.242,
+          "charStart": 388,
+          "charEnd": 395
+        },
+        {
+          "text": "AI,",
+          "start": 19.277,
+          "end": 19.49,
+          "charStart": 396,
+          "charEnd": 399
+        },
+        {
+          "text": "overly",
+          "start": 19.526,
+          "end": 19.83,
+          "charStart": 400,
+          "charEnd": 406
+        },
+        {
+          "text": "broad",
+          "start": 19.866,
+          "end": 20.12,
+          "charStart": 407,
+          "charEnd": 412
+        },
+        {
+          "text": "blocks",
+          "start": 20.155,
+          "end": 20.46,
+          "charStart": 413,
+          "charEnd": 419
+        },
+        {
+          "text": "risk",
+          "start": 20.495,
+          "end": 20.698,
+          "charStart": 420,
+          "charEnd": 424
+        },
+        {
+          "text": "disrupting",
+          "start": 20.734,
+          "end": 21.242,
+          "charStart": 425,
+          "charEnd": 435
+        },
+        {
+          "text": "legitimate",
+          "start": 21.277,
+          "end": 21.785,
+          "charStart": 436,
+          "charEnd": 446
+        },
+        {
+          "text": "technology",
+          "start": 21.82,
+          "end": 22.328,
+          "charStart": 447,
+          "charEnd": 457
+        },
+        {
+          "text": "work",
+          "start": 22.363,
+          "end": 22.566,
+          "charStart": 458,
+          "charEnd": 462
+        },
+        {
+          "text": "across",
+          "start": 22.602,
+          "end": 22.906,
+          "charStart": 463,
+          "charEnd": 469
+        },
+        {
+          "text": "the",
+          "start": 22.942,
+          "end": 23.094,
+          "charStart": 470,
+          "charEnd": 473
+        },
+        {
+          "text": "industry.",
+          "start": 23.13,
+          "end": 23.749,
+          "charStart": 474,
+          "charEnd": 490
+        }
+      ],
+      "opensSection": false,
+      "start": 146.732,
+      "end": 170.541
+    },
+    {
+      "segmentId": "b07",
+      "textHash": "d17bb2bd6f5d",
+      "spokenText": "One exchange on X made the frustration even worse. When AI Toolkit creator Ostris announced he was cancelling his 200-dollar-a-month Claude subscription, an Anthropic staff member named Edwin Arbus replied that he had looked at Ostris's website and would need to inspect the exact methods behind his image tokenizer work before confirming whether it was allowed. That reply passed two million views and hardened the backlash, because paying developers do not want to submit their private code to a vendor for permission just to keep working.",
+      "audioPath": "audio/b07-d17bb2bd6f5d.wav",
+      "audioDuration": 30.657,
+      "words": [
+        {
+          "text": "One",
+          "start": 0.06,
+          "end": 0.234,
+          "charStart": 0,
+          "charEnd": 3
+        },
+        {
+          "text": "exchange",
+          "start": 0.274,
+          "end": 0.737,
+          "charStart": 4,
+          "charEnd": 12
+        },
+        {
+          "text": "on",
+          "start": 0.778,
+          "end": 0.894,
+          "charStart": 13,
+          "charEnd": 15
+        },
+        {
+          "text": "X",
+          "start": 0.934,
+          "end": 0.992,
+          "charStart": 16,
+          "charEnd": 17
+        },
+        {
+          "text": "made",
+          "start": 1.033,
+          "end": 1.264,
+          "charStart": 18,
+          "charEnd": 22
+        },
+        {
+          "text": "the",
+          "start": 1.305,
+          "end": 1.478,
+          "charStart": 23,
+          "charEnd": 26
+        },
+        {
+          "text": "frustration",
+          "start": 1.519,
+          "end": 2.156,
+          "charStart": 27,
+          "charEnd": 38
+        },
+        {
+          "text": "even",
+          "start": 2.196,
+          "end": 2.428,
+          "charStart": 39,
+          "charEnd": 43
+        },
+        {
+          "text": "worse.",
+          "start": 2.468,
+          "end": 3.001,
+          "charStart": 44,
+          "charEnd": 50
+        },
+        {
+          "text": "When",
+          "start": 3.041,
+          "end": 3.273,
+          "charStart": 51,
+          "charEnd": 55
+        },
+        {
+          "text": "AI",
+          "start": 3.313,
+          "end": 3.429,
+          "charStart": 56,
+          "charEnd": 58
+        },
+        {
+          "text": "Toolkit",
+          "start": 3.47,
+          "end": 3.875,
+          "charStart": 59,
+          "charEnd": 66
+        },
+        {
+          "text": "creator",
+          "start": 3.915,
+          "end": 4.321,
+          "charStart": 67,
+          "charEnd": 74
+        },
+        {
+          "text": "Ostris",
+          "start": 4.361,
+          "end": 4.709,
+          "charStart": 75,
+          "charEnd": 81
+        },
+        {
+          "text": "announced",
+          "start": 4.749,
+          "end": 5.27,
+          "charStart": 82,
+          "charEnd": 91
+        },
+        {
+          "text": "he",
+          "start": 5.311,
+          "end": 5.426,
+          "charStart": 92,
+          "charEnd": 94
+        },
+        {
+          "text": "was",
+          "start": 5.467,
+          "end": 5.641,
+          "charStart": 95,
+          "charEnd": 98
+        },
+        {
+          "text": "cancelling",
+          "start": 5.681,
+          "end": 6.26,
+          "charStart": 99,
+          "charEnd": 109
+        },
+        {
+          "text": "his",
+          "start": 6.301,
+          "end": 6.474,
+          "charStart": 110,
+          "charEnd": 113
+        },
+        {
+          "text": "200-dollar-a-month",
+          "start": 6.515,
+          "end": 7.557,
+          "charStart": 114,
+          "charEnd": 132
+        },
+        {
+          "text": "Claude",
+          "start": 7.597,
+          "end": 7.945,
+          "charStart": 133,
+          "charEnd": 139
+        },
+        {
+          "text": "subscription,",
+          "start": 7.985,
+          "end": 8.807,
+          "charStart": 140,
+          "charEnd": 153
+        },
+        {
+          "text": "an",
+          "start": 8.848,
+          "end": 8.963,
+          "charStart": 154,
+          "charEnd": 156
+        },
+        {
+          "text": "Anthropic",
+          "start": 9.004,
+          "end": 9.525,
+          "charStart": 157,
+          "charEnd": 166
+        },
+        {
+          "text": "staff",
+          "start": 9.566,
+          "end": 9.855,
+          "charStart": 167,
+          "charEnd": 172
+        },
+        {
+          "text": "member",
+          "start": 9.896,
+          "end": 10.243,
+          "charStart": 173,
+          "charEnd": 179
+        },
+        {
+          "text": "named",
+          "start": 10.283,
+          "end": 10.573,
+          "charStart": 180,
+          "charEnd": 185
+        },
+        {
+          "text": "Edwin",
+          "start": 10.613,
+          "end": 10.903,
+          "charStart": 186,
+          "charEnd": 191
+        },
+        {
+          "text": "Arbus",
+          "start": 10.943,
+          "end": 11.233,
+          "charStart": 192,
+          "charEnd": 197
+        },
+        {
+          "text": "replied",
+          "start": 11.273,
+          "end": 11.679,
+          "charStart": 198,
+          "charEnd": 205
+        },
+        {
+          "text": "that",
+          "start": 11.719,
+          "end": 11.951,
+          "charStart": 206,
+          "charEnd": 210
+        },
+        {
+          "text": "he",
+          "start": 11.991,
+          "end": 12.107,
+          "charStart": 211,
+          "charEnd": 213
+        },
+        {
+          "text": "had",
+          "start": 12.147,
+          "end": 12.321,
+          "charStart": 214,
+          "charEnd": 217
+        },
+        {
+          "text": "looked",
+          "start": 12.362,
+          "end": 12.709,
+          "charStart": 218,
+          "charEnd": 224
+        },
+        {
+          "text": "at",
+          "start": 12.749,
+          "end": 12.865,
+          "charStart": 225,
+          "charEnd": 227
+        },
+        {
+          "text": "Ostris's",
+          "start": 12.906,
+          "end": 13.369,
+          "charStart": 228,
+          "charEnd": 236
+        },
+        {
+          "text": "website",
+          "start": 13.409,
+          "end": 13.815,
+          "charStart": 237,
+          "charEnd": 244
+        },
+        {
+          "text": "and",
+          "start": 13.855,
+          "end": 14.029,
+          "charStart": 245,
+          "charEnd": 248
+        },
+        {
+          "text": "would",
+          "start": 14.069,
+          "end": 14.359,
+          "charStart": 249,
+          "charEnd": 254
+        },
+        {
+          "text": "need",
+          "start": 14.399,
+          "end": 14.631,
+          "charStart": 255,
+          "charEnd": 259
+        },
+        {
+          "text": "to",
+          "start": 14.671,
+          "end": 14.787,
+          "charStart": 260,
+          "charEnd": 262
+        },
+        {
+          "text": "inspect",
+          "start": 14.828,
+          "end": 15.233,
+          "charStart": 263,
+          "charEnd": 270
+        },
+        {
+          "text": "the",
+          "start": 15.274,
+          "end": 15.447,
+          "charStart": 271,
+          "charEnd": 274
+        },
+        {
+          "text": "exact",
+          "start": 15.488,
+          "end": 15.777,
+          "charStart": 275,
+          "charEnd": 280
+        },
+        {
+          "text": "methods",
+          "start": 15.818,
+          "end": 16.223,
+          "charStart": 281,
+          "charEnd": 288
+        },
+        {
+          "text": "behind",
+          "start": 16.263,
+          "end": 16.611,
+          "charStart": 289,
+          "charEnd": 295
+        },
+        {
+          "text": "his",
+          "start": 16.651,
+          "end": 16.825,
+          "charStart": 296,
+          "charEnd": 299
+        },
+        {
+          "text": "image",
+          "start": 16.865,
+          "end": 17.155,
+          "charStart": 300,
+          "charEnd": 305
+        },
+        {
+          "text": "tokenizer",
+          "start": 17.195,
+          "end": 17.716,
+          "charStart": 306,
+          "charEnd": 315
+        },
+        {
+          "text": "work",
+          "start": 17.757,
+          "end": 17.989,
+          "charStart": 316,
+          "charEnd": 320
+        },
+        {
+          "text": "before",
+          "start": 18.029,
+          "end": 18.376,
+          "charStart": 321,
+          "charEnd": 327
+        },
+        {
+          "text": "confirming",
+          "start": 18.417,
+          "end": 18.996,
+          "charStart": 328,
+          "charEnd": 338
+        },
+        {
+          "text": "whether",
+          "start": 19.036,
+          "end": 19.442,
+          "charStart": 339,
+          "charEnd": 346
+        },
+        {
+          "text": "it",
+          "start": 19.482,
+          "end": 19.598,
+          "charStart": 347,
+          "charEnd": 349
+        },
+        {
+          "text": "was",
+          "start": 19.638,
+          "end": 19.812,
+          "charStart": 350,
+          "charEnd": 353
+        },
+        {
+          "text": "allowed.",
+          "start": 19.853,
+          "end": 20.501,
+          "charStart": 354,
+          "charEnd": 369
+        },
+        {
+          "text": "That",
+          "start": 20.541,
+          "end": 20.773,
+          "charStart": 370,
+          "charEnd": 374
+        },
+        {
+          "text": "reply",
+          "start": 20.814,
+          "end": 21.103,
+          "charStart": 375,
+          "charEnd": 380
+        },
+        {
+          "text": "passed",
+          "start": 21.144,
+          "end": 21.491,
+          "charStart": 381,
+          "charEnd": 387
+        },
+        {
+          "text": "two",
+          "start": 21.531,
+          "end": 21.705,
+          "charStart": 388,
+          "charEnd": 391
+        },
+        {
+          "text": "million",
+          "start": 21.746,
+          "end": 22.151,
+          "charStart": 392,
+          "charEnd": 399
+        },
+        {
+          "text": "views",
+          "start": 22.191,
+          "end": 22.481,
+          "charStart": 400,
+          "charEnd": 405
+        },
+        {
+          "text": "and",
+          "start": 22.521,
+          "end": 22.695,
+          "charStart": 406,
+          "charEnd": 409
+        },
+        {
+          "text": "hardened",
+          "start": 22.736,
+          "end": 23.199,
+          "charStart": 410,
+          "charEnd": 418
+        },
+        {
+          "text": "the",
+          "start": 23.239,
+          "end": 23.413,
+          "charStart": 419,
+          "charEnd": 422
+        },
+        {
+          "text": "backlash,",
+          "start": 23.453,
+          "end": 24.044,
+          "charStart": 423,
+          "charEnd": 432
+        },
+        {
+          "text": "because",
+          "start": 24.084,
+          "end": 24.49,
+          "charStart": 433,
+          "charEnd": 440
+        },
+        {
+          "text": "paying",
+          "start": 24.53,
+          "end": 24.877,
+          "charStart": 441,
+          "charEnd": 447
+        },
+        {
+          "text": "developers",
+          "start": 24.918,
+          "end": 25.497,
+          "charStart": 448,
+          "charEnd": 458
+        },
+        {
+          "text": "do",
+          "start": 25.537,
+          "end": 25.653,
+          "charStart": 459,
+          "charEnd": 461
+        },
+        {
+          "text": "not",
+          "start": 25.694,
+          "end": 25.867,
+          "charStart": 462,
+          "charEnd": 465
+        },
+        {
+          "text": "want",
+          "start": 25.908,
+          "end": 26.139,
+          "charStart": 466,
+          "charEnd": 470
+        },
+        {
+          "text": "to",
+          "start": 26.18,
+          "end": 26.296,
+          "charStart": 471,
+          "charEnd": 473
+        },
+        {
+          "text": "submit",
+          "start": 26.336,
+          "end": 26.684,
+          "charStart": 474,
+          "charEnd": 480
+        },
+        {
+          "text": "their",
+          "start": 26.724,
+          "end": 27.014,
+          "charStart": 481,
+          "charEnd": 486
+        },
+        {
+          "text": "private",
+          "start": 27.054,
+          "end": 27.459,
+          "charStart": 487,
+          "charEnd": 494
+        },
+        {
+          "text": "code",
+          "start": 27.5,
+          "end": 27.731,
+          "charStart": 495,
+          "charEnd": 499
+        },
+        {
+          "text": "to",
+          "start": 27.772,
+          "end": 27.888,
+          "charStart": 500,
+          "charEnd": 502
+        },
+        {
+          "text": "a",
+          "start": 27.928,
+          "end": 27.986,
+          "charStart": 503,
+          "charEnd": 504
+        },
+        {
+          "text": "vendor",
+          "start": 28.027,
+          "end": 28.374,
+          "charStart": 505,
+          "charEnd": 511
+        },
+        {
+          "text": "for",
+          "start": 28.415,
+          "end": 28.588,
+          "charStart": 512,
+          "charEnd": 515
+        },
+        {
+          "text": "permission",
+          "start": 28.629,
+          "end": 29.208,
+          "charStart": 516,
+          "charEnd": 526
+        },
+        {
+          "text": "just",
+          "start": 29.248,
+          "end": 29.48,
+          "charStart": 527,
+          "charEnd": 531
+        },
+        {
+          "text": "to",
+          "start": 29.52,
+          "end": 29.636,
+          "charStart": 532,
+          "charEnd": 534
+        },
+        {
+          "text": "keep",
+          "start": 29.677,
+          "end": 29.908,
+          "charStart": 535,
+          "charEnd": 539
+        },
+        {
+          "text": "working.",
+          "start": 29.949,
+          "end": 30.597,
+          "charStart": 540,
+          "charEnd": 548
+        }
+      ],
+      "opensSection": false,
+      "start": 170.891,
+      "end": 201.548
+    },
+    {
+      "segmentId": "b08",
+      "textHash": "8cf21e40371d",
+      "spokenText": "By December 19, developers began posting screenshots of cancelled Claude Max accounts under the hashtag declaude, including well-known AI researcher Nathan Lambert. Others went further and created a protest license on GitHub called MIT plus No Claude, or MITNC one point zero. It grants standard open-source rights to everyone on earth except Anthropic, barring Anthropic's crawlers, employees, and training pipelines from touching the code.",
+      "audioPath": "audio/b08-8cf21e40371d.wav",
+      "audioDuration": 23.818,
+      "words": [
+        {
+          "text": "By",
+          "start": 0.06,
+          "end": 0.168,
+          "charStart": 0,
+          "charEnd": 2
+        },
+        {
+          "text": "December",
+          "start": 0.206,
+          "end": 0.638,
+          "charStart": 3,
+          "charEnd": 11
+        },
+        {
+          "text": "19,",
+          "start": 0.676,
+          "end": 0.902,
+          "charStart": 12,
+          "charEnd": 15
+        },
+        {
+          "text": "developers",
+          "start": 0.94,
+          "end": 1.48,
+          "charStart": 16,
+          "charEnd": 26
+        },
+        {
+          "text": "began",
+          "start": 1.518,
+          "end": 1.788,
+          "charStart": 27,
+          "charEnd": 32
+        },
+        {
+          "text": "posting",
+          "start": 1.826,
+          "end": 2.204,
+          "charStart": 33,
+          "charEnd": 40
+        },
+        {
+          "text": "screenshots",
+          "start": 2.241,
+          "end": 2.835,
+          "charStart": 41,
+          "charEnd": 52
+        },
+        {
+          "text": "of",
+          "start": 2.873,
+          "end": 2.981,
+          "charStart": 53,
+          "charEnd": 55
+        },
+        {
+          "text": "cancelled",
+          "start": 3.019,
+          "end": 3.505,
+          "charStart": 56,
+          "charEnd": 65
+        },
+        {
+          "text": "Claude",
+          "start": 3.543,
+          "end": 3.867,
+          "charStart": 66,
+          "charEnd": 72
+        },
+        {
+          "text": "Max",
+          "start": 3.904,
+          "end": 4.066,
+          "charStart": 73,
+          "charEnd": 76
+        },
+        {
+          "text": "accounts",
+          "start": 4.104,
+          "end": 4.536,
+          "charStart": 77,
+          "charEnd": 85
+        },
+        {
+          "text": "under",
+          "start": 4.574,
+          "end": 4.844,
+          "charStart": 86,
+          "charEnd": 91
+        },
+        {
+          "text": "the",
+          "start": 4.882,
+          "end": 5.044,
+          "charStart": 92,
+          "charEnd": 95
+        },
+        {
+          "text": "hashtag",
+          "start": 5.081,
+          "end": 5.459,
+          "charStart": 96,
+          "charEnd": 103
+        },
+        {
+          "text": "declaude,",
+          "start": 5.497,
+          "end": 6.048,
+          "charStart": 104,
+          "charEnd": 113
+        },
+        {
+          "text": "including",
+          "start": 6.086,
+          "end": 6.572,
+          "charStart": 114,
+          "charEnd": 123
+        },
+        {
+          "text": "well-known",
+          "start": 6.609,
+          "end": 7.149,
+          "charStart": 124,
+          "charEnd": 134
+        },
+        {
+          "text": "AI",
+          "start": 7.187,
+          "end": 7.295,
+          "charStart": 135,
+          "charEnd": 137
+        },
+        {
+          "text": "researcher",
+          "start": 7.333,
+          "end": 7.873,
+          "charStart": 138,
+          "charEnd": 148
+        },
+        {
+          "text": "Nathan",
+          "start": 7.911,
+          "end": 8.235,
+          "charStart": 149,
+          "charEnd": 155
+        },
+        {
+          "text": "Lambert.",
+          "start": 8.272,
+          "end": 8.877,
+          "charStart": 156,
+          "charEnd": 171
+        },
+        {
+          "text": "Others",
+          "start": 8.915,
+          "end": 9.239,
+          "charStart": 172,
+          "charEnd": 178
+        },
+        {
+          "text": "went",
+          "start": 9.277,
+          "end": 9.493,
+          "charStart": 179,
+          "charEnd": 183
+        },
+        {
+          "text": "further",
+          "start": 9.531,
+          "end": 9.909,
+          "charStart": 184,
+          "charEnd": 191
+        },
+        {
+          "text": "and",
+          "start": 9.946,
+          "end": 10.108,
+          "charStart": 192,
+          "charEnd": 195
+        },
+        {
+          "text": "created",
+          "start": 10.146,
+          "end": 10.524,
+          "charStart": 196,
+          "charEnd": 203
+        },
+        {
+          "text": "a",
+          "start": 10.562,
+          "end": 10.616,
+          "charStart": 204,
+          "charEnd": 205
+        },
+        {
+          "text": "protest",
+          "start": 10.654,
+          "end": 11.032,
+          "charStart": 206,
+          "charEnd": 213
+        },
+        {
+          "text": "license",
+          "start": 11.069,
+          "end": 11.447,
+          "charStart": 214,
+          "charEnd": 221
+        },
+        {
+          "text": "on",
+          "start": 11.485,
+          "end": 11.593,
+          "charStart": 222,
+          "charEnd": 224
+        },
+        {
+          "text": "GitHub",
+          "start": 11.631,
+          "end": 11.955,
+          "charStart": 225,
+          "charEnd": 231
+        },
+        {
+          "text": "called",
+          "start": 11.993,
+          "end": 12.317,
+          "charStart": 232,
+          "charEnd": 238
+        },
+        {
+          "text": "MIT",
+          "start": 12.354,
+          "end": 12.516,
+          "charStart": 239,
+          "charEnd": 242
+        },
+        {
+          "text": "plus",
+          "start": 12.554,
+          "end": 12.77,
+          "charStart": 243,
+          "charEnd": 247
+        },
+        {
+          "text": "No",
+          "start": 12.808,
+          "end": 12.916,
+          "charStart": 248,
+          "charEnd": 250
+        },
+        {
+          "text": "Claude,",
+          "start": 12.954,
+          "end": 13.397,
+          "charStart": 251,
+          "charEnd": 258
+        },
+        {
+          "text": "or",
+          "start": 13.434,
+          "end": 13.542,
+          "charStart": 259,
+          "charEnd": 261
+        },
+        {
+          "text": "MITNC",
+          "start": 13.58,
+          "end": 13.85,
+          "charStart": 262,
+          "charEnd": 267
+        },
+        {
+          "text": "one",
+          "start": 13.888,
+          "end": 14.05,
+          "charStart": 268,
+          "charEnd": 271
+        },
+        {
+          "text": "point",
+          "start": 14.088,
+          "end": 14.358,
+          "charStart": 272,
+          "charEnd": 277
+        },
+        {
+          "text": "zero.",
+          "start": 14.395,
+          "end": 14.838,
+          "charStart": 278,
+          "charEnd": 290
+        },
+        {
+          "text": "It",
+          "start": 14.876,
+          "end": 14.984,
+          "charStart": 291,
+          "charEnd": 293
+        },
+        {
+          "text": "grants",
+          "start": 15.022,
+          "end": 15.346,
+          "charStart": 294,
+          "charEnd": 300
+        },
+        {
+          "text": "standard",
+          "start": 15.384,
+          "end": 15.815,
+          "charStart": 301,
+          "charEnd": 309
+        },
+        {
+          "text": "open-source",
+          "start": 15.853,
+          "end": 16.447,
+          "charStart": 310,
+          "charEnd": 321
+        },
+        {
+          "text": "rights",
+          "start": 16.485,
+          "end": 16.809,
+          "charStart": 322,
+          "charEnd": 328
+        },
+        {
+          "text": "to",
+          "start": 16.847,
+          "end": 16.955,
+          "charStart": 329,
+          "charEnd": 331
+        },
+        {
+          "text": "everyone",
+          "start": 16.993,
+          "end": 17.424,
+          "charStart": 332,
+          "charEnd": 340
+        },
+        {
+          "text": "on",
+          "start": 17.462,
+          "end": 17.57,
+          "charStart": 341,
+          "charEnd": 343
+        },
+        {
+          "text": "earth",
+          "start": 17.608,
+          "end": 17.878,
+          "charStart": 344,
+          "charEnd": 349
+        },
+        {
+          "text": "except",
+          "start": 17.916,
+          "end": 18.24,
+          "charStart": 350,
+          "charEnd": 356
+        },
+        {
+          "text": "Anthropic,",
+          "start": 18.278,
+          "end": 18.882,
+          "charStart": 357,
+          "charEnd": 367
+        },
+        {
+          "text": "barring",
+          "start": 18.92,
+          "end": 19.298,
+          "charStart": 368,
+          "charEnd": 375
+        },
+        {
+          "text": "Anthropic's",
+          "start": 19.336,
+          "end": 19.93,
+          "charStart": 376,
+          "charEnd": 387
+        },
+        {
+          "text": "crawlers,",
+          "start": 19.968,
+          "end": 20.518,
+          "charStart": 388,
+          "charEnd": 397
+        },
+        {
+          "text": "employees,",
+          "start": 20.556,
+          "end": 21.161,
+          "charStart": 398,
+          "charEnd": 408
+        },
+        {
+          "text": "and",
+          "start": 21.199,
+          "end": 21.361,
+          "charStart": 409,
+          "charEnd": 412
+        },
+        {
+          "text": "training",
+          "start": 21.398,
+          "end": 21.83,
+          "charStart": 413,
+          "charEnd": 421
+        },
+        {
+          "text": "pipelines",
+          "start": 21.868,
+          "end": 22.354,
+          "charStart": 422,
+          "charEnd": 431
+        },
+        {
+          "text": "from",
+          "start": 22.392,
+          "end": 22.608,
+          "charStart": 432,
+          "charEnd": 436
+        },
+        {
+          "text": "touching",
+          "start": 22.646,
+          "end": 23.078,
+          "charStart": 437,
+          "charEnd": 445
+        },
+        {
+          "text": "the",
+          "start": 23.115,
+          "end": 23.277,
+          "charStart": 446,
+          "charEnd": 449
+        },
+        {
+          "text": "code.",
+          "start": 23.315,
+          "end": 23.758,
+          "charStart": 450,
+          "charEnd": 462
+        }
+      ],
+      "opensSection": true,
+      "start": 202.448,
+      "end": 226.266
+    },
+    {
+      "segmentId": "b09",
+      "textHash": "3d6e0a596081",
+      "spokenText": "The license gained thousands of stars within 48 hours, even though legal observers noted that banning a specific company disqualifies it from official Open Source Initiative compliance. What that reaction shows is that this fight is about far more than legal enforceability. Developers had spent years choosing Claude because Anthropic felt like the most engineer-friendly lab in AI.",
+      "audioPath": "audio/b09-3d6e0a596081.wav",
+      "audioDuration": 25.492,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.06,
+          "end": 0.262,
+          "charStart": 0,
+          "charEnd": 3
+        },
+        {
+          "text": "license",
+          "start": 0.309,
+          "end": 0.781,
+          "charStart": 4,
+          "charEnd": 11
+        },
+        {
+          "text": "gained",
+          "start": 0.828,
+          "end": 1.232,
+          "charStart": 12,
+          "charEnd": 18
+        },
+        {
+          "text": "thousands",
+          "start": 1.279,
+          "end": 1.885,
+          "charStart": 19,
+          "charEnd": 28
+        },
+        {
+          "text": "of",
+          "start": 1.932,
+          "end": 2.067,
+          "charStart": 29,
+          "charEnd": 31
+        },
+        {
+          "text": "stars",
+          "start": 2.114,
+          "end": 2.451,
+          "charStart": 32,
+          "charEnd": 37
+        },
+        {
+          "text": "within",
+          "start": 2.498,
+          "end": 2.902,
+          "charStart": 38,
+          "charEnd": 44
+        },
+        {
+          "text": "48",
+          "start": 2.949,
+          "end": 3.084,
+          "charStart": 45,
+          "charEnd": 47
+        },
+        {
+          "text": "hours,",
+          "start": 3.131,
+          "end": 3.616,
+          "charStart": 48,
+          "charEnd": 54
+        },
+        {
+          "text": "even",
+          "start": 3.663,
+          "end": 3.933,
+          "charStart": 55,
+          "charEnd": 59
+        },
+        {
+          "text": "though",
+          "start": 3.98,
+          "end": 4.384,
+          "charStart": 60,
+          "charEnd": 66
+        },
+        {
+          "text": "legal",
+          "start": 4.431,
+          "end": 4.768,
+          "charStart": 67,
+          "charEnd": 72
+        },
+        {
+          "text": "observers",
+          "start": 4.815,
+          "end": 5.421,
+          "charStart": 73,
+          "charEnd": 82
+        },
+        {
+          "text": "noted",
+          "start": 5.468,
+          "end": 5.805,
+          "charStart": 83,
+          "charEnd": 88
+        },
+        {
+          "text": "that",
+          "start": 5.852,
+          "end": 6.122,
+          "charStart": 89,
+          "charEnd": 93
+        },
+        {
+          "text": "banning",
+          "start": 6.169,
+          "end": 6.64,
+          "charStart": 94,
+          "charEnd": 101
+        },
+        {
+          "text": "a",
+          "start": 6.688,
+          "end": 6.755,
+          "charStart": 102,
+          "charEnd": 103
+        },
+        {
+          "text": "specific",
+          "start": 6.802,
+          "end": 7.341,
+          "charStart": 104,
+          "charEnd": 112
+        },
+        {
+          "text": "company",
+          "start": 7.388,
+          "end": 7.86,
+          "charStart": 113,
+          "charEnd": 120
+        },
+        {
+          "text": "disqualifies",
+          "start": 7.907,
+          "end": 8.715,
+          "charStart": 121,
+          "charEnd": 133
+        },
+        {
+          "text": "it",
+          "start": 8.762,
+          "end": 8.897,
+          "charStart": 134,
+          "charEnd": 136
+        },
+        {
+          "text": "from",
+          "start": 8.944,
+          "end": 9.213,
+          "charStart": 137,
+          "charEnd": 141
+        },
+        {
+          "text": "official",
+          "start": 9.26,
+          "end": 9.799,
+          "charStart": 142,
+          "charEnd": 150
+        },
+        {
+          "text": "Open",
+          "start": 9.846,
+          "end": 10.116,
+          "charStart": 151,
+          "charEnd": 155
+        },
+        {
+          "text": "Source",
+          "start": 10.163,
+          "end": 10.567,
+          "charStart": 156,
+          "charEnd": 162
+        },
+        {
+          "text": "Initiative",
+          "start": 10.614,
+          "end": 11.288,
+          "charStart": 163,
+          "charEnd": 173
+        },
+        {
+          "text": "compliance.",
+          "start": 11.335,
+          "end": 12.291,
+          "charStart": 174,
+          "charEnd": 192
+        },
+        {
+          "text": "What",
+          "start": 12.339,
+          "end": 12.608,
+          "charStart": 193,
+          "charEnd": 197
+        },
+        {
+          "text": "that",
+          "start": 12.655,
+          "end": 12.924,
+          "charStart": 198,
+          "charEnd": 202
+        },
+        {
+          "text": "reaction",
+          "start": 12.972,
+          "end": 13.51,
+          "charStart": 203,
+          "charEnd": 211
+        },
+        {
+          "text": "shows",
+          "start": 13.558,
+          "end": 13.894,
+          "charStart": 212,
+          "charEnd": 217
+        },
+        {
+          "text": "is",
+          "start": 13.942,
+          "end": 14.076,
+          "charStart": 218,
+          "charEnd": 220
+        },
+        {
+          "text": "that",
+          "start": 14.123,
+          "end": 14.393,
+          "charStart": 221,
+          "charEnd": 225
+        },
+        {
+          "text": "this",
+          "start": 14.44,
+          "end": 14.709,
+          "charStart": 226,
+          "charEnd": 230
+        },
+        {
+          "text": "fight",
+          "start": 14.756,
+          "end": 15.093,
+          "charStart": 231,
+          "charEnd": 236
+        },
+        {
+          "text": "is",
+          "start": 15.14,
+          "end": 15.275,
+          "charStart": 237,
+          "charEnd": 239
+        },
+        {
+          "text": "about",
+          "start": 15.322,
+          "end": 15.659,
+          "charStart": 240,
+          "charEnd": 245
+        },
+        {
+          "text": "far",
+          "start": 15.706,
+          "end": 15.908,
+          "charStart": 246,
+          "charEnd": 249
+        },
+        {
+          "text": "more",
+          "start": 15.955,
+          "end": 16.225,
+          "charStart": 250,
+          "charEnd": 254
+        },
+        {
+          "text": "than",
+          "start": 16.272,
+          "end": 16.541,
+          "charStart": 255,
+          "charEnd": 259
+        },
+        {
+          "text": "legal",
+          "start": 16.589,
+          "end": 16.925,
+          "charStart": 260,
+          "charEnd": 265
+        },
+        {
+          "text": "enforceability.",
+          "start": 16.972,
+          "end": 18.198,
+          "charStart": 266,
+          "charEnd": 281
+        },
+        {
+          "text": "Developers",
+          "start": 18.245,
+          "end": 18.919,
+          "charStart": 282,
+          "charEnd": 292
+        },
+        {
+          "text": "had",
+          "start": 18.966,
+          "end": 19.168,
+          "charStart": 293,
+          "charEnd": 296
+        },
+        {
+          "text": "spent",
+          "start": 19.215,
+          "end": 19.552,
+          "charStart": 297,
+          "charEnd": 302
+        },
+        {
+          "text": "years",
+          "start": 19.599,
+          "end": 19.936,
+          "charStart": 303,
+          "charEnd": 308
+        },
+        {
+          "text": "choosing",
+          "start": 19.983,
+          "end": 20.522,
+          "charStart": 309,
+          "charEnd": 317
+        },
+        {
+          "text": "Claude",
+          "start": 20.569,
+          "end": 20.973,
+          "charStart": 318,
+          "charEnd": 324
+        },
+        {
+          "text": "because",
+          "start": 21.02,
+          "end": 21.492,
+          "charStart": 325,
+          "charEnd": 332
+        },
+        {
+          "text": "Anthropic",
+          "start": 21.539,
+          "end": 22.145,
+          "charStart": 333,
+          "charEnd": 342
+        },
+        {
+          "text": "felt",
+          "start": 22.192,
+          "end": 22.462,
+          "charStart": 343,
+          "charEnd": 347
+        },
+        {
+          "text": "like",
+          "start": 22.509,
+          "end": 22.778,
+          "charStart": 348,
+          "charEnd": 352
+        },
+        {
+          "text": "the",
+          "start": 22.825,
+          "end": 23.027,
+          "charStart": 353,
+          "charEnd": 356
+        },
+        {
+          "text": "most",
+          "start": 23.075,
+          "end": 23.344,
+          "charStart": 357,
+          "charEnd": 361
+        },
+        {
+          "text": "engineer-friendly",
+          "start": 23.391,
+          "end": 24.536,
+          "charStart": 362,
+          "charEnd": 379
+        },
+        {
+          "text": "lab",
+          "start": 24.583,
+          "end": 24.785,
+          "charStart": 380,
+          "charEnd": 383
+        },
+        {
+          "text": "in",
+          "start": 24.833,
+          "end": 24.967,
+          "charStart": 384,
+          "charEnd": 386
+        },
+        {
+          "text": "AI.",
+          "start": 25.014,
+          "end": 25.432,
+          "charStart": 387,
+          "charEnd": 390
+        }
+      ],
+      "opensSection": false,
+      "start": 226.616,
+      "end": 252.108
+    },
+    {
+      "segmentId": "b10",
+      "textHash": "813e2439780a",
+      "spokenText": "By capping public models while keeping internal research uncapped, Anthropic handed open-weight labs and rival model makers their best recruiting pitch of the year . When a company built on decades of open scientific papers starts deciding who is allowed to do research, trust evaporates quickly—and in software, once developers rewrite their workflows around a competitor, they rarely come back.",
+      "audioPath": "audio/b10-813e2439780a.wav",
+      "audioDuration": 21.164,
+      "words": [
+        {
+          "text": "By",
+          "start": 0.06,
+          "end": 0.168,
+          "charStart": 0,
+          "charEnd": 2
+        },
+        {
+          "text": "capping",
+          "start": 0.205,
+          "end": 0.582,
+          "charStart": 3,
+          "charEnd": 10
+        },
+        {
+          "text": "public",
+          "start": 0.62,
+          "end": 0.943,
+          "charStart": 11,
+          "charEnd": 17
+        },
+        {
+          "text": "models",
+          "start": 0.981,
+          "end": 1.304,
+          "charStart": 18,
+          "charEnd": 24
+        },
+        {
+          "text": "while",
+          "start": 1.342,
+          "end": 1.611,
+          "charStart": 25,
+          "charEnd": 30
+        },
+        {
+          "text": "keeping",
+          "start": 1.649,
+          "end": 2.026,
+          "charStart": 31,
+          "charEnd": 38
+        },
+        {
+          "text": "internal",
+          "start": 2.064,
+          "end": 2.495,
+          "charStart": 39,
+          "charEnd": 47
+        },
+        {
+          "text": "research",
+          "start": 2.532,
+          "end": 2.963,
+          "charStart": 48,
+          "charEnd": 56
+        },
+        {
+          "text": "uncapped,",
+          "start": 3.001,
+          "end": 3.55,
+          "charStart": 57,
+          "charEnd": 66
+        },
+        {
+          "text": "Anthropic",
+          "start": 3.588,
+          "end": 4.073,
+          "charStart": 67,
+          "charEnd": 76
+        },
+        {
+          "text": "handed",
+          "start": 4.11,
+          "end": 4.434,
+          "charStart": 77,
+          "charEnd": 83
+        },
+        {
+          "text": "open-weight",
+          "start": 4.471,
+          "end": 5.064,
+          "charStart": 84,
+          "charEnd": 95
+        },
+        {
+          "text": "labs",
+          "start": 5.102,
+          "end": 5.317,
+          "charStart": 96,
+          "charEnd": 100
+        },
+        {
+          "text": "and",
+          "start": 5.355,
+          "end": 5.516,
+          "charStart": 101,
+          "charEnd": 104
+        },
+        {
+          "text": "rival",
+          "start": 5.554,
+          "end": 5.823,
+          "charStart": 105,
+          "charEnd": 110
+        },
+        {
+          "text": "model",
+          "start": 5.861,
+          "end": 6.13,
+          "charStart": 111,
+          "charEnd": 116
+        },
+        {
+          "text": "makers",
+          "start": 6.168,
+          "end": 6.491,
+          "charStart": 117,
+          "charEnd": 123
+        },
+        {
+          "text": "their",
+          "start": 6.529,
+          "end": 6.798,
+          "charStart": 124,
+          "charEnd": 129
+        },
+        {
+          "text": "best",
+          "start": 6.836,
+          "end": 7.051,
+          "charStart": 130,
+          "charEnd": 134
+        },
+        {
+          "text": "recruiting",
+          "start": 7.089,
+          "end": 7.628,
+          "charStart": 135,
+          "charEnd": 145
+        },
+        {
+          "text": "pitch",
+          "start": 7.665,
+          "end": 7.935,
+          "charStart": 146,
+          "charEnd": 151
+        },
+        {
+          "text": "of",
+          "start": 7.972,
+          "end": 8.08,
+          "charStart": 152,
+          "charEnd": 154
+        },
+        {
+          "text": "the",
+          "start": 8.118,
+          "end": 8.279,
+          "charStart": 155,
+          "charEnd": 158
+        },
+        {
+          "text": "year",
+          "start": 8.317,
+          "end": 8.533,
+          "charStart": 159,
+          "charEnd": 163
+        },
+        {
+          "text": ".",
+          "start": 8.57,
+          "end": 8.796,
+          "charStart": 176,
+          "charEnd": 177
+        },
+        {
+          "text": "When",
+          "start": 8.834,
+          "end": 9.05,
+          "charStart": 178,
+          "charEnd": 182
+        },
+        {
+          "text": "a",
+          "start": 9.087,
+          "end": 9.141,
+          "charStart": 183,
+          "charEnd": 184
+        },
+        {
+          "text": "company",
+          "start": 9.179,
+          "end": 9.556,
+          "charStart": 185,
+          "charEnd": 192
+        },
+        {
+          "text": "built",
+          "start": 9.594,
+          "end": 9.863,
+          "charStart": 193,
+          "charEnd": 198
+        },
+        {
+          "text": "on",
+          "start": 9.901,
+          "end": 10.008,
+          "charStart": 199,
+          "charEnd": 201
+        },
+        {
+          "text": "decades",
+          "start": 10.046,
+          "end": 10.423,
+          "charStart": 202,
+          "charEnd": 209
+        },
+        {
+          "text": "of",
+          "start": 10.461,
+          "end": 10.569,
+          "charStart": 210,
+          "charEnd": 212
+        },
+        {
+          "text": "open",
+          "start": 10.606,
+          "end": 10.822,
+          "charStart": 213,
+          "charEnd": 217
+        },
+        {
+          "text": "scientific",
+          "start": 10.859,
+          "end": 11.398,
+          "charStart": 218,
+          "charEnd": 228
+        },
+        {
+          "text": "papers",
+          "start": 11.436,
+          "end": 11.759,
+          "charStart": 229,
+          "charEnd": 235
+        },
+        {
+          "text": "starts",
+          "start": 11.797,
+          "end": 12.12,
+          "charStart": 236,
+          "charEnd": 242
+        },
+        {
+          "text": "deciding",
+          "start": 12.157,
+          "end": 12.588,
+          "charStart": 243,
+          "charEnd": 251
+        },
+        {
+          "text": "who",
+          "start": 12.626,
+          "end": 12.788,
+          "charStart": 252,
+          "charEnd": 255
+        },
+        {
+          "text": "is",
+          "start": 12.825,
+          "end": 12.933,
+          "charStart": 256,
+          "charEnd": 258
+        },
+        {
+          "text": "allowed",
+          "start": 12.971,
+          "end": 13.348,
+          "charStart": 259,
+          "charEnd": 266
+        },
+        {
+          "text": "to",
+          "start": 13.386,
+          "end": 13.493,
+          "charStart": 267,
+          "charEnd": 269
+        },
+        {
+          "text": "do",
+          "start": 13.531,
+          "end": 13.639,
+          "charStart": 270,
+          "charEnd": 272
+        },
+        {
+          "text": "research,",
+          "start": 13.676,
+          "end": 14.226,
+          "charStart": 273,
+          "charEnd": 282
+        },
+        {
+          "text": "trust",
+          "start": 14.263,
+          "end": 14.533,
+          "charStart": 283,
+          "charEnd": 288
+        },
+        {
+          "text": "evaporates",
+          "start": 14.571,
+          "end": 15.109,
+          "charStart": 289,
+          "charEnd": 299
+        },
+        {
+          "text": "quickly—and",
+          "start": 15.147,
+          "end": 15.804,
+          "charStart": 300,
+          "charEnd": 311
+        },
+        {
+          "text": "in",
+          "start": 15.842,
+          "end": 15.949,
+          "charStart": 312,
+          "charEnd": 314
+        },
+        {
+          "text": "software,",
+          "start": 15.987,
+          "end": 16.536,
+          "charStart": 315,
+          "charEnd": 324
+        },
+        {
+          "text": "once",
+          "start": 16.574,
+          "end": 16.79,
+          "charStart": 325,
+          "charEnd": 329
+        },
+        {
+          "text": "developers",
+          "start": 16.827,
+          "end": 17.366,
+          "charStart": 330,
+          "charEnd": 340
+        },
+        {
+          "text": "rewrite",
+          "start": 17.404,
+          "end": 17.781,
+          "charStart": 341,
+          "charEnd": 348
+        },
+        {
+          "text": "their",
+          "start": 17.818,
+          "end": 18.088,
+          "charStart": 349,
+          "charEnd": 354
+        },
+        {
+          "text": "workflows",
+          "start": 18.125,
+          "end": 18.61,
+          "charStart": 355,
+          "charEnd": 364
+        },
+        {
+          "text": "around",
+          "start": 18.648,
+          "end": 18.971,
+          "charStart": 365,
+          "charEnd": 371
+        },
+        {
+          "text": "a",
+          "start": 19.009,
+          "end": 19.063,
+          "charStart": 372,
+          "charEnd": 373
+        },
+        {
+          "text": "competitor,",
+          "start": 19.1,
+          "end": 19.757,
+          "charStart": 374,
+          "charEnd": 385
+        },
+        {
+          "text": "they",
+          "start": 19.795,
+          "end": 20.011,
+          "charStart": 386,
+          "charEnd": 390
+        },
+        {
+          "text": "rarely",
+          "start": 20.048,
+          "end": 20.371,
+          "charStart": 391,
+          "charEnd": 397
+        },
+        {
+          "text": "come",
+          "start": 20.409,
+          "end": 20.625,
+          "charStart": 398,
+          "charEnd": 402
+        },
+        {
+          "text": "back.",
+          "start": 20.662,
+          "end": 21.104,
+          "charStart": 403,
+          "charEnd": 408
+        }
+      ],
+      "opensSection": true,
+      "start": 253.008,
+      "end": 274.172
+    }
+  ]
+}

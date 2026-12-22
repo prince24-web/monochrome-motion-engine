@@ -1,0 +1,150 @@
+[
+  {
+    "path": "/assets/creator-sam-mccandlish-dec-18-2026-announcement--fb1fc3.jpg",
+    "width": 893,
+    "height": 1024,
+    "kind": "upload",
+    "subject": "Sam McCandlish Dec 18 2026 announcement tweet (31M views) blocking LLM pretraining research",
+    "caption": null,
+    "sourceId": null,
+    "sourceUrl": "file:c:\\Users\\hp\\Desktop\\motion engine\\kinetic\\projects\\anthropic\\tweets\\tweet-sam-mccandlish.jpg"
+  },
+  {
+    "path": "/assets/creator-oliver-molander-tweet-on-google-open-sou-ad24f9.jpg",
+    "width": 1024,
+    "height": 639,
+    "kind": "upload",
+    "subject": "Oliver Molander tweet on Google open sourcing the 2017 Transformer paper",
+    "caption": null,
+    "sourceId": null,
+    "sourceUrl": "file:c:\\Users\\hp\\Desktop\\motion engine\\kinetic\\projects\\anthropic\\tweets\\tweet-oliver-molander.jpg"
+  },
+  {
+    "path": "/assets/creator-elon-musk-2-2m-view-tweet-on-safeguard-b-425796.jpg",
+    "width": 1009,
+    "height": 1024,
+    "kind": "upload",
+    "subject": "Elon Musk 2.2M-view tweet on safeguard blast radius and Tim Sweeney math research suspension",
+    "caption": null,
+    "sourceId": null,
+    "sourceUrl": "file:c:\\Users\\hp\\Desktop\\motion engine\\kinetic\\projects\\anthropic\\tweets\\tweet-elon-musk.jpg"
+  },
+  {
+    "path": "/assets/creator-nathan-lambert-tweet-cancelling-claude-m-a5770c.jpg",
+    "width": 908,
+    "height": 1024,
+    "kind": "upload",
+    "subject": "Nathan Lambert tweet cancelling Claude Max subscription (378K views)",
+    "caption": null,
+    "sourceId": null,
+    "sourceUrl": "file:c:\\Users\\hp\\Desktop\\motion engine\\kinetic\\projects\\anthropic\\tweets\\tweet-nathan-lambert.jpg"
+  },
+  {
+    "path": "/assets/creator-ostris-tweet-calling-claude-a-month-pape-174826.jpg",
+    "width": 1024,
+    "height": 813,
+    "kind": "upload",
+    "subject": "Ostris tweet calling Claude a /month paperweight (300K views)",
+    "caption": null,
+    "sourceId": null,
+    "sourceUrl": "file:c:\\Users\\hp\\Desktop\\motion engine\\kinetic\\projects\\anthropic\\tweets\\tweet-ostris.jpg"
+  },
+  {
+    "path": "/assets/creator-edwin-arbus-anthropic-staff-reply-asking-11880d.jpg",
+    "width": 1024,
+    "height": 651,
+    "kind": "upload",
+    "subject": "Edwin Arbus Anthropic staff reply asking to see Ostris exact tokenizer methods (2.3M views)",
+    "caption": null,
+    "sourceId": null,
+    "sourceUrl": "file:c:\\Users\\hp\\Desktop\\motion engine\\kinetic\\projects\\anthropic\\tweets\\tweet-edwin-arbus.jpg"
+  },
+  {
+    "path": "/assets/article-www-anthropic-com-e9cb98.png",
+    "width": 2560,
+    "height": 1800,
+    "kind": "article",
+    "subject": null,
+    "caption": "pretraining",
+    "sourceId": null,
+    "sourceUrl": "https://www.anthropic.com/news/expanding-our-safeguards-on-ai-research",
+    "headline": "Not Found \\ Anthropic",
+    "highlight": []
+  },
+  {
+    "path": "/assets/article-arxiv-org-08b864.png",
+    "width": 2560,
+    "height": 1800,
+    "kind": "article",
+    "subject": null,
+    "caption": "Attention Is All You Need",
+    "sourceId": null,
+    "sourceUrl": "https://arxiv.org/abs/1706.03762",
+    "headline": "Computer Science > Computation and Language",
+    "highlight": [
+      {
+        "x": 40,
+        "y": 214,
+        "w": 551,
+        "h": 52
+      }
+    ]
+  },
+  {
+    "path": "/assets/article-github-com-5069a1.png",
+    "width": 2560,
+    "height": 1800,
+    "kind": "article",
+    "subject": null,
+    "caption": "Anthropic",
+    "sourceId": null,
+    "sourceUrl": "https://github.com/the-shop/mitnc",
+    "headline": "MIT + NO CLAUDE License (MITNC-1.0)",
+    "highlight": [
+      {
+        "x": 866,
+        "y": 595,
+        "w": 144,
+        "h": 42
+      }
+    ]
+  },
+  {
+    "path": "/assets/article-vertexaisearch-cloud-google-com-86ef21.png",
+    "width": 2560,
+    "height": 1800,
+    "kind": "article",
+    "subject": null,
+    "caption": "pretraining",
+    "sourceId": null,
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgRAL4PiQL0SCbAq7pcR5s7YikVxt9vZpfXk9w4qamCHJZkf1kkWAewVz-Vq2iYsf2ToqRHDbVjplSkkIkIdGzL1w64LZ_zLC_x9n-wS2df56UwJ-ss7VxJnBW7ZRIZydEyTyOCU1BrHo3-88CI19geeaF5Ys=",
+    "headline": "Expanding our safeguards on AI research",
+    "highlight": [
+      {
+        "x": 1387,
+        "y": 699,
+        "w": 177,
+        "h": 40
+      }
+    ]
+  },
+  {
+    "path": "/assets/article-vertexaisearch-cloud-google-com-7ed3cb.png",
+    "width": 2560,
+    "height": 1800,
+    "kind": "article",
+    "subject": null,
+    "caption": "Anthropic",
+    "sourceId": null,
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYz4mz0W-MSjP2JcMAku5ADxiqx_EapnIYQyTZyRz4qvO8jnFzHRczzs15bblkjEVnrL9uUEXV2zRPxUd2iV-L-Rja10AUjY5PIEJTr2PDwyKoVBEUQYFwCV3dIKxS1vcXIdcX2mYwR9fEBkJX1NkGdNbXjkQ1f_niWmCu7U6GBXAVQsy6-VdoliZE1LolxI8DpEkLhbgjU12rGBUFzkhRTYlolq9bNCo=",
+    "headline": "Anthropic to block Claude users from AI pretraining research while exempting its own labs",
+    "highlight": [
+      {
+        "x": 1445,
+        "y": 594,
+        "w": 119,
+        "h": 30
+      }
+    ]
+  }
+]

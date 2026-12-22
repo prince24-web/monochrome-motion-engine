@@ -71,7 +71,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kinetic-${{ inputs.project }}-${{ inputs.sections }}
-          path: |
-            kinetic/projects/${{ inputs.project }}/*.mp4
-            kinetic/projects/${{ inputs.project }}/video/renders/*.mp4
+          path: ${{ inputs.sections == 'all' && format('kinetic/projects/{0}/*.mp4', inputs.project) || format('kinetic/projects/{0}/video/renders/*.mp4', inputs.project) }}
           retention-days: 7

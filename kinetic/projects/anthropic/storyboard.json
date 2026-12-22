@@ -1,0 +1,38 @@
+[
+  {
+    "section": "sec01",
+    "idea": "Real Anthropic & Claude official logos anchor a Dec 18, 2026 breaking card, opening directly into Sam McCandlish's real 31M-view tweet screenshot and a real highlighted browser capture of Anthropic's official blog post, with crimson downgrade blocks showing pretraining prompts falling back to an older Claude model.",
+    "opensWith": "Clean alabaster paper grid with a crisp floating Dec 18, 2026 alert card featuring the real Anthropic & Claude logos and Sam McCandlish's real tweet.",
+    "endsOn": "A split-screen comparison divider slides down the center, separating Anthropic's glowing internal lab from a locked public customer box."
+  },
+  {
+    "section": "sec02",
+    "idea": "Continues the internal-vs-public split (Fable 5.2 silent slowdown vs uncapped internal models with Dario Amodei's real portrait), then illustrates 'compute multipliers' as a hardware-vs-algorithm leverage card beside Anthropic's real blog capture and a 60–90 day government waiting-period calendar.",
+    "opensWith": "The split-screen divider expands to show Public Claude (capped since Fable 5.2) on the left and Internal Anthropic (uncapped) on the right.",
+    "endsOn": "A $200/month Claude Max billing badge slides left as everyday coding stays green while AI research locks in crimson."
+  },
+  {
+    "section": "sec03",
+    "idea": "Industry backlash erupts with real logos and portraits: Clem Delangue's real portrait + Hugging Face logo, Oliver Molander's real tweet screenshot paired with the REAL highlighted 2017 arXiv 'Attention Is All You Need' Transformer paper screenshot + real Google & OpenAI logos, and PyTorch/Hugging Face logos building the open-research ladder.",
+    "opensWith": "The locked AI-research badge triggers a wave of real company logos and Clem Delangue's portrait card beside the real Hugging Face logo.",
+    "endsOn": "The 2017 Transformer paper and open-research stack shift left as an X/Twitter feed rail opens on the right."
+  },
+  {
+    "section": "sec04",
+    "idea": "Real tweet & meme showcase: Elon Musk's real portrait + 2.2M-view tweet screenshot alongside Tim Sweeney's real portrait + real Epic Games logo, followed by Ostris's real $200/mo paperweight tweet, Edwin Arbus's real 2.3M-view reply, and the user's real 6.6s cat-siren 'matrix multiplication' meme video playing in a crisp floating frame.",
+    "opensWith": "The X feed rail expands into Elon Musk's real 2.2M-view tweet screenshot paired with Elon Musk and Tim Sweeney's portraits and the real Epic Games logo.",
+    "endsOn": "The cat-siren meme frame slides up as a wave of cancelled Claude Max cards begins stacking in crimson."
+  },
+  {
+    "section": "sec05",
+    "idea": "The #declaude boycott: Nathan Lambert's real Claude Max cancellation tweet screenshot (378K views) beside a rising #declaude counter, transitioning into a REAL browser capture of the GitHub MITNC-1.0 ('MIT + NO CLAUDE') repository with the real GitHub logo, showing Anthropic's logo barred while everyone else keeps MIT rights.",
+    "opensWith": "Nathan Lambert's real 'Your Claude Max subscription was canceled' tweet card lands center-stage beside a pulsing #declaude pill.",
+    "endsOn": "The real GitHub MITNC-1.0 capture shifts left as developer workflow pipelines begin rerouting away from Anthropic."
+  },
+  {
+    "section": "sec06",
+    "idea": "Resolved closing argument: developer workflow pipes visibly reroute from the real Anthropic/Claude logo over to open-weight and rival logos (Google, OpenAI, Hugging Face, PyTorch), framed beside the 2017 Transformer paper callback before settling on a stark trust-gap visual.",
+    "opensWith": "Developer workflow lines detach from the real Claude logo and reconnect cleanly to real Hugging Face, Google, OpenAI, and PyTorch logos.",
+    "endsOn": "A crisp minimalist split card—'Built on Open Research' vs 'Closed for Customers'—settles calmly on the alabaster paper grid."
+  }
+]

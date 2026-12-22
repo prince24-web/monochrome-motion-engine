@@ -1,0 +1,63 @@
+{
+  "done": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+  ],
+  "images": [
+    {
+      "id": "i1",
+      "sourceId": "s2",
+      "url": "https://the-decoder.com/wp-content/uploads/2022/09/Banner_The-Decoder_SoMe_1920x1080px.png",
+      "kind": "image"
+    },
+    {
+      "id": "i2",
+      "sourceId": "s3",
+      "url": "https://techcrunch.com/wp-content/uploads/2018/04/tc-logo-2018-square-reverse2x.png",
+      "kind": "logo"
+    },
+    {
+      "id": "i3",
+      "sourceId": "s3",
+      "url": "https://techcrunch.com/wp-content/uploads/2026/05/slate-auto-suv.jpg",
+      "kind": "image",
+      "alt": "Slate Auto SUV configuration"
+    },
+    {
+      "id": "i4",
+      "sourceId": "s3",
+      "url": "https://techcrunch.com/wp-content/uploads/2026/12/Wschod_slonca_nad_Kanalem_Laczanskim_w_Brzeznicy_20211009_0711_3152.jpg",
+      "kind": "image",
+      "alt": "A sunrise — Daybreak, if you will."
+    },
+    {
+      "id": "i5",
+      "sourceId": "s3",
+      "url": "https://techcrunch.com/wp-content/uploads/2025/10/getty-perplexity.jpg",
+      "kind": "image",
+      "alt": "Digital generated image of geometric shapes connecting between each other and turning. Cloud technology, big data or artificial intelligence concepts."
+    },
+    {
+      "id": "i6",
+      "sourceId": "s3",
+      "url": "https://techcrunch.com/wp-content/uploads/2024/02/GettyImages-1930518491.jpg",
+      "kind": "image",
+      "alt": "Microsoft CEO Satya Nadella gestures during a session at the World Economic Forum (WEF) annual meeting in Davos, on January 16, 2024."
+    },
+    {
+      "id": "i7",
+      "sourceId": "s4",
+      "url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "kind": "logo"
+    },
+    {
+      "id": "i8",
+      "sourceId": "s5",
+      "url": "https://opengraph.githubassets.com/2b042b5572b112eb22846c74d1c74ad48cc80314fd17bf3855f152201ab77367/the-shop/mitnc",
+      "kind": "image"
+    }
+  ]
+}

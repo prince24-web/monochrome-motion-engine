@@ -18,17 +18,15 @@ section in 7–12 steps; aim for that.
    word timing, the sounds, the images (prepared ones, the articles this section cites, and
    pictures collected from the source pages, ranked for this section), and the code files with
    what each exports. Don't run `rules`, `brief`, `timeline`, `sounds` or `assets` separately.
-2. **Gather and read in one step.** Decide where real material tells the story better than
-   drawing it, as Kinetic's designer does: the real article page when the narration cites,
-   quotes or reacts to reporting, photos of the people named, product shots, logos. In one
-   message:
-   - `capture` the articles you'll show (with `--highlight` and the exact sentence or number);
-   - `prepare-image` the pictures you'll use (`--asset iN` from the list, or `--url` after a
-     WebSearch for one the list lacks);
-   - Read the handoff frame if the brief names one, and the shared or section files you'll
-     build on (whole files, several at once).
-   Your first preview shows how the material looks; Read a prepared image only if you need its
-   content to plan around. Skip ls/grep/cat exploring: the file list already says what exists.
+2. **Gather and read in one step.** Real material is MANDATORY—never produce generic motion graphics alone. In every section, weave in real-world visual proof:
+   - **Real logos ONLY:** Whenever a company or product appears, ALWAYS fetch its real official logo with `prepare-image` (from `--asset iN`, Wikimedia Commons, or official press/brand URLs). NEVER draw substitute/from-scratch company logos in Canvas code.
+   - **Real article & browser screenshots:** Actively `capture` cited articles, announcements, and web pages with `--highlight` on the exact quoted sentence or number, framed cleanly in light-mode browser windows.
+   - **Real photos & video clips:** `prepare-image` real portraits of people named and real product shots, and integrate any provided 30fps JPEG video clip sequences from `/assets/clips/` cleanly inside floating player windows.
+   In one message:
+   - `capture` the articles/webpages you'll show (with `--highlight` and the exact sentence or number);
+   - `prepare-image` the real logos, portraits, and product photos you'll use (`--asset iN` from the list, or `--url` after a WebSearch for one the list lacks);
+   - Read the handoff frame if the brief names one, and the shared or section files you'll build on (whole files, several at once).
+   Your first preview shows how the material looks; Read a prepared image only if you need its content to plan around. Skip ls/grep/cat exploring: the file list already says what exists.
 3. **Design:** plan every scene against the word timing, then write all the files in one message
    (several Writes). Work only in your section's folder, plus /shared/ unless the brief says it's
    read-only. Never edit another section's files. Change code with Edit, not shell scripts.

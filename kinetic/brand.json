@@ -21,5 +21,10 @@
     "vibe": "energetic",
     "sound": "subtle",
     "notes": "Light-mode adaptation of BetterWay's minimalist vector and UI motion-graphics style: soft alabaster paper canvas (#F8F9FB) with subtle light dot/grid texture, crisp white floating cards (#FFFFFF) with hairline #E5E7EB borders and soft elevation shadows, deep ink typography (#111318), electric indigo (#5B4BFF) primary highlights and active states, crimson (#E11D48) for drops/errors/losses, and emerald (#10B981) for growth/revenue metrics."
+  },
+  "mediaRules": {
+    "realPhotosAndClips": "Every section should ground the story in real-world media—founder/executive photos, real product photos, and frequent short B-roll/interview/demo video clips (aim for 5–8+ clips across a 9–10 min documentary, not just 1–2).",
+    "realLogosOnly": "STRICT: Whenever a company or product is mentioned on screen, ALWAYS fetch and render its real, official logo via prepare-image (Wikimedia, official press kits, brand SVGs/PNGs). NEVER draw fake or from-scratch geometric substitute logos.",
+    "realArticleAndBrowserShots": "Use frequent real article screenshots (kinetic capture with highlighted sentences/numbers), real blog posts, press releases, social posts, and live browser/product screenshots throughout every act—never rely on generic abstract motion graphics alone."
   }
 }
