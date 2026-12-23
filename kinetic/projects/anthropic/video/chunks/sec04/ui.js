@@ -1,235 +1,204 @@
-import { COLORS, fontSpec } from '/shared/theme.js';
+// Section 4 local UI helpers (V2 Dekosophy X-Dark world)
+// Shared /shared/* files remain read-only; all sec04-specific drawing helpers live here.
+import { V2, f, clamp, lerp, easeOutCubic, easeOutQuart } from '/shared/v2_theme.js';
+import { rr, drawMarker } from '/shared/v2_ui.js';
 
-export function roundRectPath(ctx, x, y, w, h, r) {
-  const rad = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + rad, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rad);
-  ctx.arcTo(x + w, y + h, x, y + h, rad);
-  ctx.arcTo(x, y + h, x, y, rad);
-  ctx.arcTo(x, y, x + w, y, rad);
-  ctx.closePath();
+export const X_BLUE = '#1D9BF0';
+export const AMBER = '#FFB82E';
+export const CRIMSON = '#E11D48';
+
+export function getMemeFrame(memeFrames, frameNum) {
+  if (!memeFrames || !memeFrames.list || !memeFrames.list.length) return null;
+  const idx = clamp(Math.floor((frameNum - memeFrames.start) / memeFrames.step), 0, memeFrames.list.length - 1);
+  return memeFrames.list[idx] || memeFrames.list[0];
 }
 
-export function drawPaperCanvas(ctx, W, H, panX = 0, panY = 0) {
-  ctx.fillStyle = COLORS.bg;
-  ctx.fillRect(0, 0, W, H);
-  const step = 48;
-  const ox = ((panX % step) + step) % step;
-  const oy = ((panY % step) + step) % step;
+// Exact UV projection onto a 3D-tilted makePhone / drawPhoneFrame canvas
+export function phonePt(proj, uImg, vImg, img, phoneW = 760, phoneH = 1090) {
+  const iw = (img && (img.naturalWidth || img.width)) || 1000;
+  const ih = (img && (img.naturalHeight || img.height)) || 1000;
+  const m = 22;
+  const iwid = phoneW - 2 * m;
+  const ihei = iwid * (ih / iw);
+  const uPhone = (m + uImg * iwid) / phoneW;
+  const vPhone = (164 + vImg * ihei) / phoneH;
+  return proj.pt(uPhone, vPhone);
+}
+
+// Punchy shockwave ring for slams, stamps, and viral numbers
+export function drawImpactRing(ctx, cx, cy, age, maxR = 520, color = V2.rust) {
+  if (age < 0 || age > 0.65) return;
+  const p = clamp(age / 0.65);
+  const r = lerp(60, maxR, easeOutQuart(p));
   ctx.save();
-  ctx.strokeStyle = COLORS.gridLine;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let x = ox; x < W; x += step) {
-    ctx.moveTo(x + 0.5, 0);
-    ctx.lineTo(x + 0.5, H);
-  }
-  for (let y = oy; y < H; y += step) {
-    ctx.moveTo(0, y + 0.5);
-    ctx.lineTo(W, y + 0.5);
-  }
-  ctx.stroke();
-  ctx.fillStyle = COLORS.gridDot;
-  for (let x = ox; x < W; x += step) {
-    for (let y = oy; y < H; y += step) {
-      ctx.fillRect(x - 1, y - 1, 2, 2);
-    }
-  }
-  ctx.restore();
-}
-
-export function drawCard(ctx, x, y, w, h, opts = {}) {
-  const {
-    r = 16,
-    fill = COLORS.card,
-    border = COLORS.border,
-    shadow = true,
-    shadowColor = 'rgba(17, 19, 24, 0.08)',
-    shadowBlur = 28,
-    shadowY = 10,
-    lineWidth = 1.5,
-  } = opts;
-  ctx.save();
-  if (shadow) {
-    ctx.shadowColor = shadowColor;
-    ctx.shadowBlur = shadowBlur;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = shadowY;
-  }
-  roundRectPath(ctx, x, y, w, h, r);
-  ctx.fillStyle = fill;
-  ctx.fill();
-  ctx.shadowColor = 'transparent';
-  if (border) {
-    ctx.strokeStyle = border;
-    ctx.lineWidth = lineWidth;
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-export function drawPill(ctx, cx, cy, text, env, opts = {}) {
-  const {
-    bg = COLORS.indigoSoft,
-    color = COLORS.indigo,
-    border = null,
-    size = 17,
-    weight = 700,
-    padX = 16,
-    padY = 7,
-    dot = false,
-  } = opts;
-  ctx.save();
-  ctx.font = fontSpec(weight, size, env);
-  const tw = ctx.measureText(text).width;
-  const dotSpace = dot ? 14 : 0;
-  const w = tw + padX * 2 + dotSpace;
-  const h = size + padY * 2;
-  roundRectPath(ctx, cx - w / 2, cy - h / 2, w, h, h / 2);
-  ctx.fillStyle = bg;
-  ctx.fill();
-  if (border) {
-    ctx.strokeStyle = border;
-    ctx.lineWidth = 1.25;
-    ctx.stroke();
-  }
-  if (dot) {
-    ctx.beginPath();
-    ctx.arc(cx - w / 2 + padX + 4, cy, 4, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-  }
-  ctx.fillStyle = color;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, cx + dotSpace / 2, cy + 0.5);
-  ctx.restore();
-  return { w, h };
-}
-
-export function drawSourceTag(ctx, text, env, W = 1920, H = 1080, alpha = 0.72) {
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.font = fontSpec(500, 16, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'bottom';
-  ctx.fillText(text, W - 54, H - 32);
-  ctx.restore();
-}
-
-export function drawLogo(ctx, img, cx, cy, size) {
-  if (!img || !img.naturalWidth) return;
-  const aspect = img.naturalWidth / img.naturalHeight;
-  let w = size;
-  let h = size;
-  if (aspect > 1) h = size / aspect;
-  else w = size * aspect;
-  ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
-}
-
-export function drawPortrait(ctx, img, cx, cy, r, borderColor = COLORS.border) {
-  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = (1 - p) * 0.65;
+  ctx.lineWidth = lerp(18, 2, p);
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.closePath();
-  ctx.clip();
-  if (img && img.naturalWidth) {
-    const scale = Math.max((r * 2) / img.naturalWidth, (r * 2) / img.naturalHeight);
-    const dw = img.naturalWidth * scale;
-    const dh = img.naturalHeight * scale;
-    ctx.drawImage(img, cx - dw / 2, cy - r, dw, dh);
-  } else {
-    ctx.fillStyle = COLORS.border;
-    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-  }
-  ctx.restore();
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 3;
   ctx.stroke();
   ctx.restore();
 }
 
-export function drawTweetCard(ctx, img, cx, cy, maxW, maxH, opts = {}) {
-  if (!img || !img.naturalWidth) return { x: cx, y: cy, w: 0, h: 0 };
-  const { radius = 20, borderColor = 'rgba(255,255,255,0.16)', shadowAlpha = 0.18 } = opts;
-  const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
-  const w = img.naturalWidth * scale;
-  const h = img.naturalHeight * scale;
-  const x = cx - w / 2;
-  const y = cy - h / 2;
-  ctx.save();
-  ctx.shadowColor = `rgba(17, 19, 24, ${shadowAlpha})`;
-  ctx.shadowBlur = 36;
-  ctx.shadowOffsetX = 0;
-  ctx.shadowOffsetY = 14;
-  roundRectPath(ctx, x, y, w, h, radius);
-  ctx.fillStyle = '#000000';
-  ctx.fill();
-  ctx.shadowColor = 'transparent';
-  ctx.clip();
-  ctx.drawImage(img, x, y, w, h);
-  ctx.restore();
-  ctx.save();
-  roundRectPath(ctx, x, y, w, h, radius);
-  ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.restore();
-  return { x, y, w, h };
-}
-
-/** Draw an animated translucent highlight box over a normalized region of a tweet card. */
-export function drawTweetHighlight(ctx, rect, nx, ny, nw, nh, progress, color = 'rgba(225, 29, 72, 0.28)', border = 'rgba(225, 29, 72, 0.72)') {
-  if (progress <= 0.005 || !rect || rect.w <= 0) return;
-  const x = rect.x + rect.w * nx;
-  const y = rect.y + rect.h * ny;
-  const w = rect.w * nw * progress;
-  const h = rect.h * nh;
-  ctx.save();
-  roundRectPath(ctx, x, y, Math.max(4, w), h, 6);
-  ctx.fillStyle = color;
-  ctx.fill();
-  if (border) {
-    ctx.strokeStyle = border;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-/** Draw a crisp rubber-stamp badge with slight rotation and punchy entry. */
-export function drawStamp(ctx, cx, cy, text, env, opts = {}) {
-  const {
-    color = COLORS.crimson,
-    bg = 'rgba(255, 241, 242, 0.94)',
-    angle = -0.09,
-    scale = 1,
-    size = 20,
-    padX = 18,
-    padY = 8,
-  } = opts;
+// Sleek dark editorial pill/badge (always >= 44px text)
+export function drawDarkBadge(ctx, cx, cy, w, h, o = {}) {
+  const age = o.age ?? 1;
+  if (age < 0) return;
+  const p = easeOutCubic(clamp(age / 0.28));
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.rotate(angle);
-  ctx.scale(scale, scale);
-  ctx.font = fontSpec(800, size, env);
-  const tw = ctx.measureText(text).width;
-  const w = tw + padX * 2;
-  const h = size + padY * 2;
-  roundRectPath(ctx, -w / 2, -h / 2, w, h, 8);
-  ctx.fillStyle = bg;
+  if (o.rot) ctx.rotate((o.rot * Math.PI) / 180);
+  const sc = lerp(0.86, 1, p);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = p * (o.alpha ?? 1);
+  ctx.shadowColor = 'rgba(0,0,0,0.75)';
+  ctx.shadowBlur = 42;
+  ctx.shadowOffsetY = 16;
+  ctx.fillStyle = o.bg ?? 'rgba(14,16,20,0.92)';
+  rr(ctx, -w / 2, -h / 2, w, h, o.radius ?? 22);
   ctx.fill();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2.6;
+  ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = o.border ?? 'rgba(244,239,230,0.22)';
+  ctx.lineWidth = o.borderWidth ?? 3;
   ctx.stroke();
+  ctx.restore();
+}
+
+// Editorial caution stripe bar for Beat 2
+export function drawHazardBar(ctx, cx, cy, w, h, rotDeg, progress = 1, color = V2.rust) {
+  if (progress <= 0) return;
+  const p = easeOutQuart(clamp(progress));
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate((rotDeg * Math.PI) / 180);
+  const cw = w * p;
+  ctx.beginPath();
+  ctx.rect(-w / 2, -h / 2, cw, h);
+  ctx.clip();
+  ctx.fillStyle = '#111216';
+  ctx.fillRect(-w / 2, -h / 2, w, h);
   ctx.fillStyle = color;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, 0, 1);
+  const step = 64;
+  for (let x = -w / 2 - h; x < w / 2 + h; x += step) {
+    ctx.beginPath();
+    ctx.moveTo(x, -h / 2);
+    ctx.lineTo(x + step * 0.48, -h / 2);
+    ctx.lineTo(x + step * 0.48 - h * 0.7, h / 2);
+    ctx.lineTo(x - h * 0.7, h / 2);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.strokeStyle = 'rgba(244,239,230,0.35)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(-w / 2, -h / 2, cw, h);
+  ctx.restore();
+}
+
+// Hand-drawn bold marker X-slash (for blocked tags & "NO SUBMIT")
+export function drawMarkerX(ctx, cx, cy, rx, ry, p, o = {}) {
+  if (p <= 0) return;
+  const p1 = clamp(p * 2);
+  const p2 = clamp((p - 0.45) * 2);
+  const s1 = [
+    { x: cx - rx, y: cy - ry },
+    { x: cx - rx * 0.25, y: cy - ry * 0.2 + 6 },
+    { x: cx + rx * 0.35, y: cy + ry * 0.32 - 4 },
+    { x: cx + rx, y: cy + ry },
+  ];
+  const s2 = [
+    { x: cx + rx, y: cy - ry * 0.92 },
+    { x: cx + rx * 0.2, y: cy - ry * 0.15 - 5 },
+    { x: cx - rx * 0.3, y: cy + ry * 0.28 + 5 },
+    { x: cx - rx, y: cy + ry * 0.96 },
+  ];
+  drawMarker(ctx, s1, p1, { color: o.color ?? CRIMSON, w: o.w ?? 20 });
+  if (p2 > 0) drawMarker(ctx, s2, p2, { color: o.color ?? CRIMSON, w: o.w ?? 20 });
+}
+
+// Pulsing amber/red emergency siren light sweep for the Cat-Siren Meme
+export function drawSirenBeacon(ctx, W, H, t, intensity = 1) {
+  if (intensity <= 0) return;
+  const pulse = 0.55 + 0.45 * Math.sin(t * 11.5);
+  const sweepX = W * (0.45 + 0.32 * Math.sin(t * 4.8));
+  const sweepY = H * (0.36 + 0.12 * Math.cos(t * 4.8));
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  // Primary amber beacon glow
+  const g1 = ctx.createRadialGradient(sweepX, sweepY, 20, sweepX, sweepY, W * 0.62);
+  g1.addColorStop(0, `rgba(255,194,40,${0.42 * pulse * intensity})`);
+  g1.addColorStop(0.4, `rgba(232,86,47,${0.22 * pulse * intensity})`);
+  g1.addColorStop(1, 'rgba(232,86,47,0)');
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, W, H);
+
+  // Rotating diagonal light beam
+  const ang = t * 3.4;
+  ctx.translate(W * 0.42, H * 0.34);
+  ctx.rotate(ang);
+  const beam = ctx.createLinearGradient(0, 0, W * 0.85, 0);
+  beam.addColorStop(0, `rgba(255,212,74,${0.32 * intensity})`);
+  beam.addColorStop(0.55, `rgba(255,140,30,${0.10 * intensity})`);
+  beam.addColorStop(1, 'rgba(255,140,30,0)');
+  ctx.fillStyle = beam;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(W * 0.85, -240);
+  ctx.lineTo(W * 0.85, 240);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// Terminal green (#7CFF6B) scanline + phosphor grid sweeping up from bottom for sec05 handoff
+export function drawTerminalSweep(ctx, W, H, p, t) {
+  if (p <= 0) return;
+  const ep = easeOutCubic(clamp(p));
+  const lineY = lerp(H + 30, H * 0.10, ep);
+
+  ctx.save();
+  // Dark terminal tint below the rising scanline
+  const tintH = H - lineY;
+  if (tintH > 0) {
+    const bgGrad = ctx.createLinearGradient(0, lineY, 0, H);
+    bgGrad.addColorStop(0, `rgba(124,255,107,${0.22 * ep})`);
+    bgGrad.addColorStop(0.18, `rgba(4,14,6,${0.62 * ep})`);
+    bgGrad.addColorStop(1, `rgba(4,10,5,${0.86 * ep})`);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, lineY, W, tintH);
+
+    // Crisp horizontal CRT scanlines in the swept terminal zone
+    ctx.fillStyle = `rgba(124,255,107,${0.085 * ep})`;
+    for (let y = Math.floor(lineY / 6) * 6; y < H; y += 6) {
+      ctx.fillRect(0, y, W, 2);
+    }
+
+    // Subtle terminal prompt cursor anchored cleanly above the chapter bar (clear of stamps)
+    if (ep > 0.30) {
+      const blink = Math.floor(t * 7) % 2 === 0;
+      ctx.font = f.heavy(48, 800);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = V2.green;
+      ctx.shadowColor = V2.green;
+      ctx.shadowBlur = 24;
+      ctx.globalAlpha = clamp((ep - 0.30) / 0.35);
+      ctx.fillText(`> #DECLAUDE --INIT${blink ? '_' : ''}`, 104, H - 134);
+    }
+  }
+
+  // Bright leading phosphor scanline beam
+  ctx.globalCompositeOperation = 'screen';
+  const beam = ctx.createLinearGradient(0, lineY - 70, 0, lineY + 70);
+  beam.addColorStop(0, 'rgba(124,255,107,0)');
+  beam.addColorStop(0.45, `rgba(124,255,107,${0.65 * ep})`);
+  beam.addColorStop(0.5, `rgba(220,255,210,${0.95 * ep})`);
+  beam.addColorStop(0.55, `rgba(124,255,107,${0.65 * ep})`);
+  beam.addColorStop(1, 'rgba(124,255,107,0)');
+  ctx.fillStyle = beam;
+  ctx.fillRect(0, lineY - 70, W, 140);
+
+  ctx.fillStyle = '#DCFFD2';
+  ctx.fillRect(0, lineY - 3, W, 6);
   ctx.restore();
 }

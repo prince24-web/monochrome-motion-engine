@@ -1,112 +1,246 @@
-// Section 3 (1:31–2:27, 56.049s): Two-tier rule -> Industry backlash -> Historical irony -> Open-research ladder
-import { prog, easeInOutCubic, clamp } from '/shared/ease.js';
-import { drawPaperCanvas, drawSourceTag } from './ui.js';
+// Section 3 (1:31 - 2:27, 56.05s): "03 THE BACKLASH"
+// Complete V2 Dekosophy rebuild on tactile dark-green cutting-mat / corkboard evidence world.
+import { loadV2Fonts, clamp, wt } from '/shared/v2_theme.js';
+import { drawChapterBar } from '/shared/v2_ui.js';
+import { drawCuttingMatWorld } from './ui.js';
 import {
-  renderAct1TwoTier,
-  renderAct2Backlash,
-  renderAct3HistoricalIrony,
-  renderAct4LadderAndHandoff,
+  renderBeat1HandoffPin,
+  renderBeat2AllowedWork,
+  renderBeat3Researchers,
+  renderBeat4PriceCounter,
+  renderBeat5InternalUncapped,
+  renderBeat6RestrictingField,
+  renderBeat7BacklashWeb,
+  renderBeat8ClemFootage,
+  renderBeat9LessSafe,
+  renderBeat10PowerConcentration,
+  renderBeat11OliverTweet,
+  renderBeat12NeverExisted,
+  renderBeat13GooglePatent,
+  renderBeat14ArxivPaper,
+  renderBeat15JulienIntro,
+  renderBeat16SawingLadder,
+  renderBeat17SlicedRungs,
+  renderBeat18HandoffXDark,
 } from './scenes.js';
 
-const assets = {};
+let imgs = {};
 
 export default {
   async setup(env) {
-    const loads = {
-      anthropic: '/assets/logos/anthropic.svg',
-      claude: '/assets/logos/claude.svg',
-      huggingface: '/assets/logos/huggingface.svg',
-      google: '/assets/logos/google.svg',
-      openai: '/assets/logos/openai.svg',
-      pytorch: '/assets/logos/pytorch.svg',
-      x: '/assets/logos/x.svg',
-      arxivPaper: '/assets/article-arxiv-org-08b864.png',
-      oliverTweet: '/assets/creator-oliver-molander-tweet-on-google-open-sou-ad24f9.jpg',
+    const fontJob = loadV2Fonts(env);
+
+    // Preload 100 curated frames of real Clem Delangue live interview footage (f00001..f00300, step 3 = 10fps smooth!)
+    const start = 1;
+    const end = 300;
+    const step = 3;
+    const clemUrls = [];
+    for (let fIdx = start; fIdx <= end; fIdx += step) {
+      clemUrls.push(`/assets/clips/open-source-ai/f${String(fIdx).padStart(5, '0')}.jpg`);
+    }
+
+    const [
+      huggingface,
+      google,
+      openai,
+      anthropic,
+      pytorch,
+      claude,
+      xLogo,
+      oliverTweet,
+      elonTweet,
+      nathanTweet,
+      arxivPaper,
+      oliverAvatar,
+      samAvatar,
+      nathanAvatar,
+      ostrisAvatar,
+      dario,
+      timSweeney,
+      elonMusk,
+      ...clemList
+    ] = await Promise.all([
+      env.loadImage('/assets/logos/huggingface.svg'),
+      env.loadImage('/assets/logos/google.svg'),
+      env.loadImage('/assets/logos/openai.svg'),
+      env.loadImage('/assets/logos/anthropic.svg'),
+      env.loadImage('/assets/logos/pytorch.svg'),
+      env.loadImage('/assets/logos/claude.svg'),
+      env.loadImage('/assets/logos/x.svg'),
+      env.loadImage('/assets/creator-oliver-molander-tweet-on-google-open-sou-ad24f9.jpg'),
+      env.loadImage('/assets/creator-elon-musk-2-2m-view-tweet-on-safeguard-b-425796.jpg'),
+      env.loadImage('/assets/creator-nathan-lambert-tweet-cancelling-claude-m-a5770c.jpg'),
+      env.loadImage('/assets/article-arxiv-org-08b864.png'),
+      env.loadImage('/assets/people/avatar-oliver-molander.jpg'),
+      env.loadImage('/assets/people/avatar-sam-mccandlish.jpg'),
+      env.loadImage('/assets/people/avatar-nathan-lambert.jpg'),
+      env.loadImage('/assets/people/avatar-ostris.jpg'),
+      env.loadImage('/assets/people/dario-amodei.jpg'),
+      env.loadImage('/assets/people/tim-sweeney.jpg'),
+      env.loadImage('/assets/people/elon-musk.jpg'),
+      ...clemUrls.map((u) => env.loadImage(u)),
+    ]);
+
+    await fontJob;
+
+    imgs = {
+      huggingface,
+      google,
+      openai,
+      anthropic,
+      pytorch,
+      claude,
+      xLogo,
+      oliverTweet,
+      elonTweet,
+      nathanTweet,
+      arxivPaper,
+      oliverAvatar,
+      samAvatar,
+      nathanAvatar,
+      ostrisAvatar,
+      dario,
+      timSweeney,
+      elonMusk,
+      clemFrames: { start, step, list: clemList },
     };
-    const entries = Object.entries(loads);
-    const loaded = await Promise.all(entries.map(([, url]) => env.loadImage(url)));
-    entries.forEach(([key], i) => {
-      assets[key] = loaded[i];
-    });
   },
 
   render(ctx, t, env) {
-    const W = env.width || 1920;
-    const H = env.height || 1080;
+    const W = env.width;
+    const H = env.height;
+    const dur = env.duration || 56.05;
 
-    // Gentle continuous architectural paper pan
-    drawPaperCanvas(ctx, W, H, t * 6, t * 2.5);
+    // 1. Tactile corkboard + dark-green self-healing cutting-mat investigative world
+    const highTension = (t >= 17.1 && t < 21.3) || (t >= 31.2 && t < 34.45) || (t >= 51.4 && t < 55.25);
+    drawCuttingMatWorld(ctx, W, H, t, {
+      redGlow: highTension ? 0.26 : 0.14,
+      lamp: 0.10,
+      vig: 0.56,
+      grain: 0.09,
+    });
 
-    // Crossfade windows between the 4 acts
-    const act1Out = prog(t, 20.85, 0.55, easeInOutCubic);
-    const act2In = prog(t, 21.05, 0.50, easeInOutCubic);
-    const act2Out = prog(t, 34.25, 0.50, easeInOutCubic);
-    const act3In = prog(t, 34.45, 0.50, easeInOutCubic);
-    const act3Out = prog(t, 45.95, 0.45, easeInOutCubic);
-    const act4In = prog(t, 46.15, 0.45, easeInOutCubic);
+    // 2. Eighteen tightly-paced visual beats (2.4s - 3.8s each) synced to exact word timings
+    renderBeat1HandoffPin(ctx, t, env, imgs);
+    renderBeat2AllowedWork(ctx, t, env);
+    renderBeat3Researchers(ctx, t, env, imgs);
+    renderBeat4PriceCounter(ctx, t, env, imgs);
+    renderBeat5InternalUncapped(ctx, t, env, imgs);
+    renderBeat6RestrictingField(ctx, t, env, imgs);
+    renderBeat7BacklashWeb(ctx, t, env, imgs);
+    renderBeat8ClemFootage(ctx, t, env, imgs);
+    renderBeat9LessSafe(ctx, t, env, imgs);
+    renderBeat10PowerConcentration(ctx, t, env, imgs);
+    renderBeat11OliverTweet(ctx, t, env, imgs);
+    renderBeat12NeverExisted(ctx, t, env, imgs);
+    renderBeat13GooglePatent(ctx, t, env, imgs);
+    renderBeat14ArxivPaper(ctx, t, env, imgs);
+    renderBeat15JulienIntro(ctx, t, env, imgs);
+    renderBeat16SawingLadder(ctx, t, env, imgs);
+    renderBeat17SlicedRungs(ctx, t, env, imgs);
+    renderBeat18HandoffXDark(ctx, t, env, imgs);
 
-    const a1 = clamp(1 - act1Out, 0, 1);
-    const a2 = clamp(act2In - act2Out, 0, 1);
-    const a3 = clamp(act3In - act3Out, 0, 1);
-    const a4 = clamp(act4In, 0, 1);
-
-    if (a1 > 0.001) renderAct1TwoTier(ctx, t, env, assets, W, H, a1);
-    if (a2 > 0.001) renderAct2Backlash(ctx, t, env, assets, W, H, a2);
-    if (a3 > 0.001) renderAct3HistoricalIrony(ctx, t, env, assets, W, H, a3);
-    if (a4 > 0.001) renderAct4LadderAndHandoff(ctx, t, env, assets, W, H, a4);
-
-    // Contextual source attribution (bottom-right)
-    let sourceText = 'Source: Anthropic Safeguards Policy · Dec 18, 2026';
-    if (t >= 21.3 && t < 34.4) {
-      sourceText = 'Source: X / Hugging Face CEO Clément Delangue · Dec 2026';
-    } else if (t >= 34.4 && t < 46.1) {
-      sourceText = 'Sources: X (@OliverMolander) · Vaswani et al., arXiv:1706.03762 (2017)';
-    } else if (t >= 46.1) {
-      sourceText = 'Source: Julien Chaumond (Hugging Face) · Vaswani et al., arXiv (2017)';
-    }
-    drawSourceTag(ctx, sourceText, W, H, 0.72, env);
+    // 3. Persistent sleek chapter progress bar at bottom: "03  THE BACKLASH"
+    // Uses { dark: true } on the warm cork/kraft desk edge; switches to light on final xDark handoff whip
+    const inXDark = t >= 55.44;
+    drawChapterBar(ctx, W, H, 2, clamp(t / dur), { dark: !inXDark });
   },
 
-  sounds() {
+  sounds(env) {
+    const w = (seg, idx, fb) => wt(env, seg, idx, fb);
+    // 56 curated, punchy SFX cues across all 18 beats (<= 60 cue cap, every beat hits!)
     return [
-      // Act 1: Open coding chips & $200/mo double standard
-      { at: 0.25, sound: 'pop-soft', volume: 0.35 },
-      { at: 3.46, sound: 'pop-soft', volume: 0.35 },
-      { at: 4.82, sound: 'pop-soft', volume: 0.35 },
-      { at: 6.65, sound: 'lock-click', volume: 0.45 },
-      { at: 9.68, sound: 'click', volume: 0.4 },
-      { at: 12.55, sound: 'whoosh-soft', duration: 0.55, volume: 0.45 },
-      { at: 17.15, sound: 'slam', volume: 0.35 },
+      // Beat 1: Handoff pin + Everyday coding / Non-LLM ML
+      { at: 0.02, sound: 'thud', volume: 0.72 },
+      { at: w('b04', 3, 1.27), sound: 'paper', volume: 0.62 },
+      { at: 1.92, sound: 'stamp', volume: 0.68 },
 
-      // Act 2: Industry backlash wave & Clement Delangue
-      { at: 21.35, sound: 'whoosh-deep', duration: 0.70, volume: 0.45 },
-      { at: 22.10, sound: 'notification', volume: 0.35 },
-      { at: 22.65, sound: 'pop-soft', volume: 0.32 },
-      { at: 23.25, sound: 'pop-soft', volume: 0.32 },
-      { at: 23.85, sound: 'notification-ping', volume: 0.32 },
-      { at: 26.05, sound: 'swipe-ui', duration: 0.35, volume: 0.45 },
-      { at: 30.92, sound: 'impact-soft', volume: 0.45 },
-      { at: 32.10, sound: 'sub-hit', volume: 0.35 },
+      // Beat 2: Recommendation engines & Fraud detection remain open
+      { at: 3.18, sound: 'whoosh-fast', duration: 0.34, volume: 0.65 },
+      { at: w('b04', 8, 3.46), sound: 'paper', volume: 0.60 },
+      { at: w('b04', 11, 4.82), sound: 'paper', volume: 0.60 },
+      { at: w('b04', 13, 5.77), sound: 'impact-soft', volume: 0.72 },
 
-      // Act 3: Oliver Molander tweet & 2017 Transformer paper
-      { at: 34.50, sound: 'swipe-ui', duration: 0.35, volume: 0.45 },
-      { at: 36.80, sound: 'paper', volume: 0.45 },
-      { at: 38.15, sound: 'pop-soft', volume: 0.35 },
-      { at: 38.89, sound: 'pop-soft', volume: 0.35 },
-      { at: 41.80, sound: 'lock-click', volume: 0.45 },
-      { at: 42.90, sound: 'shimmer', volume: 0.45 },
-      { at: 44.95, sound: 'chime-soft', volume: 0.45 },
+      // Beat 3: Still... Independent researchers & startups Polaroids
+      { at: 6.58, sound: 'whoosh-deep', duration: 0.36, volume: 0.70 },
+      { at: w('b04', 17, 7.24), sound: 'camera-shutter', volume: 0.65 },
+      { at: w('b04', 20, 8.64) - 0.50, sound: 'camera-shutter', volume: 0.65 },
 
-      // Act 4: Julien Chaumond ladder & handoff to sec04
-      { at: 46.20, sound: 'whoosh-soft', duration: 0.50, volume: 0.45 },
-      { at: 48.50, sound: 'brick-drop', volume: 0.32 },
-      { at: 48.85, sound: 'brick-drop', volume: 0.32 },
-      { at: 49.20, sound: 'brick-drop', volume: 0.32 },
-      { at: 51.45, sound: 'whoosh-metal', duration: 0.70, volume: 0.48 },
-      { at: 52.85, sound: 'tick', volume: 0.35 },
-      { at: 53.65, sound: 'tick', volume: 0.35 },
-      { at: 53.95, sound: 'whoosh-soft', duration: 0.50, volume: 0.45 },
-      { at: 54.55, sound: 'ding', volume: 0.42 },
+      // Beat 4: $200/month Claude Max rolling counter
+      { at: 9.28, sound: 'whoosh-fast', duration: 0.34, volume: 0.65 },
+      { at: 9.35, sound: 'counter-roll', duration: 0.88, volume: 0.48 },
+      { at: 10.22, sound: 'cash', volume: 0.68 },
+      { at: w('b04', 27, 10.69), sound: 'impact-deep', volume: 0.78 },
+      { at: w('b04', 31, 11.77), sound: 'thud', volume: 0.65 },
+
+      // Beat 5: Anthropic trusts themselves (Dario + UNCAPPED)
+      { at: 13.03, sound: 'whoosh-fast', duration: 0.34, volume: 0.65 },
+      { at: w('b04', 34, 13.08), sound: 'camera-shutter', volume: 0.64 },
+      { at: w('b04', 41, 16.08), sound: 'stamp-heavy', volume: 0.85 },
+
+      // Beat 6: Restricting the rest of the field
+      { at: 17.08, sound: 'whoosh-deep', duration: 0.38, volume: 0.72 },
+      { at: w('b04', 46, 17.43), sound: 'slam', volume: 0.82 },
+      { at: w('b04', 48, 18.26) - 0.08, sound: 'stamp-heavy', volume: 0.85 },
+      { at: w('b04', 51, 18.86), sound: 'lock-click', volume: 0.75 },
+
+      // Beat 7: Within hours backlash evidence board
+      { at: 21.28, sound: 'whoosh-deep', duration: 0.38, volume: 0.75 },
+      { at: w('b05', 0, 21.43), sound: 'impact-deep', volume: 0.82 },
+      { at: w('b05', 2, 22.21), sound: 'camera-shutter', volume: 0.62 },
+      { at: 24.64, sound: 'stamp-heavy', volume: 0.82 },
+
+      // Beat 8: Real Clem Delangue live interview footage + McCandlish arrow
+      { at: 26.13, sound: 'whoosh-fast', duration: 0.34, volume: 0.68 },
+      { at: w('b05', 19, 28.23) - 0.30, sound: 'camera-shutter', volume: 0.66 },
+      { at: 28.20, sound: 'signature', duration: 0.50, volume: 0.50 },
+
+      // Beat 9: Clem Delangue push-in + GIANT LESS SAFE stamp
+      { at: 29.33, sound: 'whoosh-metal', duration: 0.30, volume: 0.64 },
+      { at: w('b05', 27, 31.43) - 0.04, sound: 'impact-deep', volume: 0.90 },
+      { at: w('b05', 27, 31.43), sound: 'stamp-heavy', volume: 0.90 },
+
+      // Beat 10: Concentrating extreme power in fewer hands
+      { at: 31.98, sound: 'whoosh-deep', duration: 0.34, volume: 0.72 },
+      { at: w('b05', 31, 32.81), sound: 'impact-deep', volume: 0.85 },
+      { at: w('b05', 34, 33.67), sound: 'slam', volume: 0.76 },
+
+      // Beat 11: Real Oliver Molander tweet + red marker underline
+      { at: 34.43, sound: 'whoosh-fast', duration: 0.36, volume: 0.68 },
+      { at: w('b05', 38, 35.18) - 0.35, sound: 'camera-shutter', volume: 0.64 },
+      { at: w('b05', 40, 36.00) - 0.05, sound: 'signature', duration: 0.68, volume: 0.52 },
+      { at: w('b05', 44, 37.17) - 0.08, sound: 'thud', volume: 0.68 },
+
+      // Beat 12: Anthropic and OpenAI would never have existed
+      { at: 38.13, sound: 'whoosh-fast', duration: 0.34, volume: 0.68 },
+      { at: w('b05', 48, 38.89), sound: 'pop', volume: 0.65 },
+      { at: w('b05', 50, 39.56) - 0.04, sound: 'slam', volume: 0.86 },
+
+      // Beat 13: If Google had patented or locked down
+      { at: 40.53, sound: 'whoosh-fast', duration: 0.34, volume: 0.66 },
+      { at: w('b05', 57, 41.86) - 0.35, sound: 'thud', volume: 0.66 },
+      { at: w('b05', 59, 42.47) - 0.06, sound: 'stamp-heavy', volume: 0.86 },
+
+      // Beat 14: Huge real 2017 arXiv paper + red string to Google/OpenAI/Anthropic
+      { at: 43.13, sound: 'whoosh-deep', duration: 0.38, volume: 0.74 },
+      { at: w('b05', 62, 43.28), sound: 'page-turn-book', duration: 0.48, volume: 0.68 },
+      { at: w('b05', 63, 43.53), sound: 'signature', duration: 0.72, volume: 0.52 },
+      { at: w('b05', 67, 45.02) - 0.06, sound: 'stamp', volume: 0.76 },
+
+      // Beat 15: Julien Chaumond viral cartoon intro
+      { at: 46.23, sound: 'whoosh-fast', duration: 0.36, volume: 0.68 },
+      { at: 48.25, sound: 'thud', volume: 0.68 },
+
+      // Beat 16: Anthropic sawing off the ladder
+      { at: 50.43, sound: 'whoosh-deep', duration: 0.34, volume: 0.74 },
+      { at: w('b05', 84, 51.52) - 0.04, sound: 'metal-hit', volume: 0.80 },
+
+      // Beat 17: Three rungs sliced apart (Open Research / PyTorch / 2017 Transformer Paper)
+      { at: 52.83, sound: 'whoosh-fast', duration: 0.32, volume: 0.68 },
+      { at: 54.76, sound: 'slam', volume: 0.88 },
+
+      // Beat 18: Aggressive whip handoff into xDark phone feed for sec04
+      { at: 55.25, sound: 'whoosh-deep', duration: 0.42, volume: 0.82 },
     ];
   },
 };

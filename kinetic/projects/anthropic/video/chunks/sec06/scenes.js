@@ -1,1175 +1,1215 @@
-import { COLORS, fontSpec } from '/shared/theme.js';
+// sec06/scenes.js — V2 Dekosophy Cream-Paper & Red-Marker Finale (8 tight visual beats, 22.81s)
 import {
+  V2,
+  f,
   clamp,
   lerp,
   easeOutCubic,
-  easeInOutCubic,
-  easeOutQuart,
   easeOutBack,
-  prog,
-} from '/shared/ease.js';
+  wt,
+} from '/shared/v2_theme.js';
 import {
-  roundRectPath,
-  drawCard,
-  drawPill,
-  drawLogo,
-  drawBrowserShot,
-  drawBezierPipe,
-  drawPipePacket,
-  drawLockIcon,
-  drawCheckIcon,
-  drawCrossIcon,
+  rr,
+  cam,
+  withCamera,
+  sceneWindow,
+  drawScene,
+  drawGlow,
+  drawTiltedFrame,
+  drawTape,
+  drawPolaroid,
+  drawSticky,
+  drawStamp,
+  drawWord,
+  drawMarkerCircle,
+  drawMarkerUnderline,
+  drawMarkerArrow,
+  drawHighlight,
+} from '/shared/v2_ui.js';
+import {
+  drawEditorialSheet,
+  drawHandoffWireExit,
+  drawRealLogo,
+  drawMarkerCross,
+  drawMarkerStrike,
+  drawPaperCard,
+  drawImpactRing,
+  drawEvaporateParticles,
 } from './ui.js';
 
-/**
- * PHASE 1 (0.00–9.80s):
- * Developer workflow pipelines detach from crimson-capped Public Claude (beside uncapped Internal Research)
- * and reroute smoothly to official rival & open-weight platforms (Hugging Face, PyTorch, GitHub, Google, OpenAI).
- */
-export function renderWorkflowReroute(ctx, t, env, imgs, alpha, offsetX = 0) {
-  if (alpha <= 0.001) return;
+// ============================================================================
+// BEAT 1 (0.00 - 3.92s): PUBLIC: CAPPED vs INTERNAL: UNCAPPED
+// Narration: "By@0.51 capping@0.66 public@1.07 models@1.43 while@1.79 keeping@2.10 internal@2.51 research@2.98 uncapped,@3.45"
+// ============================================================================
+export function renderBeat1Split(ctx, t, env, imgs) {
+  const st = sceneWindow(t, 0, 3.92, { d: 0.34, axis: 'x', dir: 1 });
+  if (!st) return;
   const W = env.width;
   const H = env.height;
 
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.translate(offsetX, 0);
-
-  // Beat timings aligned to narration:
-  // 0.66s: "capping public models" -> crimson cap clamps down
-  // 2.10s: "while keeping internal research uncapped" -> internal uncapped module opens above
-  // 4.04s: "Anthropic handed open-weight labs and rival model makers..." -> pipes detach & reroute right
-  // 7.29s: "...their best recruiting pitch of the year." -> emerald active flow & badge
-  const capP = prog(t, 0.66, 0.72, easeOutQuart);
-  const internalP = prog(t, 2.05, 0.85, easeOutCubic);
-  const detachP = prog(t, 4.04, 0.85, easeInOutCubic);
-  const rerouteP = prog(t, 4.55, 1.45, easeInOutCubic);
-  const pitchP = prog(t, 7.15, 0.7, easeOutCubic);
-
-  // Top section header (clean minimal editorial marker)
-  drawPill(ctx, 218, 86, 'THE REAL COST', env, {
-    bg: COLORS.indigoSoft,
-    color: COLORS.indigo,
-    size: 16,
-    weight: 700,
-    padX: 16,
-    padY: 7,
-    dot: true,
-  });
-
-  if (pitchP > 0.01) {
-    ctx.save();
-    ctx.globalAlpha *= pitchP;
-    drawPill(ctx, W - 260, 86, 'OPEN ECOSYSTEM ACTIVE', env, {
-      bg: COLORS.emeraldSoft,
-      color: COLORS.emerald,
-      border: COLORS.emeraldBorder,
-      size: 16,
-      weight: 700,
-      padX: 18,
-      padY: 7,
-      dot: true,
-    });
-    ctx.restore();
-  }
-
-  // Left column: 4 Developer Workflow source cards (already present at t=0 for seamless handoff from sec05)
-  const devNodes = [
-    { label: 'Codebase', sub: 'IDE + Git', y: 270, logo: imgs.github },
-    { label: 'Pretraining', sub: 'Data & Evals', y: 450, logo: null },
-    { label: 'Fine-Tuning', sub: 'Weights & RL', y: 630, logo: null },
-    { label: 'Agents', sub: 'Production API', y: 810, logo: null },
-  ];
-  const devX = 120;
-  const devW = 285;
-  const devH = 120;
-
-  // Center column: Anthropic / Claude Public card + Internal Research card
-  const claudeX = 590;
-  const claudeW = 410;
-  const claudeH = 260;
-  // Slightly shifts down when internal card expands above, and dims slightly once detached
-  const claudeY = lerp(410, 560, internalP);
-  const claudeDim = lerp(1, 0.42, detachP);
-
-  // Right column: 5 Real Official Rival & Open-Weight Platforms
-  const rivals = [
-    { name: 'Hugging Face', role: 'Open-Weight Hub', logo: imgs.huggingface, accent: COLORS.emerald, y: 175 },
-    { name: 'PyTorch', role: 'Open Research Stack', logo: imgs.pytorch, accent: COLORS.emerald, y: 345 },
-    { name: 'GitHub', role: 'Open Ecosystem', logo: imgs.github, accent: COLORS.indigo, y: 515 },
-    { name: 'Google', role: 'Frontier Rival', logo: imgs.google, accent: COLORS.indigo, y: 685 },
-    { name: 'OpenAI', role: 'Frontier Rival', logo: imgs.openai, accent: COLORS.indigo, y: 855 },
-  ];
-  const rivalX = 1360;
-  const rivalW = 430;
-  const rivalH = 124;
-
-  // Draw pipes FIRST (behind cards)
-  // 1) Pipes from Dev Nodes -> Public Claude (active at t=0, turn crimson on capP, detach on detachP)
-  devNodes.forEach((node, idx) => {
-    const sx = devX + devW;
-    const sy = node.y + devH / 2;
-    const ex = claudeX;
-    const ey = claudeY + 62 + idx * 46;
-
-    // Retract from Claude as detachP grows
-    const activeLen = 1 - detachP * 0.72;
-    const pipeCol = capP > 0.35 ? COLORS.crimson : COLORS.indigo;
-    drawBezierPipe(ctx, sx, sy, ex, ey, {
-      color: pipeCol,
-      width: 3.5,
-      progress: activeLen,
-      dashed: detachP > 0.15,
-      alpha: lerp(0.85, 0.25, detachP),
-    });
-
-    // At t < 1.2s, flow packets into Claude; when capped, packets bounce/stall at barrier
-    if (detachP < 0.3) {
-      const speed = 0.55;
-      const u = ((t * speed + idx * 0.23) % 1);
-      if (capP < 0.5) {
-        drawPipePacket(ctx, sx, sy, ex, ey, u, COLORS.indigo, 5.5);
-      } else {
-        // Bounced crimson packet stalling before cap
-        const stalledU = Math.min(u, 0.82);
-        drawPipePacket(ctx, sx, sy, ex, ey, stalledU, COLORS.crimson, 5);
-      }
-    }
-
-    // Disconnect ring spark at detach moment
-    if (detachP > 0.05 && detachP < 0.85) {
-      const sparkAlpha = Math.sin(detachP * Math.PI);
-      const sparkR = 8 + detachP * 22;
-      ctx.save();
-      ctx.globalAlpha *= sparkAlpha * 0.7;
-      ctx.strokeStyle = COLORS.crimson;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(ex - 8, ey, sparkR, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-  });
-
-  // 2) Rerouted workflow pipes: sweeping cleanly from Dev Nodes AROUND Claude straight to the 5 Rival Logos!
-  const routePairs = [
-    [0, 0],
-    [0, 2],
-    [1, 0],
-    [1, 1],
-    [2, 1],
-    [2, 3],
-    [3, 3],
-    [3, 4],
-  ];
-
-  if (rerouteP > 0.01) {
-    routePairs.forEach(([dIdx, rIdx], i) => {
-      const d = devNodes[dIdx];
-      const r = rivals[rIdx];
-      const sx = devX + devW;
-      const sy = d.y + devH / 2;
-      const ex = rivalX;
-      const ey = r.y + rivalH / 2;
-
-      // Stagger each pipe slightly
-      const localP = prog(t, 4.45 + i * 0.14, 0.95, easeInOutCubic);
-      if (localP <= 0.001) return;
-
-      // Custom arch routing cleanly over/around center so it feels like a physical reroute
-      const routeColor = rIdx <= 1 ? COLORS.emerald : COLORS.indigo;
-      const midX = (sx + ex) * 0.52;
-      const archOffset = rIdx <= 1 ? -190 : rIdx === 2 ? -40 : 185;
-      const cy1 = sy + archOffset * 0.45;
-      const cy2 = ey + archOffset * 0.25;
-
-      ctx.save();
-      ctx.strokeStyle = routeColor;
-      ctx.lineWidth = 3.2;
-      ctx.lineCap = 'round';
-      ctx.globalAlpha *= lerp(0.35, 0.88, localP);
-      ctx.beginPath();
-      const steps = 36;
-      const maxS = Math.max(1, Math.floor(steps * localP));
-      ctx.moveTo(sx, sy);
-      for (let s = 1; s <= maxS; s++) {
-        const u = (s / maxS) * localP;
-        const m = 1 - u;
-        const px = m * m * m * sx + 3 * m * m * u * (sx + 340) + 3 * m * u * u * (ex - 320) + u * u * u * ex;
-        const py = m * m * m * sy + 3 * m * m * u * cy1 + 3 * m * u * u * cy2 + u * u * u * ey;
-        ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-
-      // Flowing live packets once connected
-      if (localP > 0.78) {
-        for (let k = 0; k < 2; k++) {
-          const u = ((t * 0.58 + i * 0.17 + k * 0.5) % 1);
-          const m = 1 - u;
-          const px = m * m * m * sx + 3 * m * m * u * (sx + 340) + 3 * m * u * u * (ex - 320) + u * u * u * ex;
-          const py = m * m * m * sy + 3 * m * m * u * cy1 + 3 * m * u * u * cy2 + u * u * u * ey;
-          ctx.shadowColor = routeColor;
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(px, py, 5, 0, Math.PI * 2);
-          ctx.fillStyle = routeColor;
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fill();
-        }
-      }
-      ctx.restore();
-    });
-  }
-
-  // Draw Left Column Dev Workflow Cards
-  devNodes.forEach((node) => {
-    drawCard(ctx, devX, node.y, devW, devH, {
-      r: 16,
-      border: detachP > 0.4 ? COLORS.emeraldBorder : COLORS.border,
-      shadowBlur: 24,
-      shadowY: 8,
-    });
-
-    // Left status dot / icon badge
-    const badgeCol = detachP > 0.4 ? COLORS.emerald : capP > 0.35 ? COLORS.crimson : COLORS.indigo;
-    roundRectPath(ctx, devX + 18, node.y + 30, 56, 56, 14);
-    ctx.fillStyle = detachP > 0.4 ? COLORS.emeraldSoft : capP > 0.35 ? COLORS.crimsonSoft : COLORS.indigoSoft;
-    ctx.fill();
-
-    if (node.logo) {
-      drawLogo(ctx, node.logo, devX + 46, node.y + 58, 32, 32);
-    } else {
-      ctx.beginPath();
-      ctx.arc(devX + 46, node.y + 58, 10, 0, Math.PI * 2);
-      ctx.fillStyle = badgeCol;
-      ctx.fill();
-    }
-
-    ctx.font = fontSpec(700, 22, env);
-    ctx.fillStyle = COLORS.ink;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(node.label, devX + 90, node.y + 48);
-
-    ctx.font = fontSpec(500, 16, env);
-    ctx.fillStyle = COLORS.slate;
-    ctx.fillText(node.sub, devX + 90, node.y + 76);
-
-    // Output port circle on right edge
-    ctx.beginPath();
-    ctx.arc(devX + devW, node.y + devH / 2, 6, 0, Math.PI * 2);
-    ctx.fillStyle = badgeCol;
-    ctx.fill();
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  });
-
-  // Draw Center Internal Research card (drawn AFTER pipes so pipes pass cleanly behind)
-  if (internalP > 0.01) {
-    const intY = lerp(240, 210, internalP);
-    const intH = 250;
-    ctx.save();
-    ctx.globalAlpha *= internalP;
-    drawCard(ctx, claudeX, intY, claudeW, intH, {
-      r: 20,
-      fill: '#FFFFFF',
-      border: COLORS.indigoBorder,
-      shadowColor: COLORS.indigoGlow,
-      shadowBlur: 34,
-      shadowY: 12,
-      lineWidth: 2,
-    });
-
-    // Subtle indigo top accent bar
-    ctx.save();
-    roundRectPath(ctx, claudeX, intY, claudeW, intH, 20);
-    ctx.clip();
-    ctx.fillStyle = COLORS.indigo;
-    ctx.fillRect(claudeX, intY, claudeW, 6);
-    ctx.restore();
-
-    drawLogo(ctx, imgs.anthropic, claudeX + 46, intY + 54, 30, 30);
-    ctx.font = fontSpec(700, 20, env);
-    ctx.fillStyle = COLORS.ink;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Internal Research', claudeX + 74, intY + 46);
-
-    ctx.font = fontSpec(500, 15, env);
-    ctx.fillStyle = COLORS.slate;
-    ctx.fillText('Anthropic Frontier Lab', claudeX + 74, intY + 70);
-
-    drawPill(ctx, claudeX + claudeW - 72, intY + 54, 'UNCAPPED', env, {
-      bg: COLORS.indigoSoft,
-      color: COLORS.indigo,
-      size: 13,
-      weight: 800,
-      padX: 12,
-      padY: 5,
-    });
-
-    // Animated unbounded capability curve inside Internal card
-    const gx = claudeX + 28;
-    const gy = intY + 112;
-    const gw = claudeW - 56;
-    const gh = 108;
-    roundRectPath(ctx, gx, gy, gw, gh, 12);
-    ctx.fillStyle = '#F7F8FF';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(91, 75, 255, 0.16)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    ctx.save();
-    roundRectPath(ctx, gx, gy, gw, gh, 12);
-    ctx.clip();
-    const curveP = prog(t, 2.35, 1.1, easeOutCubic);
-    ctx.beginPath();
-    ctx.moveTo(gx + 14, gy + gh - 18);
-    const pts = 24;
-    for (let i = 1; i <= pts; i++) {
-      const frac = (i / pts) * curveP;
-      const px = gx + 14 + (gw - 28) * frac;
-      const py = gy + gh - 18 - Math.pow(frac, 1.45) * (gh - 36);
-      ctx.lineTo(px, py);
-    }
-    ctx.strokeStyle = COLORS.indigo;
-    ctx.lineWidth = 3.5;
-    ctx.lineCap = 'round';
-    ctx.stroke();
-
-    // Glowing tip dot
-    const tipX = gx + 14 + (gw - 28) * curveP;
-    const tipY = gy + gh - 18 - Math.pow(curveP, 1.45) * (gh - 36);
-    ctx.beginPath();
-    ctx.arc(tipX, tipY, 5.5, 0, Math.PI * 2);
-    ctx.fillStyle = COLORS.indigo;
-    ctx.fill();
-    ctx.restore();
-
-    ctx.font = fontSpec(600, 14, env);
-    ctx.fillStyle = COLORS.indigo;
-    ctx.textAlign = 'right';
-    ctx.fillText('100% Frontier Access', gx + gw - 12, gy + 24);
-    ctx.restore();
-  }
-
-  // Draw Center Public Claude / Anthropic Card
-  ctx.save();
-  ctx.globalAlpha *= claudeDim;
-  drawCard(ctx, claudeX, claudeY, claudeW, claudeH, {
-    r: 22,
-    border: capP > 0.2 ? COLORS.crimsonBorder : COLORS.borderStrong,
-    shadowColor: capP > 0.2 ? 'rgba(225, 29, 72, 0.14)' : 'rgba(17, 19, 24, 0.09)',
-    shadowBlur: 36,
-    shadowY: 14,
-    lineWidth: capP > 0.2 ? 2.2 : 1.5,
-  });
-
-  // Real official Claude + Anthropic logos with generous spacing around title
-  drawLogo(ctx, imgs.claude, claudeX + 58, claudeY + 68, 50, 50);
-  drawLogo(ctx, imgs.anthropic, claudeX + claudeW - 48, claudeY + 66, 30, 30);
-
-  ctx.font = fontSpec(800, 26, env);
-  ctx.fillStyle = COLORS.ink;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Public Claude', claudeX + 100, claudeY + 54);
-
-  ctx.font = fontSpec(500, 16, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.fillText('Customer API & Max Tier', claudeX + 100, claudeY + 84);
-
-  // Crimson CAPPED throttle bar inside card
-  const barX = claudeX + 28;
-  const barY = claudeY + 140;
-  const barW = claudeW - 56;
-  const barH = 16;
-  roundRectPath(ctx, barX, barY, barW, barH, 8);
-  ctx.fillStyle = COLORS.bgSubtle;
-  ctx.fill();
-
-  const fillW = barW * lerp(0.92, 0.34, capP);
-  roundRectPath(ctx, barX, barY, fillW, barH, 8);
-  ctx.fillStyle = capP > 0.25 ? COLORS.crimson : COLORS.indigo;
-  ctx.fill();
-
-  // Crimson cap vertical stopper line
-  if (capP > 0.05) {
-    const stopX = barX + barW * 0.34;
-    ctx.save();
-    ctx.globalAlpha *= capP;
-    ctx.strokeStyle = COLORS.crimson;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(stopX, barY - 8);
-    ctx.lineTo(stopX, barY + barH + 8);
-    ctx.stroke();
-
-    // CAPPED pill
-    drawPill(ctx, claudeX + 110, claudeY + 206, 'CAPPED FOR RESEARCH', env, {
-      bg: COLORS.crimsonSoft,
-      color: COLORS.crimson,
-      border: COLORS.crimsonBorder,
-      size: 14,
-      weight: 800,
-      padX: 14,
-      padY: 6,
-    });
-
-    drawLockIcon(ctx, claudeX + claudeW - 54, claudeY + 206, 28, COLORS.crimson);
-    ctx.restore();
-  }
-  ctx.restore();
-
-  // Draw Right Column: 5 Real Official Rival & Open-Weight Cards
-  rivals.forEach((rival, idx) => {
-    const enterP = prog(t, 4.35 + idx * 0.16, 0.65, easeOutBack);
-    const baseAlpha = lerp(0.28, 1, clamp(enterP, 0, 1));
-    const slideX = lerp(42, 0, clamp(enterP, 0, 1));
-    const connected = prog(t, 5.15 + idx * 0.18, 0.45, easeOutCubic);
-
-    ctx.save();
-    ctx.globalAlpha *= baseAlpha;
-    const rx = rivalX + slideX;
-    const ry = rival.y;
-
-    drawCard(ctx, rx, ry, rivalW, rivalH, {
-      r: 18,
-      border: connected > 0.5 ? (idx <= 1 ? COLORS.emeraldBorder : COLORS.indigoBorder) : COLORS.border,
-      shadowBlur: connected > 0.5 ? 30 : 18,
-      shadowY: 10,
-      lineWidth: connected > 0.5 ? 2 : 1.5,
-    });
-
-    // Logo box
-    roundRectPath(ctx, rx + 20, ry + 24, 76, 76, 16);
-    ctx.fillStyle = COLORS.bg;
-    ctx.fill();
-    ctx.strokeStyle = COLORS.border;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    drawLogo(ctx, rival.logo, rx + 58, ry + 62, 48, 48);
-
-    ctx.font = fontSpec(700, 25, env);
-    ctx.fillStyle = COLORS.ink;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(rival.name, rx + 114, ry + 48);
-
-    ctx.font = fontSpec(500, 16, env);
-    ctx.fillStyle = COLORS.slate;
-    ctx.fillText(rival.role, rx + 114, ry + 78);
-
-    // Emerald active checkmark badge once rerouted
-    if (connected > 0.05) {
-      ctx.save();
-      ctx.globalAlpha *= connected;
-      ctx.beginPath();
-      ctx.arc(rx + rivalW - 42, ry + rivalH / 2, 18, 0, Math.PI * 2);
-      ctx.fillStyle = COLORS.emeraldSoft;
-      ctx.fill();
-      ctx.strokeStyle = COLORS.emeraldBorder;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      drawCheckIcon(ctx, rx + rivalW - 42, ry + rivalH / 2, 20, COLORS.emerald);
-      ctx.restore();
-    }
-
-    // Input port dot
-    ctx.beginPath();
-    ctx.arc(rx, ry + rivalH / 2, 6, 0, Math.PI * 2);
-    ctx.fillStyle = connected > 0.3 ? COLORS.emerald : COLORS.borderStrong;
-    ctx.fill();
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.restore();
-  });
-
-  ctx.restore();
-}
-
-/**
- * PHASE 2 (9.20–15.20s):
- * Brief visual callback to the real 2017 arXiv "Attention Is All You Need" Transformer paper
- * ("decades of open scientific papers") vs Anthropic gatekeeping who is allowed to do research.
- */
-export function renderPaperCallback(ctx, t, env, imgs, alpha, offsetX = 0) {
-  if (alpha <= 0.001) return;
-  const W = env.width;
-  const H = env.height;
-
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.translate(offsetX, 0);
-
-  const paperIn = prog(t, 9.25, 0.75, easeOutQuart);
-  const hlP = prog(t, 10.65, 0.95, easeOutCubic);
-  const gateP = prog(t, 12.25, 0.72, easeOutBack);
-  const blockP = prog(t, 13.05, 0.65, easeOutCubic);
-
-  // Left: Real 2017 arXiv "Attention Is All You Need" paper in crisp browser frame
-  const bx = lerp(40, 100, paperIn);
-  const by = 138;
-  const bw = 980;
-  const bh = 790;
-
-  drawBrowserShot(ctx, imgs.arxivPaper, bx, by, bw, bh, env, 'arxiv.org/abs/1706.03762', 0.0);
-
-  // Animated electric-indigo highlight over "Attention Is All You Need" title on the real arXiv capture
-  // In the 2560x1800 screenshot, "Attention Is All You Need" sits around y ≈ 12.5%–15.5% of image height
-  if (hlP > 0.01) {
-    const imgScale = bw / (imgs.arxivPaper?.naturalWidth || 2560);
-    const hlX = bx + 36 * imgScale;
-    const hlY = by + 44 + 206 * imgScale;
-    const hlW = 580 * imgScale * hlP;
-    const hlH = 62 * imgScale;
-
-    ctx.save();
-    roundRectPath(ctx, hlX, hlY, hlW, hlH, 8);
-    ctx.fillStyle = 'rgba(91, 75, 255, 0.24)';
-    ctx.fill();
-    ctx.strokeStyle = COLORS.indigo;
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // Crisp floating caption badge pinned to top-left of browser frame
-  drawPill(ctx, bx + 150, by - 26, '2017 · OPEN SCIENTIFIC PAPER', env, {
-    bg: COLORS.indigoSoft,
-    color: COLORS.indigo,
-    border: COLORS.indigoBorder,
-    size: 16,
-    weight: 800,
-    padX: 18,
-    padY: 8,
-    dot: true,
-  });
-
-  // Right side: Foundation -> Gatekeeper contrast card
-  const rx = 1170;
-  const rw = 650;
-
-  // Bottom card: Open Science Foundation (with real Google & PyTorch logos)
-  const foundY = 630;
-  const foundH = 260;
-  drawCard(ctx, rx, foundY, rw, foundH, {
-    r: 22,
-    border: COLORS.emeraldBorder,
-    shadowBlur: 28,
-    shadowY: 10,
-    lineWidth: 1.8,
-  });
-
-  drawPill(ctx, rx + 135, foundY + 46, 'OPEN FOUNDATION', env, {
-    bg: COLORS.emeraldSoft,
-    color: COLORS.emerald,
-    size: 14,
-    weight: 800,
-    padX: 14,
-    padY: 6,
-    dot: true,
-  });
-
-  ctx.font = fontSpec(800, 30, env);
-  ctx.fillStyle = COLORS.ink;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Decades of Open Research', rx + 36, foundY + 106);
-
-  ctx.font = fontSpec(500, 18, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.fillText('Transformers · PyTorch · Open Datasets', rx + 36, foundY + 144);
-
-  // Real logos grounding the foundation
-  const logoRowY = foundY + 206;
-  const fLogos = [imgs.google, imgs.pytorch, imgs.huggingface, imgs.github];
-  fLogos.forEach((lg, i) => {
-    const lx = rx + 64 + i * 92;
-    roundRectPath(ctx, lx - 28, logoRowY - 28, 56, 56, 12);
-    ctx.fillStyle = COLORS.bg;
-    ctx.fill();
-    ctx.strokeStyle = COLORS.border;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    drawLogo(ctx, lg, lx, logoRowY, 34, 34);
-  });
-
-  // Connecting upward foundation arrows from arXiv & Open Foundation -> Anthropic card
-  drawBezierPipe(ctx, bx + bw, by + 320, rx, 310, {
-    color: COLORS.indigo,
-    width: 3.5,
-    progress: paperIn,
-  });
-  drawPipePacket(ctx, bx + bw, by + 320, rx, 310, (t * 0.65) % 1, COLORS.indigo, 5.5);
-
-  // Vertical pillars from Open Foundation up to Anthropic card
-  for (let i = 0; i < 3; i++) {
-    const px = rx + 160 + i * 165;
-    ctx.save();
-    ctx.strokeStyle = COLORS.emerald;
-    ctx.lineWidth = 3;
-    ctx.setLineDash([6, 6]);
-    ctx.beginPath();
-    ctx.moveTo(px, foundY);
-    ctx.lineTo(px, 490);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // Top-right card: Anthropic Gatekeeper card (slams in at "starts deciding who is allowed to do research")
-  const topY = 170;
-  const topH = 320;
-  drawCard(ctx, rx, topY, rw, topH, {
-    r: 22,
-    border: gateP > 0.2 ? COLORS.crimsonBorder : COLORS.borderStrong,
-    shadowColor: gateP > 0.2 ? 'rgba(225, 29, 72, 0.16)' : 'rgba(17, 19, 24, 0.08)',
-    shadowBlur: 34,
-    shadowY: 14,
-    lineWidth: gateP > 0.2 ? 2.2 : 1.5,
-  });
-
-  drawLogo(ctx, imgs.anthropic, rx + 62, topY + 66, 44, 44);
-  drawLogo(ctx, imgs.claude, rx + 122, topY + 66, 44, 44);
-
-  ctx.font = fontSpec(800, 27, env);
-  ctx.fillStyle = COLORS.ink;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Anthropic Policy Gate', rx + 162, topY + 56);
-
-  ctx.font = fontSpec(500, 17, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.fillText('Deciding who may do AI research', rx + 162, topY + 86);
-
-  // Gatekeeper permission rows (Allowed vs Blocked)
-  const rows = [
-    { label: 'Anthropic Internal Lab', allowed: true, y: topY + 152 },
-    { label: 'Outside Researchers', allowed: false, y: topY + 216 },
-    { label: 'Open-Weight Developers', allowed: false, y: topY + 272 },
-  ];
-
-  rows.forEach((row, idx) => {
-    const rp = idx === 0 ? paperIn : prog(t, 12.45 + (idx - 1) * 0.35, 0.45, easeOutCubic);
-    if (rp <= 0.01) return;
-    ctx.save();
-    ctx.globalAlpha *= rp;
-    roundRectPath(ctx, rx + 32, row.y - 22, rw - 64, 46, 12);
-    ctx.fillStyle = row.allowed ? COLORS.indigoSoft : COLORS.crimsonSoft;
-    ctx.fill();
-    ctx.strokeStyle = row.allowed ? COLORS.indigoBorder : COLORS.crimsonBorder;
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-
-    ctx.font = fontSpec(600, 19, env);
-    ctx.fillStyle = COLORS.ink;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(row.label, rx + 52, row.y + 1);
-
-    ctx.font = fontSpec(800, 15, env);
-    ctx.fillStyle = row.allowed ? COLORS.indigo : COLORS.crimson;
-    ctx.textAlign = 'right';
-    ctx.fillText(row.allowed ? 'ALLOWED' : 'BLOCKED', rx + rw - 76, row.y + 1);
-
-    if (row.allowed) {
-      drawCheckIcon(ctx, rx + rw - 52, row.y + 1, 20, COLORS.indigo);
-    } else {
-      drawCrossIcon(ctx, rx + rw - 52, row.y + 1, 20, COLORS.crimson);
-    }
-    ctx.restore();
-  });
-
-  // Crimson stamp overlay on blockP (positioned cleanly in top-right without touching title)
-  if (blockP > 0.05) {
-    ctx.save();
-    ctx.translate(rx + rw - 88, topY + 34);
-    ctx.rotate(-0.07);
-    const s = lerp(1.35, 1, blockP);
-    ctx.scale(s, s);
-    ctx.globalAlpha *= blockP;
-    drawPill(ctx, 0, 0, 'GATEKEPT', env, {
-      bg: COLORS.crimson,
-      color: '#FFFFFF',
-      size: 15,
-      weight: 800,
-      padX: 16,
-      padY: 6,
-    });
-    ctx.restore();
-  }
-
-  ctx.restore();
-}
-
-/**
- * PHASE 3 (14.50–20.40s):
- * Trust meter dropping rapidly ("trust evaporates quickly") beside
- * live workflow migration panel ("once developers rewrite their workflows around a competitor").
- */
-export function renderTrustAndMigration(ctx, t, env, imgs, alpha, offsetX = 0) {
-  if (alpha <= 0.001) return;
-  const W = env.width;
-  const H = env.height;
-
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.translate(offsetX, 0);
-
-  const dropP = prog(t, 14.78, 1.55, easeInOutCubic);
-  const rewriteP = prog(t, 17.0, 2.25, easeInOutCubic);
-
-  // LEFT CARD: Developer Trust Telemetry Meter
-  const tx = 110;
-  const ty = 155;
-  const tw = 780;
-  const th = 750;
-
-  drawCard(ctx, tx, ty, tw, th, {
-    r: 24,
-    border: dropP > 0.45 ? COLORS.crimsonBorder : COLORS.borderStrong,
-    shadowColor: dropP > 0.45 ? 'rgba(225, 29, 72, 0.13)' : 'rgba(17, 19, 24, 0.08)',
-    shadowBlur: 38,
-    shadowY: 16,
-    lineWidth: 2,
-  });
-
-  drawPill(ctx, tx + 148, ty + 54, 'DEVELOPER TRUST', env, {
-    bg: dropP > 0.45 ? COLORS.crimsonSoft : COLORS.indigoSoft,
-    color: dropP > 0.45 ? COLORS.crimson : COLORS.indigo,
-    size: 15,
-    weight: 800,
-    padX: 16,
-    padY: 7,
-    dot: true,
-  });
-
-  // Big Trust Percentage Counter
-  const trustVal = Math.round(lerp(94, 18, dropP));
-  const trustColor = dropP > 0.4 ? COLORS.crimson : COLORS.emerald;
-
-  ctx.font = fontSpec(800, 108, env);
-  ctx.fillStyle = trustColor;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(`${trustVal}%`, tx + 48, ty + 168);
-
-  ctx.font = fontSpec(600, 22, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.fillText(dropP > 0.5 ? 'Evaporating rapidly' : 'Engineer-friendly reputation', tx + 320, ty + 168);
-
-  // Horizontal segmented Trust Bar
-  const mx = tx + 48;
-  const my = ty + 258;
-  const mw = tw - 96;
-  const mh = 28;
-  roundRectPath(ctx, mx, my, mw, mh, 14);
-  ctx.fillStyle = COLORS.bgSubtle;
-  ctx.fill();
-
-  const barFillW = Math.max(28, mw * (trustVal / 100));
-  roundRectPath(ctx, mx, my, barFillW, mh, 14);
-  ctx.fillStyle = trustColor;
-  ctx.fill();
-
-  // Evaporating soft particles rising off the shrinking bar edge
-  if (dropP > 0.05 && dropP < 0.98) {
-    const edgeX = mx + barFillW;
-    for (let p = 0; p < 10; p++) {
-      const phase = ((t * 1.4 + p * 0.37) % 1);
-      const px = edgeX + (p - 4.5) * 14 + Math.sin(t * 4 + p) * 6;
-      const py = my - phase * 68;
-      const pr = lerp(5, 1.5, phase);
-      ctx.save();
-      ctx.globalAlpha *= (1 - phase) * 0.65;
-      ctx.beginPath();
-      ctx.arc(px, py, pr, 0, Math.PI * 2);
-      ctx.fillStyle = COLORS.crimson;
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  // Trust Plunge Line Chart inside left card
-  const cx = tx + 48;
-  const cy = ty + 336;
-  const cw = tw - 96;
-  const ch = 356;
-  roundRectPath(ctx, cx, cy, cw, ch, 16);
-  ctx.fillStyle = '#FAFBFD';
-  ctx.fill();
-  ctx.strokeStyle = COLORS.border;
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
-
-  // Horizontal gridlines inside chart
-  for (let g = 1; g <= 3; g++) {
-    const gy = cy + (ch / 4) * g;
-    ctx.strokeStyle = 'rgba(17, 19, 24, 0.06)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(cx + 18, gy);
-    ctx.lineTo(cx + cw - 18, gy);
-    ctx.stroke();
-  }
-
-  // Draw trust curve: steady high plateau -> sharp cliff drop on Dec 18
-  const curveDraw = clamp(0.42 + dropP * 0.58, 0, 1);
-  const totalPts = 60;
-  const maxIdx = Math.max(2, Math.floor(totalPts * curveDraw));
-
-  ctx.save();
-  ctx.beginPath();
-  for (let i = 0; i <= maxIdx; i++) {
-    const u = i / totalPts;
-    const px = cx + 28 + (cw - 56) * u;
-    let val;
-    if (u < 0.42) {
-      val = 0.88 + Math.sin(u * 14) * 0.02;
-    } else {
-      const k = (u - 0.42) / 0.58;
-      val = lerp(0.88, 0.14, easeOutQuart(k));
-    }
-    const py = cy + ch - 34 - val * (ch - 72);
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.strokeStyle = dropP > 0.25 ? COLORS.crimson : COLORS.emerald;
-  ctx.lineWidth = 5;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.stroke();
-
-  // Tip dot
-  const lastU = maxIdx / totalPts;
-  const lastPx = cx + 28 + (cw - 56) * lastU;
-  const lastVal = lastU < 0.42 ? 0.88 : lerp(0.88, 0.14, easeOutQuart((lastU - 0.42) / 0.58));
-  const lastPy = cy + ch - 34 - lastVal * (ch - 72);
-  ctx.beginPath();
-  ctx.arc(lastPx, lastPy, 8, 0, Math.PI * 2);
-  ctx.fillStyle = dropP > 0.25 ? COLORS.crimson : COLORS.emerald;
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(lastPx, lastPy, 3.5, 0, Math.PI * 2);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.restore();
-
-  // Chart axis labels
-  ctx.font = fontSpec(600, 17, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.textAlign = 'left';
-  ctx.fillText('2023–2026', cx + 28, cy + ch - 14);
-  ctx.textAlign = 'center';
-  ctx.fillStyle = COLORS.crimson;
-  ctx.fillText('DEC 18 POLICY', cx + 28 + (cw - 56) * 0.42, cy + 28);
-  ctx.textAlign = 'right';
-  ctx.fillStyle = COLORS.slate;
-  ctx.fillText('AFTER', cx + cw - 28, cy + ch - 14);
-
-  // RIGHT CARD: Developer Workflows Rewritten Around Competitors
-  const rx = 950;
-  const ry = 155;
-  const rw = 860;
-  const rh = 750;
-
-  drawCard(ctx, rx, ry, rw, rh, {
-    r: 24,
-    border: COLORS.borderStrong,
-    shadowBlur: 36,
-    shadowY: 16,
-    lineWidth: 1.5,
-  });
-
-  drawPill(ctx, rx + 165, ry + 54, 'WORKFLOW MIGRATION', env, {
-    bg: COLORS.emeraldSoft,
-    color: COLORS.emerald,
-    border: COLORS.emeraldBorder,
-    size: 15,
-    weight: 800,
-    padX: 16,
-    padY: 7,
-    dot: true,
-  });
-
-  ctx.font = fontSpec(800, 32, env);
-  ctx.fillStyle = COLORS.ink;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Rewritten Around Competitors', rx + 42, ry + 118);
-
-  const migrations = [
-    { pipe: 'API Client', target: 'OpenAI', logo: imgs.openai, delay: 0.0 },
-    { pipe: 'Training Loop', target: 'PyTorch + HF', logo: imgs.pytorch, logo2: imgs.huggingface, delay: 0.25 },
-    { pipe: 'Model Weights', target: 'Hugging Face', logo: imgs.huggingface, delay: 0.5 },
-    { pipe: 'Frontier Evals', target: 'Google', logo: imgs.google, delay: 0.75 },
-    { pipe: 'Open Repos', target: 'GitHub', logo: imgs.github, delay: 1.0 },
-  ];
-
-  migrations.forEach((m, idx) => {
-    const rowY = ry + 186 + idx * 106;
-    const rowH = 84;
-    const mp = prog(t, 16.95 + m.delay * 0.72, 0.75, easeOutCubic);
-
-    roundRectPath(ctx, rx + 36, rowY, rw - 72, rowH, 16);
-    ctx.fillStyle = mp > 0.5 ? '#F6FEF9' : COLORS.bg;
-    ctx.fill();
-    ctx.strokeStyle = mp > 0.5 ? COLORS.emeraldBorder : COLORS.border;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Pipeline name
-    ctx.font = fontSpec(700, 21, env);
-    ctx.fillStyle = COLORS.ink;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(m.pipe, rx + 62, rowY + rowH / 2);
-
-    // Old target: Claude (dims & gets strikethrough)
-    const oldX = rx + 260;
-    ctx.save();
-    ctx.globalAlpha *= lerp(0.95, 0.32, mp);
-    drawLogo(ctx, imgs.claude, oldX, rowY + rowH / 2, 32, 32);
-    ctx.restore();
-
-    if (mp > 0.25) {
-      ctx.save();
-      ctx.strokeStyle = COLORS.crimson;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(oldX - 22, rowY + rowH / 2 + 16);
-      ctx.lineTo(oldX + 22, rowY + rowH / 2 - 16);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Animated arrow from Claude -> Rival
-    const arrowX0 = oldX + 38;
-    const arrowX1 = rx + 408;
-    drawBezierPipe(ctx, arrowX0, rowY + rowH / 2, arrowX1, rowY + rowH / 2, {
-      color: mp > 0.2 ? COLORS.emerald : COLORS.borderStrong,
-      width: 3,
-      progress: Math.max(0.15, mp),
-    });
-    if (mp > 0.6) {
-      drawPipePacket(ctx, arrowX0, rowY + rowH / 2, arrowX1, rowY + rowH / 2, (t * 0.9 + idx * 0.2) % 1, COLORS.emerald, 4.5);
-    }
-
-    // New target rival logo(s) + label
-    ctx.save();
-    ctx.globalAlpha *= lerp(0.25, 1, mp);
-    if (m.logo2) {
-      drawLogo(ctx, m.logo, rx + 446, rowY + rowH / 2, 32, 32);
-      drawLogo(ctx, m.logo2, rx + 486, rowY + rowH / 2, 32, 32);
-      ctx.font = fontSpec(700, 19, env);
-      ctx.fillStyle = COLORS.ink;
-      ctx.fillText(m.target, rx + 518, rowY + rowH / 2);
-    } else {
-      drawLogo(ctx, m.logo, rx + 454, rowY + rowH / 2, 34, 34);
-      ctx.font = fontSpec(700, 20, env);
-      ctx.fillStyle = COLORS.ink;
-      ctx.fillText(m.target, rx + 492, rowY + rowH / 2);
-    }
-
-    // Locked-in emerald badge
-    if (mp > 0.65) {
-      drawPill(ctx, rx + rw - 104, rowY + rowH / 2, 'SWITCHED', env, {
-        bg: COLORS.emeraldSoft,
-        color: COLORS.emerald,
-        size: 13,
-        weight: 800,
-        padX: 12,
-        padY: 5,
+  const tCap = wt(env, 'b10', 1, 0.66);
+  const tPublic = wt(env, 'b10', 2, 1.07);
+  const tInternal = wt(env, 'b10', 6, 2.51);
+  const tUncapped = wt(env, 'b10', 8, 3.45);
+
+  drawScene(ctx, env, 's6b1', st, (g) => {
+    const c = cam(
+      t,
+      0,
+      3.92,
+      { x: 960, y: 530, zoom: 1.0, rot: 0 },
+      { x: 960, y: 520, zoom: 1.045, rot: -0.35 }
+    );
+
+    withCamera(g, W, H, c, () => {
+      drawEditorialSheet(g, W, H, {
+        leftHeader: 'TWO-TIER ACCESS',
+        rightHeader: 'Dec 18, 2026',
       });
-    }
-    ctx.restore();
-  });
 
-  ctx.restore();
+      // Center vertical editorial divider rule
+      const divP = easeOutCubic(clamp((t + 0.15) / 0.55));
+      g.save();
+      g.strokeStyle = 'rgba(17, 19, 24, 0.28)';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(W / 2, 130);
+      g.lineTo(W / 2, lerp(130, 915, divP));
+      g.stroke();
+      g.restore();
+
+      // ---------------- LEFT COLUMN: PUBLIC -> CAPPED ----------------
+      const leftCx = 490;
+
+      // Real Claude logo + PUBLIC header (already present at t=0 for bold frame 0!)
+      drawRealLogo(g, 'b1-claude', imgs.claude, leftCx - 210, 208, 86);
+      drawWord(g, 'PUBLIC', leftCx + 48, 208, 92, t + 0.35, {
+        font: 'heavy',
+        color: '#111318',
+        mode: 'rise',
+      });
+
+      // Real Opus 5.6 "* Claude" MRI brain-scan frame taped below PUBLIC
+      if (imgs.opusMri) {
+        drawTiltedFrame(g, imgs.opusMri, {
+          key: 'b1-mri',
+          cx: leftCx,
+          cy: 602,
+          w: 625,
+          h: 352,
+          yaw: -7,
+          roll: -1.8,
+          radius: 18,
+          border: 'rgba(17,19,24,0.35)',
+          borderWidth: 4,
+          shadowAlpha: 0.42,
+          shadowBlur: 52,
+          shadowDy: 26,
+        });
+        drawTape(g, leftCx - 215, 434, 165, 46, -22);
+        drawTape(g, leftCx + 220, 444, 165, 46, 20);
+      }
+
+      // Red marker X slashing across the public Claude MRI frame on "public@1.07"
+      const xP = clamp((t - (tPublic - 0.04)) / 0.50);
+      drawMarkerCross(g, leftCx, 602, 250, 138, xP, {
+        color: V2.rust,
+        w: 22,
+        seed: 14,
+      });
+
+      // Massive rust-red CAPPED stamp slamming on "capping@0.66"
+      if (t >= tCap - 0.04) {
+        const capAge = t - (tCap - 0.04);
+        drawImpactRing(g, leftCx, 332, capAge, 360, V2.rust);
+        drawStamp(g, {
+          text: 'CAPPED',
+          cx: leftCx,
+          cy: 332,
+          size: 94,
+          rot: -6,
+          color: V2.rust,
+          age: capAge,
+        });
+      }
+
+      // Bottom left handwritten annotation
+      if (t >= tPublic + 0.15) {
+        drawWord(g, 'paying customers blocked', leftCx, 850, 56, t - (tPublic + 0.15), {
+          font: 'hand',
+          color: V2.rustDeep,
+          mode: 'rise',
+          rot: -1.5,
+        });
+      }
+
+      // ---------------- RIGHT COLUMN: INTERNAL -> UNCAPPED ----------------
+      const rightCx = 1430;
+
+      // Anthropic mark + INTERNAL header entering smoothly on "while keeping internal"
+      if (t >= 1.55) {
+        const iAlpha = clamp((t - 1.55) / 0.25);
+        drawRealLogo(g, 'b1-anth', imgs.anthropic, rightCx - 285, 208, 76, { alpha: iAlpha });
+      }
+      drawWord(g, 'INTERNAL', rightCx + 62, 208, 86, t - 1.65, {
+        font: 'heavy',
+        color: '#111318',
+        mode: 'rise',
+      });
+
+      // Taped Polaroid of Dario Amodei slapping down on "internal@2.51"
+      if (imgs.dario && t >= tInternal - 0.35) {
+        drawPolaroid(g, {
+          img: imgs.dario,
+          cx: rightCx - 165,
+          cy: 495,
+          w: 312,
+          rot: -3.2,
+          label: 'Dario Amodei',
+          labelSize: 48,
+          fx: 0.5,
+          fy: 0.24,
+          age: t - (tInternal - 0.35),
+          tape: true,
+        });
+      }
+
+      // Handwritten sticky note beside Dario
+      if (t >= tInternal + 0.15) {
+        drawSticky(g, {
+          cx: rightCx + 195,
+          cy: 465,
+          w: 300,
+          h: 220,
+          rot: 4.5,
+          lines: ['no limits', 'inside'],
+          size: 60,
+          age: t - (tInternal + 0.15),
+        });
+      }
+
+      // Giant UNCAPPED editorial punch on "uncapped@3.45"
+      if (t >= tUncapped - 0.08) {
+        const uAge = t - (tUncapped - 0.08);
+        drawHighlight(g, rightCx + 20, 792, 650, 102, clamp(uAge / 0.26), 'rgba(232,86,47,0.16)', -1);
+        drawWord(g, 'UNCAPPED', rightCx + 20, 792, 112, uAge, {
+          font: 'heavy',
+          color: '#111318',
+          mode: 'slam',
+          punch: 0.42,
+          shake: 6,
+        });
+        drawMarkerUnderline(g, rightCx - 300, 862, rightCx + 340, 854, clamp((t - tUncapped) / 0.36), {
+          color: '#111318',
+          w: 14,
+          passes: 2,
+          seed: 31,
+        });
+      }
+    });
+
+    // Seamless handoff from sec05's unplugged cables wiping out of frame
+    drawHandoffWireExit(g, W, H, t);
+  });
 }
 
-/**
- * PHASE 4 / FINALE (19.60–22.814s):
- * Stark minimalist Theme A split card centered calmly on the alabaster paper grid:
- * "Built on Open Research" (indigo/emerald) vs "Closed for Customers" (crimson).
- */
-export function renderFinaleSplitCard(ctx, t, env, imgs, alpha) {
-  if (alpha <= 0.001) return;
+// ============================================================================
+// BEAT 2 (3.92 - 6.90s): HANDED TO OPEN-WEIGHT LABS & RIVAL MODEL MAKERS
+// Narration: "Anthropic@4.04 handed@4.56 open-weight@4.92 labs@5.55 and@5.80 rival@6.00 model@6.31 makers@6.62"
+// ============================================================================
+export function renderBeat2Rivals(ctx, t, env, imgs) {
+  const st = sceneWindow(t, 3.92, 6.90, { d: 0.34, axis: 'x', dir: 1 });
+  if (!st) return;
   const W = env.width;
   const H = env.height;
 
-  const enterP = prog(t, 19.65, 0.95, easeOutQuart);
-  const scale = lerp(0.95, 1, enterP);
-  const liftY = lerp(24, 0, enterP);
+  const tHanded = wt(env, 'b10', 10, 4.56);
+  const tOpen = wt(env, 'b10', 11, 4.92);
+  const tLabs = wt(env, 'b10', 12, 5.55);
+  const tRival = wt(env, 'b10', 14, 6.00);
+  const tMakers = wt(env, 'b10', 16, 6.62);
 
-  ctx.save();
-  ctx.globalAlpha = alpha * enterP;
-  ctx.translate(W / 2, H / 2 + liftY);
-  ctx.scale(scale, scale);
+  drawScene(ctx, env, 's6b2', st, (g) => {
+    const c = cam(
+      t,
+      3.92,
+      6.90,
+      { x: 960, y: 540, zoom: 1.0, rot: 0.3 },
+      { x: 960, y: 545, zoom: 1.055, rot: -0.35 }
+    );
 
-  const cardW = 1440;
-  const cardH = 540;
-  const x = -cardW / 2;
-  const y = -cardH / 2;
+    withCamera(g, W, H, c, () => {
+      drawEditorialSheet(g, W, H, {
+        leftHeader: 'THE GIFT TO RIVALS',
+        rightHeader: 'Open-Weight & Frontier',
+      });
 
-  // Main architectural floating white split card
-  drawCard(ctx, x, y, cardW, cardH, {
-    r: 28,
-    fill: '#FFFFFF',
-    border: COLORS.borderStrong,
-    shadowColor: 'rgba(17, 19, 24, 0.11)',
-    shadowBlur: 56,
-    shadowY: 22,
-    lineWidth: 1.5,
+      // Top-left Anthropic sender stamp (wide enough so ANTHROPIC fits with generous margin)
+      drawPaperCard(g, {
+        cx: 365,
+        cy: 232,
+        w: 515,
+        h: 132,
+        rot: -2.0,
+        age: t - 3.96,
+        tape: true,
+        content: (cg) => {
+          drawRealLogo(cg, 'b2-anth', imgs.anthropic, -188, 0, 66);
+          cg.fillStyle = '#111318';
+          cg.font = f.heavy(48, 900);
+          cg.textAlign = 'left';
+          cg.textBaseline = 'middle';
+          cg.fillText('ANTHROPIC', -132, 3);
+        },
+      });
+
+      // Sweeping hand-drawn rust-red arrow arcing from Anthropic over to all 5 rival logos
+      const arrP = clamp((t - (tHanded - 0.05)) / 0.56);
+      drawMarkerArrow(g, 645, 224, 1470, 276, arrP, {
+        color: V2.rust,
+        w: 16,
+        bend: -92,
+      });
+
+      if (t >= tHanded) {
+        drawWord(g, 'handed straight over', 1060, 178, 60, t - tHanded, {
+          font: 'hand',
+          color: V2.rust,
+          mode: 'rise',
+          rot: -1.6,
+        });
+      }
+
+      // FIVE HUGE REAL LOGO INDEX CARDS fanned cleanly across the center stage!
+      const cards = [
+        {
+          key: 'hf',
+          img: imgs.huggingface,
+          label: 'Hugging Face',
+          at: tOpen - 0.04,
+          cx: 266,
+          cy: 562,
+          rot: -3.8,
+          medallion: true,
+          medallionBg: '#16171C',
+        },
+        {
+          key: 'pt',
+          img: imgs.pytorch,
+          label: 'PyTorch',
+          at: tOpen + 0.30,
+          cx: 613,
+          cy: 538,
+          rot: -1.6,
+        },
+        {
+          key: 'gh',
+          img: imgs.github,
+          label: 'GitHub',
+          at: tLabs - 0.04,
+          cx: 960,
+          cy: 526,
+          rot: 0.4,
+        },
+        {
+          key: 'go',
+          img: imgs.google,
+          label: 'Google',
+          at: tRival - 0.04,
+          cx: 1307,
+          cy: 540,
+          rot: 1.9,
+        },
+        {
+          key: 'oa',
+          img: imgs.openai,
+          label: 'OpenAI',
+          at: tMakers - 0.25,
+          cx: 1654,
+          cy: 562,
+          rot: 3.6,
+          scaleFix: 1.24,
+        },
+      ];
+
+      for (const item of cards) {
+        if (t < item.at) continue;
+        drawPaperCard(g, {
+          cx: item.cx,
+          cy: item.cy,
+          w: 328,
+          h: 356,
+          rot: item.rot,
+          age: t - item.at,
+          tape: true,
+          tapeRot: -item.rot * 0.7,
+          content: (cg) => {
+            drawRealLogo(cg, `b2-${item.key}`, item.img, 0, -40, 144, {
+              medallion: item.medallion,
+              medallionBg: item.medallionBg,
+              scaleFix: item.scaleFix ?? 1,
+            });
+            cg.fillStyle = '#111318';
+            cg.font = f.heavy(44, 900);
+            cg.textAlign = 'center';
+            cg.textBaseline = 'middle';
+            cg.fillText(item.label, 0, 114, 296);
+          },
+        });
+      }
+
+      // Bottom category labels with red marker circle safely inside right margin
+      if (t >= tOpen + 0.1) {
+        drawWord(g, 'OPEN-WEIGHT LABS', 540, 845, 54, t - (tOpen + 0.1), {
+          font: 'heavy',
+          color: '#111318',
+          mode: 'rise',
+        });
+        drawMarkerUnderline(g, 240, 886, 840, 880, clamp((t - (tLabs - 0.1)) / 0.42), {
+          color: '#111318',
+          w: 11,
+          passes: 1,
+          seed: 44,
+        });
+      }
+
+      if (t >= tRival - 0.05) {
+        drawWord(g, 'RIVAL MODEL MAKERS', 1350, 845, 52, t - (tRival - 0.05), {
+          font: 'heavy',
+          color: V2.rust,
+          mode: 'slam',
+          punch: 0.35,
+        });
+        drawMarkerCircle(g, 1350, 845, 342, 54, clamp((t - (tRival + 0.12)) / 0.48), {
+          color: V2.rust,
+          w: 12,
+          seed: 48,
+        });
+      }
+    });
   });
+}
 
-  // Top semantic split accent bar (left emerald->indigo, right crimson)
-  ctx.save();
-  roundRectPath(ctx, x, y, cardW, cardH, 28);
-  ctx.clip();
+// ============================================================================
+// BEAT 3 (6.90 - 9.20s): HUGE GLOWING RECRUITING PITCH BANNER
+// Narration: "their@6.98 best@7.29 recruiting@7.54 pitch@8.12 of@8.42 the@8.57 year@8.77"
+// ============================================================================
+export function renderBeat3RecruitingBanner(ctx, t, env, imgs) {
+  const st = sceneWindow(t, 6.90, 9.20, { d: 0.34, axis: 'y', dir: 1 });
+  if (!st) return;
+  const W = env.width;
+  const H = env.height;
 
-  const leftGrad = ctx.createLinearGradient(x, y, 0, y);
-  leftGrad.addColorStop(0, COLORS.emerald);
-  leftGrad.addColorStop(1, COLORS.indigo);
-  ctx.fillStyle = leftGrad;
-  ctx.fillRect(x, y, cardW / 2, 8);
+  const tBest = wt(env, 'b10', 18, 7.29);
+  const tRecruit = wt(env, 'b10', 19, 7.54);
+  const tPitch = wt(env, 'b10', 20, 8.12);
+  const tYear = wt(env, 'b10', 23, 8.77);
 
-  ctx.fillStyle = COLORS.crimson;
-  ctx.fillRect(0, y, cardW / 2, 8);
+  drawScene(ctx, env, 's6b3', st, (g) => {
+    const c = cam(
+      t,
+      6.90,
+      9.20,
+      { x: 960, y: 540, zoom: 0.99, rot: -0.4 },
+      { x: 960, y: 530, zoom: 1.07, rot: 0.3 }
+    );
 
-  // Subtle tinted background washes on each half
-  ctx.fillStyle = 'rgba(238, 240, 255, 0.22)';
-  ctx.fillRect(x, y + 8, cardW / 2, cardH - 8);
+    withCamera(g, W, H, c, () => {
+      // Warm glowing halo behind the giant recruiting poster
+      drawGlow(g, W, H, W / 2, 535, 860, '232,86,47', 0.24);
 
-  ctx.fillStyle = 'rgba(255, 241, 242, 0.30)';
-  ctx.fillRect(0, y + 8, cardW / 2, cardH - 8);
-  ctx.restore();
+      // Top seal strip of all 5 REAL rival/open-weight logos perched above the banner
+      const logos = [
+        { k: 'hf', img: imgs.huggingface, x: 480, med: true },
+        { k: 'pt', img: imgs.pytorch, x: 720 },
+        { k: 'gh', img: imgs.github, x: 960 },
+        { k: 'go', img: imgs.google, x: 1200 },
+        { k: 'oa', img: imgs.openai, x: 1440, fix: 1.22 },
+      ];
+      for (const lg of logos) {
+        drawRealLogo(g, `b3-${lg.k}`, lg.img, lg.x, 140, 74, {
+          medallion: lg.med,
+          medallionBg: '#14151A',
+          scaleFix: lg.fix ?? 1,
+        });
+      }
 
-  // Crisp center vertical divider
-  ctx.strokeStyle = COLORS.border;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, y + 48);
-  ctx.lineTo(0, y + cardH - 48);
-  ctx.stroke();
+      // HUGE dark-ink taped Recruiting Banner dominating 62% of the frame!
+      const bw = 1600;
+      const bh = 600;
+      g.save();
+      g.translate(W / 2, 535);
+      g.rotate((-1.3 * Math.PI) / 180);
 
-  // Center VS badge
-  ctx.beginPath();
-  ctx.arc(0, 0, 28, 0, Math.PI * 2);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.strokeStyle = COLORS.borderStrong;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.font = fontSpec(800, 16, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('VS', 0, 1);
+      // Deep elevation shadow
+      g.shadowColor = 'rgba(17, 19, 24, 0.50)';
+      g.shadowBlur = 72;
+      g.shadowOffsetY = 38;
+      g.fillStyle = '#111318';
+      rr(g, -bw / 2, -bh / 2, bw, bh, 22);
+      g.fill();
 
-  // ================= LEFT HALF: Built on Open Research =================
-  const leftCx = -cardW / 4;
+      // Inner warm rust-red hairline frame + glowing gradient rim
+      g.shadowColor = 'transparent';
+      const rim = g.createLinearGradient(-bw / 2, -bh / 2, bw / 2, bh / 2);
+      rim.addColorStop(0, 'rgba(232,86,47,0.85)');
+      rim.addColorStop(0.5, 'rgba(255,216,74,0.45)');
+      rim.addColorStop(1, 'rgba(232,86,47,0.85)');
+      g.strokeStyle = rim;
+      g.lineWidth = 6;
+      rr(g, -bw / 2 + 16, -bh / 2 + 16, bw - 32, bh - 32, 14);
+      g.stroke();
 
-  drawPill(ctx, leftCx, y + 86, 'FOUNDATION', env, {
-    bg: COLORS.emeraldSoft,
-    color: COLORS.emerald,
-    border: COLORS.emeraldBorder,
-    size: 15,
-    weight: 800,
-    padX: 18,
-    padY: 7,
-    dot: true,
+      // Subtle inner spotlight inside poster
+      const ig = g.createRadialGradient(0, -10, 40, 0, -10, 680);
+      ig.addColorStop(0, 'rgba(232,86,47,0.22)');
+      ig.addColorStop(1, 'rgba(232,86,47,0)');
+      g.fillStyle = ig;
+      rr(g, -bw / 2 + 16, -bh / 2 + 16, bw - 32, bh - 32, 14);
+      g.fill();
+
+      // BEST (italic serif cream)
+      drawWord(g, 'THEIR BEST', 0, -172, 86, t - (tBest - 0.25), {
+        font: 'serif',
+        italic: true,
+        color: V2.cream,
+        mode: 'rise',
+      });
+
+      // RECRUITING PITCH (massive glowing rust-red slam!)
+      if (t >= tRecruit - 0.1) {
+        const rAge = t - (tRecruit - 0.1);
+        drawImpactRing(g, 0, 8, rAge, 640, V2.rust);
+        drawWord(g, 'RECRUITING PITCH', 0, 8, 152, rAge, {
+          font: 'heavy',
+          color: V2.rust,
+          mode: 'slam',
+          punch: 0.45,
+          shake: 10,
+          glow: 'rgba(232,86,47,0.58)',
+          glowBlur: 55,
+          maxW: 1470,
+        });
+      }
+
+      // OF THE YEAR (slams cleanly below)
+      if (t >= tPitch - 0.05) {
+        drawWord(g, 'OF THE YEAR', 0, 174, 96, t - (tYear - 0.55), {
+          font: 'heavy',
+          color: V2.cream,
+          mode: 'slam',
+          punch: 0.34,
+        });
+        drawMarkerUnderline(g, -350, 236, 350, 228, clamp((t - (tYear - 0.18)) / 0.36), {
+          color: V2.yellow,
+          w: 12,
+          passes: 2,
+          seed: 57,
+        });
+      }
+
+      // Masking tape strips pinning all 4 corners of the banner onto the cream paper
+      drawTape(g, -bw / 2 + 44, -bh / 2 + 14, 190, 54, -36);
+      drawTape(g, bw / 2 - 44, -bh / 2 + 14, 190, 54, 34);
+      drawTape(g, -bw / 2 + 44, bh / 2 - 14, 190, 54, 32);
+      drawTape(g, bw / 2 - 44, bh / 2 - 14, 190, 54, -34);
+      g.restore();
+
+      // Yellow sticky note slapping onto bottom-right corner on "pitch@8.12"
+      if (t >= tPitch) {
+        drawSticky(g, {
+          cx: 1620,
+          cy: 790,
+          w: 330,
+          h: 205,
+          rot: -6.5,
+          lines: ['free', 'marketing!'],
+          size: 62,
+          age: t - tPitch,
+        });
+      }
+    });
   });
+}
 
-  ctx.font = fontSpec(800, 52, env);
-  ctx.fillStyle = COLORS.ink;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Built on', leftCx, y + 188);
+// ============================================================================
+// BEAT 4 (9.20 - 12.22s): REAL 2017 arXiv "Attention Is All You Need" PAPER CALLBACK
+// Narration: "When@9.28 a@9.54 company@9.63 built@10.04 on@10.35 decades@10.50 of@10.91 open@11.06 scientific@11.31 papers@11.89"
+// ============================================================================
+export function renderBeat4ArxivPaper(ctx, t, env, imgs) {
+  const st = sceneWindow(t, 9.20, 12.22, { d: 0.36, axis: 'x', dir: -1 });
+  if (!st) return;
+  const W = env.width;
+  const H = env.height;
 
-  ctx.font = fontSpec(800, 56, env);
-  ctx.fillStyle = COLORS.indigo;
-  ctx.fillText('Open Research', leftCx, y + 258);
+  const tBuilt = wt(env, 'b10', 28, 10.04);
+  const tOpen = wt(env, 'b10', 32, 11.06);
+  const tPapers = wt(env, 'b10', 34, 11.89);
 
-  // Real open-research ecosystem logos row
-  const openLogos = [imgs.google, imgs.pytorch, imgs.huggingface, imgs.github];
-  const logoSpacing = 112;
-  const startLX = leftCx - ((openLogos.length - 1) * logoSpacing) / 2;
-  const logoY = y + 392;
+  drawScene(ctx, env, 's6b4', st, (g) => {
+    const c = cam(
+      t,
+      9.20,
+      12.22,
+      { x: 960, y: 540, zoom: 1.0, rot: -0.3 },
+      { x: 960, y: 525, zoom: 1.04, rot: 0.2 }
+    );
 
-  openLogos.forEach((lg, idx) => {
-    const lx = startLX + idx * logoSpacing;
-    roundRectPath(ctx, lx - 38, logoY - 38, 76, 76, 18);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
-    ctx.strokeStyle = COLORS.border;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    drawLogo(ctx, lg, lx, logoY, 44, 44);
+    withCamera(g, W, H, c, () => {
+      drawEditorialSheet(g, W, H, {
+        leftHeader: 'ARXIV:1706.03762',
+        rightHeader: 'June 12, 2017',
+      });
+
+      // HUGE REAL 2017 arXiv "Attention Is All You Need" capture taped prominently onto the cream sheet!
+      // Cropped cleanly to { x: 0, y: 0, w: 2020, h: 1120 } so header + title + Vaswani authors + abstract fill 60% of frame!
+      let paperFrame = null;
+      if (imgs.arxivPaper) {
+        paperFrame = drawTiltedFrame(g, imgs.arxivPaper, {
+          key: 'b4-arxiv',
+          cx: 685,
+          cy: 525,
+          w: 1130,
+          h: 632,
+          yaw: -6.0,
+          roll: -1.5,
+          radius: 16,
+          crop: { x: 0, y: 0, w: 2020, h: 1120 },
+          border: 'rgba(17,19,24,0.28)',
+          borderWidth: 4,
+          shadowAlpha: 0.42,
+          shadowBlur: 64,
+          shadowDy: 34,
+        });
+
+        // Masking tape strips holding the arXiv paper onto the cream desk
+        const tl = paperFrame.pt(0.06, 0.02);
+        const tr = paperFrame.pt(0.94, 0.02);
+        drawTape(g, tl.x, tl.y, 185, 50, -26);
+        drawTape(g, tr.x, tr.y, 185, 50, 22);
+
+        // Animated highlighter + bold hand-drawn marker circle centered dead-on "Attention Is All You Need"
+        const titlePt = paperFrame.pt(0.16, 0.22);
+        const hlP = clamp((t - (tBuilt + 0.25)) / 0.48);
+        drawHighlight(g, titlePt.x + 115, titlePt.y + 4, 415, 54, hlP, 'rgba(255,216,74,0.46)', -1.5);
+
+        const circP = clamp((t - (tOpen - 0.16)) / 0.56);
+        drawMarkerCircle(g, titlePt.x + 115, titlePt.y + 4, 240, 48, circP, {
+          color: V2.rust,
+          w: 13,
+          seed: 64,
+        });
+      }
+
+      // RIGHT MARGIN: Editorial typography + handwritten "built on open papers" + arrow pointing to title!
+      const rx = 1525;
+
+      drawWord(g, '2017', rx, 250, 134, t - 9.35, {
+        font: 'heavy',
+        color: V2.rust,
+        mode: 'slam',
+        punch: 0.36,
+      });
+
+      drawWord(g, 'OPEN', rx, 382, 86, t - (tBuilt - 0.08), {
+        font: 'serif',
+        italic: true,
+        color: '#111318',
+        mode: 'rise',
+      });
+      drawWord(g, 'SCIENCE', rx, 476, 80, t - (tOpen - 0.25), {
+        font: 'heavy',
+        color: '#111318',
+        mode: 'rise',
+      });
+
+      // Handwritten annotation + marker arrow pointing smoothly to the circled paper title!
+      if (t >= tBuilt) {
+        drawWord(g, 'built on', rx, 622, 64, t - tBuilt, {
+          font: 'hand',
+          color: V2.rust,
+          mode: 'rise',
+          rot: -2.2,
+        });
+        drawWord(g, 'open papers', rx, 692, 66, t - (tBuilt + 0.18), {
+          font: 'hand',
+          color: V2.rust,
+          mode: 'rise',
+          rot: -1.8,
+        });
+        drawMarkerUnderline(g, rx - 175, 736, rx + 175, 728, clamp((t - (tPapers - 0.28)) / 0.42), {
+          color: V2.rust,
+          w: 11,
+          passes: 2,
+          seed: 68,
+        });
+      }
+
+      // Clean marker arrow curving neatly from right note to right edge of the circled title
+      drawMarkerArrow(g, rx - 180, 625, 685, 365, clamp((t - (tOpen - 0.05)) / 0.50), {
+        color: V2.rust,
+        w: 12,
+        bend: 85,
+      });
+
+      // Small real Google badge taped bottom-right ("shared freely")
+      if (t >= tOpen + 0.15) {
+        drawPaperCard(g, {
+          cx: rx,
+          cy: 830,
+          w: 336,
+          h: 94,
+          rot: 2.0,
+          age: t - (tOpen + 0.15),
+          tape: false,
+          content: (cg) => {
+            drawRealLogo(cg, 'b4-google', imgs.google, -112, 0, 50);
+            cg.fillStyle = '#111318';
+            cg.font = f.hand(46);
+            cg.textAlign = 'left';
+            cg.textBaseline = 'middle';
+            cg.fillText('shared freely', -70, 2);
+          },
+        });
+      }
+    });
   });
+}
 
-  ctx.font = fontSpec(500, 19, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.fillText('2017 Transformer · Open Weights · Open Tools', leftCx, y + 474);
+// ============================================================================
+// BEAT 5 (12.22 - 14.62s): RED MARKER GATE SLAM — "WHO IS ALLOWED?"
+// Narration: "starts@12.25 deciding@12.61 who@13.08 is@13.28 allowed@13.42 to@13.84 do@13.98 research,@14.13"
+// ============================================================================
+export function renderBeat5Gatekeeper(ctx, t, env, imgs) {
+  const st = sceneWindow(t, 12.22, 14.62, { d: 0.30, axis: 'y', dir: -1 });
+  if (!st) return;
+  const W = env.width;
+  const H = env.height;
 
-  // ================= RIGHT HALF: Closed for Customers =================
-  const rightCx = cardW / 4;
+  const tWho = wt(env, 'b10', 37, 13.08);
+  const tAllowed = wt(env, 'b10', 39, 13.42);
+  const tResearch = wt(env, 'b10', 42, 14.13);
 
-  drawPill(ctx, rightCx, y + 86, 'POLICY', env, {
-    bg: COLORS.crimsonSoft,
-    color: COLORS.crimson,
-    border: COLORS.crimsonBorder,
-    size: 15,
-    weight: 800,
-    padX: 18,
-    padY: 7,
-    dot: true,
+  drawScene(ctx, env, 's6b5', st, (g) => {
+    const c = cam(
+      t,
+      12.22,
+      14.62,
+      { x: 960, y: 540, zoom: 1.0, rot: 0.4 },
+      { x: 960, y: 530, zoom: 1.08, rot: -0.3 }
+    );
+
+    withCamera(g, W, H, c, () => {
+      // Ghosted arXiv paper zoomed behind the red gate bars so the irony lands physically!
+      if (imgs.arxivPaper) {
+        drawTiltedFrame(g, imgs.arxivPaper, {
+          key: 'b5-arxiv-bg',
+          cx: 960,
+          cy: 540,
+          w: 1520,
+          h: 840,
+          yaw: 4,
+          roll: 1.5,
+          radius: 16,
+          crop: { x: 0, y: 0, w: 2020, h: 1120 },
+          alpha: 0.22,
+          shadow: false,
+        });
+      }
+
+      // Dramatic vertical rust-red marker GATE BARS slamming inward on left & right!
+      const gateP = easeOutCubic(clamp((t - 12.28) / 0.42));
+      const barY1 = 110;
+      const barY2 = lerp(110, 915, gateP);
+      drawMarkerStrike(g, 225, barY1, 215, barY2, gateP, { color: V2.rust, w: 24, passes: 1, seed: 71 });
+      drawMarkerStrike(g, W - 225, barY1, W - 215, barY2, gateP, { color: V2.rust, w: 24, passes: 1, seed: 73 });
+
+      // Top center real Anthropic logo + "DECIDING" eyebrow
+      drawRealLogo(g, 'b5-anth', imgs.anthropic, W / 2 - 225, 198, 86);
+      drawWord(g, 'DECIDING', W / 2 + 58, 198, 84, t - 12.40, {
+        font: 'serif',
+        italic: true,
+        color: '#111318',
+        mode: 'rise',
+      });
+
+      // Giant "WHO IS" slamming on "who@13.08"
+      drawWord(g, 'WHO IS', W / 2, 392, 168, t - (tWho - 0.14), {
+        font: 'heavy',
+        color: '#111318',
+        mode: 'slam',
+        punch: 0.48,
+        shake: 8,
+      });
+
+      // Colossal rust-red "ALLOWED?" slamming on "allowed@13.42"
+      if (t >= tAllowed - 0.08) {
+        const aAge = t - (tAllowed - 0.08);
+        drawImpactRing(g, W / 2, 588, aAge, 680, V2.rust);
+        drawWord(g, 'ALLOWED?', W / 2, 588, 214, aAge, {
+          font: 'heavy',
+          color: V2.rust,
+          mode: 'slam',
+          punch: 0.56,
+          shake: 14,
+          maxW: 1380,
+        });
+      }
+
+      // Handwritten "to do research" underlined in red + angled GATEKEPT rubber stamp!
+      if (t >= tResearch - 0.35) {
+        drawWord(g, 'to do research', 690, 795, 76, t - (tResearch - 0.35), {
+          font: 'hand',
+          color: '#111318',
+          mode: 'rise',
+          rot: -1.8,
+        });
+        drawMarkerUnderline(g, 435, 846, 945, 838, clamp((t - (tResearch - 0.15)) / 0.38), {
+          color: V2.rust,
+          w: 13,
+          passes: 2,
+          seed: 78,
+        });
+      }
+
+      if (t >= tResearch - 0.04) {
+        const gAge = t - (tResearch - 0.04);
+        drawImpactRing(g, 1340, 785, gAge, 340, V2.rust);
+        drawStamp(g, {
+          text: 'GATEKEPT',
+          cx: 1340,
+          cy: 785,
+          size: 86,
+          rot: -9,
+          color: V2.rust,
+          age: gAge,
+        });
+      }
+    });
   });
+}
 
-  ctx.font = fontSpec(800, 52, env);
-  ctx.fillStyle = COLORS.crimson;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Closed', rightCx, y + 188);
+// ============================================================================
+// BEAT 6 (14.62 - 17.18s): ICONIC BOOK-PAGE STRIKE-THROUGH — "TRUST" / "EVAPORATES QUICKLY"
+// Narration: "trust@14.71 evaporates@15.02 quickly—and@15.60 in@16.29 software,@16.44"
+// ============================================================================
+export function renderBeat6TrustStrike(ctx, t, env) {
+  const st = sceneWindow(t, 14.62, 17.18, { d: 0.30, axis: 'x', dir: 1 });
+  if (!st) return;
+  const W = env.width;
+  const H = env.height;
 
-  ctx.font = fontSpec(800, 56, env);
-  ctx.fillStyle = COLORS.ink;
-  ctx.fillText('for Customers', rightCx, y + 258);
+  const tTrust = wt(env, 'b10', 43, 14.71);
+  const tEvap = wt(env, 'b10', 44, 15.02);
+  const tQuick = wt(env, 'b10', 45, 15.60);
 
-  // Real Anthropic + Claude logos inside a crimson-bordered restricted pill
-  const lockBoxW = 310;
-  const lockBoxH = 88;
-  roundRectPath(ctx, rightCx - lockBoxW / 2, logoY - lockBoxH / 2, lockBoxW, lockBoxH, 20);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.strokeStyle = COLORS.crimsonBorder;
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  drawScene(ctx, env, 's6b6', st, (g) => {
+    const c = cam(
+      t,
+      14.62,
+      17.18,
+      { x: 960, y: 530, zoom: 0.98, rot: -0.3 },
+      { x: 960, y: 520, zoom: 1.08, rot: 0.4 }
+    );
 
-  drawLogo(ctx, imgs.anthropic, rightCx - 86, logoY, 46, 46);
-  drawLogo(ctx, imgs.claude, rightCx - 16, logoY, 48, 48);
+    withCamera(g, W, H, c, () => {
+      // Vintage editorial book-page header & folio (Dekosophy Goldfinger homage!)
+      drawEditorialSheet(g, W, H, {
+        leftHeader: 'THE REAL COST',
+        rightHeader: 'Page 06',
+      });
 
-  // Divider + Lock inside box
-  ctx.strokeStyle = COLORS.crimsonBorder;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(rightCx + 34, logoY - 22);
-  ctx.lineTo(rightCx + 34, logoY + 22);
-  ctx.stroke();
+      // Subtle book-page printed marginal lines flanking TRUST
+      g.save();
+      g.strokeStyle = 'rgba(17, 19, 24, 0.14)';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(210, 245);
+      g.lineTo(1710, 245);
+      g.moveTo(210, 610);
+      g.lineTo(1710, 610);
+      g.stroke();
+      g.restore();
 
-  drawLockIcon(ctx, rightCx + 86, logoY, 34, COLORS.crimson);
+      // Strike-through progress starting right on "evaporates@15.02"
+      const strikeP = clamp((t - (tEvap - 0.04)) / 0.52);
+      const trustAlpha = lerp(1.0, 0.46, easeOutCubic(clamp((t - tEvap) / 0.72)));
 
-  ctx.font = fontSpec(600, 19, env);
-  ctx.fillStyle = COLORS.crimson;
-  ctx.fillText('Pretraining Safeguards · Restricted Access', rightCx, y + 474);
+      // Rising ink/ash flecks floating off TRUST as it evaporates
+      if (t >= tEvap) {
+        drawEvaporateParticles(g, W / 2, 425, 1080, t - tEvap, 91);
+      }
 
-  ctx.restore();
+      // MONUMENTAL 310px Instrument Serif "TRUST"
+      drawWord(g, 'TRUST', W / 2, 430, 310, t - (tTrust - 0.09), {
+        font: 'serif',
+        italic: false,
+        color: '#0B0B0D',
+        mode: 'slam',
+        punch: 0.34,
+        alpha: trustAlpha,
+      });
+
+      // VIOLENT MULTI-PASS HAND-DRAWN RUST-RED MARKER STRIKE-THROUGH RIGHT ACROSS "TRUST"!
+      drawMarkerStrike(g, 330, 445, 1590, 408, strikeP, {
+        color: V2.rust,
+        w: 30,
+        passes: 2,
+        seed: 85,
+      });
+
+      // Second fierce diagonal slash for tactile marker aggression
+      const slash2P = clamp((t - (tEvap + 0.34)) / 0.30);
+      drawMarkerStrike(g, 415, 488, 1510, 365, slash2P, {
+        color: V2.rust,
+        w: 18,
+        passes: 1,
+        seed: 89,
+      });
+
+      // "EVAPORATES" slamming beneath on "evaporates@15.02"
+      if (t >= tEvap + 0.05) {
+        drawWord(g, 'EVAPORATES', W / 2, 725, 148, t - (tEvap + 0.05), {
+          font: 'heavy',
+          color: V2.rust,
+          mode: 'slam',
+          punch: 0.42,
+          shake: 8,
+        });
+      }
+
+      // Handwritten "quickly" underlined twice on "quickly@15.60"
+      if (t >= tQuick - 0.06) {
+        drawWord(g, 'quickly.', W / 2, 858, 96, t - (tQuick - 0.06), {
+          font: 'hand',
+          color: '#111318',
+          mode: 'rise',
+          rot: -2.0,
+        });
+        drawMarkerUnderline(g, 770, 904, 1155, 894, clamp((t - tQuick) / 0.36), {
+          color: V2.rust,
+          w: 12,
+          passes: 2,
+          seed: 95,
+        });
+      }
+    });
+  });
+}
+
+// ============================================================================
+// BEAT 7 (17.18 - 20.15s): DEVELOPER WORKFLOW CARDS — CROSS OUT CLAUDE, CIRCLE RIVALS
+// Narration: "once@17.02 developers@17.28 rewrite@17.85 their@18.27 workflows@18.57 around@19.10 a@19.46 competitor,@19.55"
+// ============================================================================
+export function renderBeat7WorkflowRewrite(ctx, t, env, imgs) {
+  const st = sceneWindow(t, 17.18, 20.15, { d: 0.34, axis: 'x', dir: 1 });
+  if (!st) return;
+  const W = env.width;
+  const H = env.height;
+
+  const tRewrite = wt(env, 'b10', 50, 17.85);
+  const tWorkflows = wt(env, 'b10', 52, 18.57);
+  const tComp = wt(env, 'b10', 55, 19.55);
+
+  drawScene(ctx, env, 's6b7', st, (g) => {
+    const c = cam(
+      t,
+      17.18,
+      20.15,
+      { x: 960, y: 535, zoom: 1.0, rot: 0.25 },
+      { x: 995, y: 535, zoom: 1.06, rot: -0.25 }
+    );
+
+    withCamera(g, W, H, c, () => {
+      drawEditorialSheet(g, W, H, {
+        leftHeader: 'DEVELOPER WORKFLOWS',
+        rightHeader: 'Stack Migration',
+      });
+
+      // Top headline
+      drawWord(g, 'REWRITING THE WORKFLOW', W / 2, 178, 72, t - 17.22, {
+        font: 'heavy',
+        color: '#111318',
+        mode: 'rise',
+      });
+
+      // ---------------- LEFT CARD: CLAUDE WORKFLOW -> CROSSED OUT ----------------
+      const leftCx = 465;
+      const cardCy = 528;
+      const cardW = 660;
+      const cardH = 515;
+
+      drawPaperCard(g, {
+        cx: leftCx,
+        cy: cardCy,
+        w: cardW,
+        h: cardH,
+        rot: -2.2,
+        age: t - 17.20,
+        tape: true,
+        tapeRot: 2.8,
+        content: (cg) => {
+          cg.fillStyle = 'rgba(17,19,24,0.45)';
+          cg.font = f.heavy(44, 800);
+          cg.textAlign = 'center';
+          cg.textBaseline = 'middle';
+          cg.fillText('OLD STACK', 0, -196);
+
+          drawRealLogo(cg, 'b7-claude', imgs.claude, 0, -24, 192);
+
+          cg.fillStyle = '#111318';
+          cg.font = f.heavy(62, 900);
+          cg.fillText('CLAUDE', 0, 126);
+
+          cg.fillStyle = 'rgba(17,19,24,0.62)';
+          cg.font = f.serif(44, true);
+          cg.fillText('API · Agents · Pipelines', 0, 192);
+        },
+      });
+
+      // Huge red marker X crossing out Claude on "rewrite@17.85"
+      const xP = clamp((t - (tRewrite - 0.05)) / 0.54);
+      drawMarkerCross(g, leftCx, cardCy - 22, 210, 138, xP, {
+        color: V2.rust,
+        w: 24,
+        seed: 103,
+      });
+
+      // DROPPED rubber stamp slamming right over the crossed-out logo — keeps CLAUDE legible underneath!
+      if (t >= tRewrite + 0.22) {
+        drawStamp(g, {
+          text: 'DROPPED',
+          cx: leftCx,
+          cy: cardCy - 22,
+          size: 74,
+          rot: -9,
+          color: V2.rust,
+          age: t - (tRewrite + 0.22),
+        });
+      }
+
+      // ---------------- CENTER HAND-DRAWN REWRITE ARROW ----------------
+      const arrP = clamp((t - (tWorkflows - 0.22)) / 0.48);
+      drawMarkerArrow(g, 825, cardCy, 1085, cardCy, arrP, {
+        color: V2.rust,
+        w: 16,
+        bend: -45,
+      });
+      if (t >= tWorkflows - 0.15) {
+        drawWord(g, 'rewrite', 955, cardCy - 84, 62, t - (tWorkflows - 0.15), {
+          font: 'hand',
+          color: V2.rust,
+          mode: 'rise',
+          rot: -4,
+        });
+      }
+
+      // ---------------- RIGHT CARD: RIVAL / OPEN-WEIGHT STACK -> CIRCLED ----------------
+      const rightCx = 1455;
+      drawPaperCard(g, {
+        cx: rightCx,
+        cy: cardCy,
+        w: 685,
+        h: cardH,
+        rot: 1.9,
+        age: t - 17.55,
+        tape: true,
+        tapeRot: -3.2,
+        border: 'rgba(17,19,24,0.34)',
+        borderWidth: 4,
+        content: (cg) => {
+          cg.fillStyle = V2.rust;
+          cg.font = f.heavy(44, 900);
+          cg.textAlign = 'center';
+          cg.textBaseline = 'middle';
+          cg.fillText('NEW STACK', 0, -196);
+
+          // 2x2 grid of REAL rival/open-weight logos + centered GitHub bottom badge
+          drawRealLogo(cg, 'b7-oa', imgs.openai, -145, -72, 124, { scaleFix: 1.22 });
+          drawRealLogo(cg, 'b7-go', imgs.google, 145, -72, 114);
+          drawRealLogo(cg, 'b7-hf', imgs.huggingface, -145, 76, 102, {
+            medallion: true,
+            medallionBg: '#14151A',
+          });
+          drawRealLogo(cg, 'b7-pt', imgs.pytorch, 145, 76, 114);
+
+          // Centered GitHub open-weight badge safely inside card bounds
+          drawRealLogo(cg, 'b7-gh', imgs.github, -196, 198, 46);
+          cg.fillStyle = '#111318';
+          cg.font = f.heavy(44, 800);
+          cg.textAlign = 'left';
+          cg.fillText('OPEN WEIGHTS', -154, 200);
+        },
+      });
+
+      // Bold animated red marker circle wrapping the competitor stack on "competitor@19.55"
+      const circP = clamp((t - (tComp - 0.34)) / 0.56);
+      drawMarkerCircle(g, rightCx, cardCy, 360, 266, circP, {
+        color: V2.rust,
+        w: 15,
+        seed: 109,
+      });
+
+      if (t >= tComp - 0.1) {
+        drawWord(g, 'locked into rivals', rightCx, 876, 58, t - (tComp - 0.1), {
+          font: 'hand',
+          color: V2.rust,
+          mode: 'rise',
+          rot: -1.5,
+        });
+      }
+    });
+  });
+}
+
+// ============================================================================
+// BEAT 8 (20.15 - 22.814s): ICONIC RESOLVED CLOSING SHEET
+// Narration: "they@20.25 rarely@20.50 come@20.86 back.@21.11" -> clean iconic resolve hold
+// ============================================================================
+export function renderBeat8FinaleSheet(ctx, t, env, imgs) {
+  const st = sceneWindow(t, 20.15, null, { d: 0.36, axis: 'y', dir: 1 });
+  if (!st) return;
+  const W = env.width;
+  const H = env.height;
+
+  const tRarely = wt(env, 'b10', 57, 20.50);
+  const tBack = wt(env, 'b10', 59, 21.11);
+
+  drawScene(ctx, env, 's6b8', st, (g) => {
+    const c = cam(
+      t,
+      20.15,
+      22.81,
+      { x: 960, y: 530, zoom: 0.99, rot: 0 },
+      { x: 960, y: 525, zoom: 1.03, rot: 0 }
+    );
+
+    withCamera(g, W, H, c, () => {
+      drawEditorialSheet(g, W, H, {
+        leftHeader: '06 · THE COST',
+        rightHeader: 'December 2026',
+      });
+
+      // Subtle vertical editorial rule separating the left visual anchor & right closing statement
+      g.save();
+      g.strokeStyle = 'rgba(17, 19, 24, 0.20)';
+      g.lineWidth = 2.5;
+      g.beginPath();
+      g.moveTo(645, 175);
+      g.lineTo(645, 885);
+      g.stroke();
+      g.restore();
+
+      // ---------------- LEFT ANCHOR: REAL ANTHROPIC + CLAUDE + TAPED MRI CALLBACK ----------------
+      const leftCx = 365;
+
+      // Real Anthropic & Claude marks side by side
+      drawRealLogo(g, 'b8-anth', imgs.anthropic, leftCx - 115, 290, 114);
+      drawRealLogo(g, 'b8-claude', imgs.claude, leftCx + 115, 290, 122);
+
+      // Animated rust-red marker circle & slash over Claude
+      const markP = clamp((t - (tRarely + 0.10)) / 0.50);
+      drawMarkerCircle(g, leftCx + 115, 290, 86, 86, markP, {
+        color: V2.rust,
+        w: 11,
+        seed: 121,
+      });
+
+      // Taped tilted "* Claude" MRI brain-scan callback keepsake
+      if (imgs.opusMri) {
+        drawTiltedFrame(g, imgs.opusMri, {
+          key: 'b8-mri',
+          cx: leftCx,
+          cy: 615,
+          w: 465,
+          h: 262,
+          yaw: -6,
+          roll: -2.4,
+          radius: 14,
+          border: 'rgba(17,19,24,0.34)',
+          borderWidth: 4,
+          shadowAlpha: 0.38,
+          shadowBlur: 46,
+          shadowDy: 24,
+        });
+        drawTape(g, leftCx, 486, 176, 48, -3);
+      }
+
+      // Handwritten caption beneath MRI frame
+      drawWord(g, 'they rarely come back.', leftCx, 825, 56, t - (tRarely - 0.12), {
+        font: 'hand',
+        color: '#111318',
+        mode: 'rise',
+        rot: -1.6,
+      });
+
+      // ---------------- RIGHT HERO EDITORIAL MANIFESTO ----------------
+      const rx = 720;
+
+      // Line 1: "Built on open research." (clean editorial italic serif)
+      drawWord(g, 'Built on open research.', rx, 286, 94, t - 20.18, {
+        font: 'serif',
+        italic: true,
+        color: '#111318',
+        align: 'left',
+        mode: 'rise',
+        maxW: 1090,
+      });
+
+      // Line 2: "Open for everyone." -> violently STRUCK THROUGH dead-center in animated rust-red marker!
+      const strikeP = clamp((t - (tRarely + 0.12)) / 0.48);
+      const openAlpha = lerp(1.0, 0.48, easeOutCubic(strikeP));
+      const line2W = drawWord(g, 'Open for everyone.', rx, 456, 94, t - 20.36, {
+        font: 'serif',
+        italic: false,
+        color: '#111318',
+        align: 'left',
+        mode: 'rise',
+        alpha: openAlpha,
+        maxW: 1090,
+      });
+
+      const strikeLen = Math.min(820, line2W || 580);
+      drawMarkerStrike(g, rx - 14, 444, rx + strikeLen + 14, 434, strikeP, {
+        color: V2.rust,
+        w: 22,
+        passes: 2,
+        seed: 127,
+      });
+
+      // Handwritten red edit caret / replacement tag floating cleanly into Line 3!
+      if (t >= tBack - 0.10) {
+        const cAge = t - (tBack - 0.10);
+        // Subtle warm highlight behind the closing punchline
+        drawHighlight(g, rx + 495, 646, 1020, 120, clamp(cAge / 0.30), 'rgba(232,86,47,0.13)', -0.6);
+
+        const line3W = drawWord(g, 'Closed for customers.', rx, 646, 94, cAge, {
+          font: 'heavy',
+          color: V2.rust,
+          align: 'left',
+          mode: 'slam',
+          punch: 0.24,
+          maxW: 1090,
+        });
+
+        // Bold animated red marker underline resolving the entire video!
+        const ulLen = Math.min(1040, line3W || 960);
+        drawMarkerUnderline(g, rx - 6, 720, rx + ulLen + 4, 710, clamp((t - (tBack + 0.14)) / 0.52), {
+          color: V2.rust,
+          w: 14,
+          passes: 2,
+          seed: 133,
+        });
+
+        // Quiet handwritten closing signature note bottom-right
+        drawWord(g, '— once trust breaks, code moves on.', rx + 12, 825, 58, t - (tBack + 0.28), {
+          font: 'hand',
+          color: 'rgba(17,19,24,0.78)',
+          align: 'left',
+          mode: 'rise',
+          rot: -0.8,
+        });
+      }
+    });
+  });
 }

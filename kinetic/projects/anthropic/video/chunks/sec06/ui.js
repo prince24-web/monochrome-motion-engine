@@ -1,321 +1,255 @@
-import { COLORS, fontSpec } from '/shared/theme.js';
+// sec06/ui.js — V2 Dekosophy Cream-Paper & Red-Marker Editorial Helpers (local to sec06)
+import { V2, f, clamp, easeOutCubic, rng } from '/shared/v2_theme.js';
+import {
+  rr,
+  drawMarker,
+  drawTape,
+  drawTintedLogo,
+  markerLinePts,
+} from '/shared/v2_ui.js';
 
-export function roundRectPath(ctx, x, y, w, h, r) {
-  const rad = Math.max(0, Math.min(r, w / 2, h / 2));
-  ctx.beginPath();
-  ctx.moveTo(x + rad, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rad);
-  ctx.arcTo(x + w, y + h, x, y + h, rad);
-  ctx.arcTo(x, y + h, x, y, rad);
-  ctx.arcTo(x, y, x + w, y, rad);
-  ctx.closePath();
-}
-
-export function drawPaperCanvas(ctx, W, H, panX = 0, panY = 0) {
-  ctx.fillStyle = COLORS.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const step = 48;
-  const ox = ((panX % step) + step) % step;
-  const oy = ((panY % step) + step) % step;
-
-  ctx.save();
-  ctx.strokeStyle = COLORS.gridLine;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let x = ox; x < W; x += step) {
-    ctx.moveTo(x + 0.5, 0);
-    ctx.lineTo(x + 0.5, H);
-  }
-  for (let y = oy; y < H; y += step) {
-    ctx.moveTo(0, y + 0.5);
-    ctx.lineTo(W, y + 0.5);
-  }
-  ctx.stroke();
-
-  ctx.fillStyle = COLORS.gridDot;
-  for (let x = ox; x < W; x += step) {
-    for (let y = oy; y < H; y += step) {
-      ctx.fillRect(x - 1, y - 1, 2.2, 2.2);
-    }
-  }
-  ctx.restore();
-}
-
-export function drawCard(ctx, x, y, w, h, opts = {}) {
-  const {
-    r = 18,
-    fill = COLORS.card,
-    border = COLORS.border,
-    shadow = true,
-    shadowColor = 'rgba(17, 19, 24, 0.08)',
-    shadowBlur = 32,
-    shadowY = 12,
-    lineWidth = 1.5,
-  } = opts;
-
-  ctx.save();
-  if (shadow) {
-    ctx.shadowColor = shadowColor;
-    ctx.shadowBlur = shadowBlur;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = shadowY;
-  }
-  roundRectPath(ctx, x, y, w, h, r);
-  ctx.fillStyle = fill;
-  ctx.fill();
-  ctx.shadowColor = 'transparent';
-
-  if (border) {
-    ctx.strokeStyle = border;
-    ctx.lineWidth = lineWidth;
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-export function drawPill(ctx, cx, cy, text, env, opts = {}) {
-  const {
-    bg = COLORS.indigoSoft,
-    color = COLORS.indigo,
-    border = null,
-    size = 18,
-    weight = 700,
-    padX = 18,
-    padY = 8,
-    dot = false,
-  } = opts;
-
-  ctx.save();
-  ctx.font = fontSpec(weight, size, env);
-  const tw = ctx.measureText(text).width;
-  const dotSpace = dot ? 16 : 0;
-  const w = tw + padX * 2 + dotSpace;
-  const h = size + padY * 2;
-
-  roundRectPath(ctx, cx - w / 2, cy - h / 2, w, h, h / 2);
-  ctx.fillStyle = bg;
-  ctx.fill();
-  if (border) {
-    ctx.strokeStyle = border;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
-
-  if (dot) {
-    ctx.beginPath();
-    ctx.arc(cx - w / 2 + padX + 4, cy, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-  }
-
-  ctx.fillStyle = color;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, cx + dotSpace / 2, cy + 0.5);
-  ctx.restore();
-  return { w, h };
-}
-
-export function drawLogo(ctx, img, cx, cy, maxW, maxH = maxW) {
-  if (!img || !img.naturalWidth || !img.naturalHeight) return;
-  const aspect = img.naturalWidth / img.naturalHeight;
-  let w = maxW;
-  let h = maxW / aspect;
-  if (h > maxH) {
-    h = maxH;
-    w = maxH * aspect;
-  }
-  ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
-}
-
-export function drawBrowserShot(ctx, img, x, y, w, h, env, urlLabel = '', scrollFrac = 0) {
-  drawCard(ctx, x, y, w, h, {
-    r: 18,
-    shadowBlur: 38,
-    shadowY: 16,
-    shadowColor: 'rgba(17, 19, 24, 0.11)',
-    border: COLORS.borderStrong,
-  });
-
-  const barH = 44;
-  ctx.save();
-  roundRectPath(ctx, x, y, w, h, 18);
-  ctx.clip();
-
-  // Browser chrome header
-  ctx.fillStyle = '#F1F5F9';
-  ctx.fillRect(x, y, w, barH);
-  ctx.fillStyle = COLORS.border;
-  ctx.fillRect(x, y + barH - 1, w, 1);
-
-  ['#EF4444', '#F59E0B', '#10B981'].forEach((col, i) => {
-    ctx.beginPath();
-    ctx.arc(x + 22 + i * 18, y + barH / 2, 5.5, 0, Math.PI * 2);
-    ctx.fillStyle = col;
-    ctx.fill();
-  });
-
-  if (urlLabel) {
-    const pillW = Math.min(w - 110, 440);
-    roundRectPath(ctx, x + 86, y + 9, pillW, 26, 7);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
-    ctx.strokeStyle = COLORS.border;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    ctx.font = fontSpec(500, 14, env);
-    ctx.fillStyle = COLORS.slate;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(urlLabel, x + 100, y + barH / 2 + 0.5);
-  }
-
-  if (img && img.naturalWidth) {
-    const contentH = h - barH;
-    const scale = w / img.naturalWidth;
-    const scaledH = img.naturalHeight * scale;
-    const maxScroll = Math.max(0, scaledH - contentH);
-    const sy = maxScroll * scrollFrac;
-    ctx.drawImage(img, x, y + barH - sy, w, scaledH);
-  }
-  ctx.restore();
-}
-
-export function drawSourceTag(ctx, text, W, H, env, alpha = 0.7) {
+/**
+ * Subtle editorial book-page framing on top of drawWorld('creamMarker'):
+ * hairline ink rules, top editorial header & folio, NO graph paper!
+ */
+export function drawEditorialSheet(ctx, W, H, o = {}) {
+  const alpha = o.alpha ?? 1;
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.font = fontSpec(500, 17, env);
-  ctx.fillStyle = COLORS.slateLight;
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'bottom';
-  ctx.fillText(text, W - 56, H - 32);
-  ctx.restore();
-}
 
-/** Evaluate point on cubic Bezier curve at parameter u in [0, 1]. */
-export function cubicPoint(x0, y0, cx1, cy1, cx2, cy2, x1, y1, u) {
-  const m = 1 - u;
-  const x = m * m * m * x0 + 3 * m * m * u * cx1 + 3 * m * u * u * cx2 + u * u * u * x1;
-  const y = m * m * m * y0 + 3 * m * m * u * cy1 + 3 * m * u * u * cy2 + u * u * u * y1;
-  return { x, y };
-}
+  // Faint warm editorial border rule (top & subtle inner margin)
+  ctx.strokeStyle = 'rgba(17, 19, 24, 0.16)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(96, 108);
+  ctx.lineTo(W - 96, 108);
+  ctx.stroke();
 
-/** Draw partial or full smooth horizontal cubic Bezier pipe between (x0,y0) and (x1,y1). */
-export function drawBezierPipe(ctx, x0, y0, x1, y1, opts = {}) {
-  const {
-    color = COLORS.indigo,
-    width = 3.5,
-    progress = 1,
-    dashed = false,
-    alpha = 1,
-    glow = false,
-  } = opts;
-  if (progress <= 0.001 || alpha <= 0.001) return;
-
-  const dx = Math.abs(x1 - x0) * 0.48;
-  const cx1 = x0 + dx;
-  const cy1 = y0;
-  const cx2 = x1 - dx;
-  const cy2 = y1;
-
-  ctx.save();
-  ctx.globalAlpha *= alpha;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = width;
-  ctx.lineCap = 'round';
-  if (dashed) ctx.setLineDash([8, 8]);
-  if (glow) {
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 12;
+  if (o.leftHeader) {
+    ctx.font = f.heavy(44, 800);
+    ctx.fillStyle = 'rgba(17, 19, 24, 0.42)';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(o.leftHeader, 100, 92);
+  }
+  if (o.rightHeader) {
+    ctx.font = f.serif(46, true);
+    ctx.fillStyle = 'rgba(17, 19, 24, 0.46)';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(o.rightHeader, W - 100, 92);
   }
 
-  ctx.beginPath();
-  if (progress >= 0.999) {
-    ctx.moveTo(x0, y0);
-    ctx.bezierCurveTo(cx1, cy1, cx2, cy2, x1, y1);
-  } else {
-    const steps = 32;
-    const maxStep = Math.max(1, Math.floor(steps * progress));
-    ctx.moveTo(x0, y0);
-    for (let i = 1; i <= maxStep; i++) {
-      const u = (i / steps) * progress / (maxStep / steps) * progress;
-      const tVal = (i / maxStep) * progress;
-      const p = cubicPoint(x0, y0, cx1, cy1, cx2, cy2, x1, y1, tVal);
-      ctx.lineTo(p.x, p.y);
-    }
-  }
-  ctx.stroke();
   ctx.restore();
 }
 
-export function drawPipePacket(ctx, x0, y0, x1, y1, u, color, radius = 5.5) {
-  if (u < 0 || u > 1) return;
-  const dx = Math.abs(x1 - x0) * 0.48;
-  const p = cubicPoint(x0, y0, x0 + dx, y0, x1 - dx, y1, x1, y1, u);
-  ctx.save();
-  ctx.shadowColor = color;
-  ctx.shadowBlur = 12;
-  ctx.beginPath();
-  ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-  ctx.fillStyle = color;
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(p.x, p.y, radius * 0.45, 0, Math.PI * 2);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.restore();
-}
+/**
+ * Unplugged terminal cable stubs snapping out of left/right frame edges
+ * during t=0..0.42s to seamlessly continue sec05's unplugged-wires cream wipe!
+ */
+export function drawHandoffWireExit(ctx, W, H, t) {
+  if (t > 0.48) return;
+  const p = easeOutCubic(clamp(t / 0.42));
+  const alpha = clamp(1 - t / 0.42);
+  const pull = p * 440;
 
-export function drawLockIcon(ctx, cx, cy, size, color) {
-  const w = size * 0.72;
-  const h = size * 0.56;
   ctx.save();
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = Math.max(2.2, size * 0.11);
-  ctx.lineCap = 'round';
-  // Shackle
-  ctx.beginPath();
-  ctx.arc(cx, cy - h * 0.25, w * 0.3, Math.PI, 0, false);
-  ctx.stroke();
-  // Body
-  roundRectPath(ctx, cx - w / 2, cy - h * 0.25, w, h, size * 0.12);
-  ctx.fill();
-  // Keyhole
-  ctx.fillStyle = '#FFFFFF';
-  ctx.beginPath();
-  ctx.arc(cx, cy + h * 0.04, size * 0.075, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}
-
-export function drawCheckIcon(ctx, cx, cy, size, color) {
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = Math.max(2.5, size * 0.14);
+  ctx.globalAlpha = alpha;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
+
+  // Left severed plug recoiling off-screen left
+  const lx = 260 - pull;
+  ctx.strokeStyle = '#14161A';
+  ctx.lineWidth = 22;
   ctx.beginPath();
-  ctx.moveTo(cx - size * 0.32, cy + size * 0.02);
-  ctx.lineTo(cx - size * 0.06, cy + size * 0.28);
-  ctx.lineTo(cx + size * 0.36, cy - size * 0.24);
+  ctx.moveTo(-60, H * 0.54);
+  ctx.quadraticCurveTo(lx * 0.45, H * 0.58 + Math.sin(t * 26) * 28, lx, H * 0.50);
+  ctx.stroke();
+  ctx.fillStyle = '#252932';
+  rr(ctx, lx - 10, H * 0.50 - 20, 62, 40, 8);
+  ctx.fill();
+  ctx.fillStyle = V2.rust;
+  ctx.fillRect(lx + 50, H * 0.50 - 10, 22, 7);
+  ctx.fillRect(lx + 50, H * 0.50 + 3, 22, 7);
+
+  // Right severed plug recoiling off-screen right
+  const rx = W - 260 + pull;
+  ctx.strokeStyle = '#14161A';
+  ctx.lineWidth = 22;
+  ctx.beginPath();
+  ctx.moveTo(W + 60, H * 0.46);
+  ctx.quadraticCurveTo(W - (W - rx) * 0.45, H * 0.42 - Math.sin(t * 26) * 28, rx, H * 0.50);
+  ctx.stroke();
+  ctx.fillStyle = '#252932';
+  rr(ctx, rx - 52, H * 0.50 - 20, 62, 40, 8);
+  ctx.fill();
+  ctx.fillStyle = V2.green;
+  ctx.fillRect(rx - 72, H * 0.50 - 10, 22, 7);
+  ctx.fillRect(rx - 72, H * 0.50 + 3, 22, 7);
+
+  ctx.restore();
+}
+
+/**
+ * Draw a crisp official SVG logo in original brand color (or tinted if `color` provided),
+ * optionally backed by a dark or light medallion so bright yellow (Hugging Face) always pops!
+ */
+export function drawRealLogo(ctx, key, img, cx, cy, size, o = {}) {
+  if (!img) return;
+  const scaleFix = o.scaleFix ?? 1;
+  const drawSize = size * scaleFix;
+
+  ctx.save();
+  if (o.medallion) {
+    ctx.shadowColor = 'rgba(0,0,0,0.22)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 10;
+    ctx.fillStyle = o.medallionBg ?? '#14151A';
+    ctx.beginPath();
+    ctx.arc(cx, cy, size * 0.68, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    if (o.medallionStroke) {
+      ctx.strokeStyle = o.medallionStroke;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+  }
+
+  if (o.color) {
+    drawTintedLogo(ctx, key, img, cx, cy, drawSize, o.color, o.alpha ?? 1);
+  } else {
+    const iw = img.naturalWidth || img.width || 1;
+    const ih = img.naturalHeight || img.height || 1;
+    const ar = iw / ih;
+    let dw = drawSize;
+    let dh = drawSize;
+    if (ar > 1) dh = drawSize / ar;
+    else dw = drawSize * ar;
+    ctx.globalAlpha = o.alpha ?? 1;
+    ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+  }
+  ctx.restore();
+}
+
+/**
+ * Animated hand-drawn red marker X cross-out (two bold slashes, stroke-by-stroke).
+ */
+export function drawMarkerCross(ctx, cx, cy, rx, ry, p, o = {}) {
+  if (p <= 0) return;
+  const p1 = clamp(p / 0.52);
+  const p2 = clamp((p - 0.45) / 0.55);
+  const seed = o.seed ?? 11;
+  const opts = {
+    color: o.color ?? V2.rust,
+    w: o.w ?? 20,
+    alpha: o.alpha ?? 0.96,
+    shadowColor: 'rgba(0,0,0,0.26)',
+  };
+  if (p1 > 0) {
+    const pts1 = markerLinePts(cx - rx, cy - ry, cx + rx, cy + ry, seed, 1);
+    drawMarker(ctx, pts1, p1, opts);
+  }
+  if (p2 > 0) {
+    const pts2 = markerLinePts(cx + rx, cy - ry, cx - rx, cy + ry, seed + 5, 1);
+    drawMarker(ctx, pts2, p2, opts);
+  }
+}
+
+/**
+ * Dramatic multi-pass horizontal strike-through (inspired by book-page red-marker edit).
+ */
+export function drawMarkerStrike(ctx, x1, y1, x2, y2, p, o = {}) {
+  if (p <= 0) return;
+  const pts = markerLinePts(x1, y1, x2, y2, o.seed ?? 21, o.passes ?? 2);
+  drawMarker(ctx, pts, p, {
+    color: o.color ?? V2.rust,
+    w: o.w ?? 24,
+    alpha: o.alpha ?? 0.97,
+    shadowColor: 'rgba(138,36,16,0.32)',
+  });
+}
+
+/**
+ * Tactile taped cream-white index card with crisp ink border, shadow, and optional masking tape.
+ */
+export function drawPaperCard(ctx, o) {
+  const age = o.age ?? 1;
+  if (age < 0) return;
+  const { cx, cy, w, h } = o;
+  const k = Math.max(0, 1 - age / 0.22);
+  const sc = (o.scale ?? 1) * (1 + 0.16 * k * k);
+  const dy = k * k * 42;
+
+  ctx.save();
+  ctx.globalAlpha = clamp(age / 0.06) * (o.alpha ?? 1);
+  ctx.translate(cx, cy + dy);
+  ctx.rotate(((o.rot ?? 0) * Math.PI) / 180 + k * 0.06);
+  ctx.scale(sc, sc);
+
+  ctx.shadowColor = 'rgba(20, 16, 10, 0.30)';
+  ctx.shadowBlur = o.shadowBlur ?? 44;
+  ctx.shadowOffsetY = o.shadowDy ?? 24;
+  ctx.fillStyle = o.bg ?? '#FAF6EE';
+  rr(ctx, -w / 2, -h / 2, w, h, o.radius ?? 14);
+  ctx.fill();
+
+  ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = o.border ?? 'rgba(17, 19, 24, 0.22)';
+  ctx.lineWidth = o.borderWidth ?? 3;
+  rr(ctx, -w / 2, -h / 2, w, h, o.radius ?? 14);
+  ctx.stroke();
+
+  if (o.content) o.content(ctx, w, h);
+
+  if (o.tape !== false) {
+    drawTape(ctx, 0, -h / 2 + 4, Math.min(w * 0.44, 210), 54, o.tapeRot ?? -2.5);
+  }
+  ctx.restore();
+}
+
+/**
+ * Expanding shockwave ring for punchy stamps / big typography slams.
+ */
+export function drawImpactRing(ctx, cx, cy, age, maxR = 420, color = V2.rust) {
+  if (age < 0 || age > 0.55) return;
+  const p = easeOutCubic(clamp(age / 0.55));
+  ctx.save();
+  ctx.globalAlpha = (1 - p) * 0.55;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 8 * (1 - p) + 2;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, maxR * (0.28 + 0.72 * p), maxR * 0.44 * (0.28 + 0.72 * p), 0, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
 }
 
-export function drawCrossIcon(ctx, cx, cy, size, color) {
-  const d = size * 0.28;
+/**
+ * Subtle rising ink/ash flecks floating off "TRUST" as it evaporates.
+ */
+export function drawEvaporateParticles(ctx, cx, cy, w, age, seed = 77) {
+  if (age <= 0) return;
+  const r = rng(seed);
   ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = Math.max(2.5, size * 0.14);
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(cx - d, cy - d);
-  ctx.lineTo(cx + d, cy + d);
-  ctx.moveTo(cx + d, cy - d);
-  ctx.lineTo(cx - d, cy + d);
-  ctx.stroke();
+  for (let i = 0; i < 42; i++) {
+    const bx = cx + (r() - 0.5) * w;
+    const by = cy + (r() - 0.5) * 140;
+    const delay = r() * 0.55;
+    const speed = 75 + r() * 145;
+    const drift = (r() - 0.5) * 90;
+    const sz = 4 + r() * 9;
+    const isRed = r() < 0.38;
+    const localAge = age - delay;
+    if (localAge <= 0) continue;
+    const life = clamp(localAge / 1.5);
+    const a = Math.sin(life * Math.PI) * 0.72;
+    if (a <= 0.01) continue;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = isRed ? V2.rust : '#1A1815';
+    ctx.beginPath();
+    ctx.arc(bx + drift * life, by - speed * localAge, sz * (1 - life * 0.55), 0, Math.PI * 2);
+    ctx.fill();
+  }
   ctx.restore();
 }

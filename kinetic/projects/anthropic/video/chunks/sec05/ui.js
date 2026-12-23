@@ -1,372 +1,484 @@
-import { COLORS, fontSpec } from '/shared/theme.js';
-import { clamp } from '/shared/ease.js';
+// Section 5 ("05 THE REVOLT") — V2 Terminal-World UI & Paper-Craft Helpers
+// Uses /shared/v2_theme.js and /shared/v2_ui.js (read-only). Nothing below 44px.
+import { V2, f, clamp, lerp, easeOutCubic, easeOutQuart, easeOutBack, rng } from '/shared/v2_theme.js';
+import {
+  getCanvas, rr, coverDraw, drawTintedLogo, drawStamp, drawTape, drawGlow,
+} from '/shared/v2_ui.js';
 
-export function roundRectPath(ctx, x, y, w, h, r) {
-  const rad = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + rad, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rad);
-  ctx.arcTo(x + w, y + h, x, y + h, rad);
-  ctx.arcTo(x, y + h, x, y, rad);
-  ctx.arcTo(x, y, x + w, y, rad);
-  ctx.closePath();
+// Look up closest preloaded clip frame (1-based frameNum)
+export function getClipFrame(clip, frameNum) {
+  if (!clip || !clip.list || !clip.list.length) return null;
+  const idx = clamp(Math.round((frameNum - clip.start) / clip.step), 0, clip.list.length - 1);
+  return clip.list[idx] || clip.list[0];
 }
 
-export function drawPaperCanvas(ctx, W, H, panX = 0, panY = 0) {
-  ctx.fillStyle = COLORS.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const step = 48;
-  const ox = ((panX % step) + step) % step;
-  const oy = ((panY % step) + step) % step;
-
+// Expanding radial shockwave ring on stamps and slams
+export function drawImpactRing(ctx, cx, cy, age, maxR = 620, color = V2.green) {
+  if (age < 0 || age > 0.55) return;
+  const p = easeOutQuart(clamp(age / 0.55));
   ctx.save();
-  ctx.strokeStyle = 'rgba(203, 213, 225, 0.25)';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = (1 - p) * 0.55;
+  ctx.lineWidth = lerp(18, 2, p);
   ctx.beginPath();
-  for (let x = ox; x < W; x += step) {
-    ctx.moveTo(x + 0.5, 0);
-    ctx.lineTo(x + 0.5, H);
-  }
-  for (let y = oy; y < H; y += step) {
-    ctx.moveTo(0, y + 0.5);
-    ctx.lineTo(W, y + 0.5);
-  }
+  ctx.arc(cx, cy, lerp(60, maxR, p), 0, Math.PI * 2);
   ctx.stroke();
-
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
-  for (let x = ox; x < W; x += step) {
-    for (let y = oy; y < H; y += step) {
-      ctx.fillRect(x - 1, y - 1, 2, 2);
-    }
-  }
   ctx.restore();
 }
 
-export function drawCard(ctx, x, y, w, h, opts = {}) {
-  const {
-    r = 18,
-    fill = COLORS.card,
-    border = COLORS.border,
-    shadow = true,
-    shadowColor = 'rgba(17, 19, 24, 0.085)',
-    shadowBlur = 28,
-    shadowY = 12,
-    lineWidth = 1.5,
-  } = opts;
-
+// Subtle terminal phosphor scan sweep + corner brackets (atmospheric texture, zero tiny text)
+export function drawTerminalAtmosphere(ctx, W, H, t, intensity = 1) {
   ctx.save();
-  if (shadow) {
-    ctx.shadowColor = shadowColor;
-    ctx.shadowBlur = shadowBlur;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = shadowY;
-  }
-  roundRectPath(ctx, x, y, w, h, r);
-  ctx.fillStyle = fill;
-  ctx.fill();
-  ctx.shadowColor = 'transparent';
-  if (border) {
-    ctx.strokeStyle = border;
-    ctx.lineWidth = lineWidth;
-    ctx.stroke();
-  }
+  // Slow vertical CRT phosphor sweep bar
+  const sweepY = ((t * 170) % (H + 260)) - 130;
+  const sg = ctx.createLinearGradient(0, sweepY - 90, 0, sweepY + 90);
+  sg.addColorStop(0, 'rgba(124,255,107,0)');
+  sg.addColorStop(0.5, `rgba(124,255,107,${0.055 * intensity})`);
+  sg.addColorStop(1, 'rgba(124,255,107,0)');
+  ctx.fillStyle = sg;
+  ctx.fillRect(0, sweepY - 90, W, 180);
+
+  // Subtle corner viewfinder L-brackets in phosphor green
+  ctx.strokeStyle = `rgba(124,255,107,${0.26 * intensity})`;
+  ctx.lineWidth = 4;
+  const m = 44, len = 46;
+  ctx.beginPath();
+  // TL
+  ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m);
+  // TR
+  ctx.moveTo(W - m - len, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + len);
+  // BL (above chapter bar)
+  ctx.moveTo(m, H - 108 - len); ctx.lineTo(m, H - 108); ctx.lineTo(m + len, H - 108);
+  // BR
+  ctx.moveTo(W - m - len, H - 108); ctx.lineTo(W - m, H - 108); ctx.lineTo(W - m, H - 108 - len);
+  ctx.stroke();
   ctx.restore();
 }
 
-export function drawPill(ctx, cx, cy, text, env, opts = {}) {
-  const {
-    bg = COLORS.indigoSoft,
-    color = COLORS.indigo,
-    border = null,
-    size = 18,
-    weight = 700,
-    padX = 18,
-    padY = 9,
-    dot = false,
-    dotColor = null,
-  } = opts;
+// Cached dark-terminal browser frame wrapping a cropped real screenshot (e.g., GitHub MITNC-1.0)
+export function makeBrowserCard(key, img, w, h, o = {}) {
+  const c = getCanvas('browser:' + key, w, h);
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, w, h);
 
-  ctx.save();
-  ctx.font = fontSpec(weight, size, env);
-  const tw = ctx.measureText(text).width;
-  const dotSpace = dot ? 16 : 0;
-  const w = tw + padX * 2 + dotSpace;
-  const h = size + padY * 2;
+  const rad = o.radius ?? 26;
+  const barH = o.barH ?? 76;
 
-  roundRectPath(ctx, cx - w / 2, cy - h / 2, w, h, h / 2);
-  ctx.fillStyle = bg;
-  ctx.fill();
-  if (border) {
-    ctx.strokeStyle = border;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
+  g.save();
+  rr(g, 0, 0, w, h, rad);
+  g.clip();
+
+  // Outer card fill
+  g.fillStyle = o.bg ?? '#FFFFFF';
+  g.fillRect(0, 0, w, h);
+
+  // Screenshot inside body
+  const bodyY = barH;
+  const bodyH = h - barH;
+  if (o.crop) {
+    const cr = o.crop;
+    g.drawImage(img, cr.x, cr.y, cr.w, cr.h, 0, bodyY, w, bodyH);
+  } else {
+    coverDraw(g, img, 0, bodyY, w, bodyH, o.fx ?? 0.5, o.fy ?? 0.5);
   }
-  if (dot) {
-    ctx.beginPath();
-    ctx.arc(cx - w / 2 + padX + 4, cy, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = dotColor || color;
-    ctx.fill();
+
+  // Dark terminal browser top chrome
+  g.fillStyle = '#111612';
+  g.fillRect(0, 0, w, barH);
+  g.fillStyle = 'rgba(124,255,107,0.35)';
+  g.fillRect(0, barH - 3, w, 3);
+
+  // Window traffic dots
+  const dotColors = ['#E8562F', '#FFD84A', '#7CFF6B'];
+  dotColors.forEach((col, i) => {
+    g.fillStyle = col;
+    g.beginPath();
+    g.arc(38 + i * 32, barH / 2, 10, 0, Math.PI * 2);
+    g.fill();
+  });
+
+  // URL pill (44px crisp readable)
+  if (o.url) {
+    g.fillStyle = 'rgba(124,255,107,0.12)';
+    rr(g, 146, 12, w - 180, barH - 24, 14);
+    g.fill();
+    g.fillStyle = '#E6F5E3';
+    g.font = `700 44px "Archivo", sans-serif`;
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillText(o.url, 174, barH / 2 + 2);
   }
-  ctx.fillStyle = color;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, cx + dotSpace / 2, cy + 1);
-  ctx.restore();
-  return { w, h };
+
+  g.restore();
+
+  // Crisp glowing terminal border
+  g.save();
+  rr(g, 2, 2, w - 4, h - 4, rad);
+  g.strokeStyle = o.border ?? 'rgba(124,255,107,0.75)';
+  g.lineWidth = o.borderWidth ?? 5;
+  g.stroke();
+  g.restore();
+
+  return c;
 }
 
-export function drawSourceTag(ctx, text, env, W = 1920, H = 1080, alpha = 0.72) {
-  if (!text) return;
+// Handoff card from sec04: dark Claude Max subscription card stamped CANCELED in rust-red
+export function drawCanceledCard(ctx, o) {
+  const { cx, cy, w, h, rot = 0, claudeLogo, stampAge = 1, alpha = 1, scale = 1 } = o;
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.font = fontSpec(500, 17, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'bottom';
-  ctx.fillText(text, W - 56, H - 30);
-  ctx.restore();
-}
+  ctx.translate(cx, cy);
+  ctx.rotate((rot * Math.PI) / 180);
+  ctx.scale(scale, scale);
 
-export function drawLogo(ctx, img, cx, cy, size) {
-  if (!img || !img.naturalWidth) return;
-  const aspect = img.naturalWidth / img.naturalHeight;
-  let w = size;
-  let h = size;
-  if (aspect > 1) h = size / aspect;
-  else w = size * aspect;
-  ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
-}
-
-/**
- * Draw a real webpage / GitHub repository screenshot inside a crisp light-mode macOS browser frame.
- * Returns layout geometry so animated highlights map cleanly onto exact screenshot coordinates.
- */
-export function drawBrowserShot(ctx, img, x, y, w, h, env, opts = {}) {
-  const { urlLabel = '', scrollFrac = 0, highlights = [] } = opts;
-  drawCard(ctx, x, y, w, h, {
-    r: 16,
-    border: COLORS.borderStrong,
-    shadowColor: 'rgba(17, 19, 24, 0.11)',
-    shadowBlur: 34,
-    shadowY: 14,
-  });
-
-  const barH = 42;
-  ctx.save();
-  roundRectPath(ctx, x, y, w, h, 16);
-  ctx.clip();
-
-  // macOS top bar
-  ctx.fillStyle = '#F1F5F9';
-  ctx.fillRect(x, y, w, barH);
-  ctx.fillStyle = '#E2E8F0';
-  ctx.fillRect(x, y + barH - 1, w, 1);
-
-  ['#EF4444', '#F59E0B', '#10B981'].forEach((col, i) => {
-    ctx.beginPath();
-    ctx.arc(x + 22 + i * 16, y + barH / 2, 5.2, 0, Math.PI * 2);
-    ctx.fillStyle = col;
-    ctx.fill();
-  });
-
-  if (urlLabel) {
-    const pillW = Math.min(w - 110, 440);
-    roundRectPath(ctx, x + 84, y + 8, pillW, 26, 7);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
-    ctx.strokeStyle = '#E2E8F0';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    ctx.font = fontSpec(500, 14, env);
-    ctx.fillStyle = COLORS.slate;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(urlLabel, x + 98, y + barH / 2 + 0.5);
-  }
-
-  let imgTop = y + barH;
-  let scaledH = h - barH;
-  if (img && img.naturalWidth) {
-    const contentH = h - barH;
-    const scale = w / img.naturalWidth;
-    scaledH = img.naturalHeight * scale;
-    const maxScroll = Math.max(0, scaledH - contentH);
-    const sy = maxScroll * clamp(scrollFrac);
-    imgTop = y + barH - sy;
-    ctx.drawImage(img, x, imgTop, w, scaledH);
-
-    // Optional animated highlights mapped in normalized image coordinates (0..1)
-    if (highlights && highlights.length > 0) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x, y + barH, w, contentH);
-      ctx.clip();
-      for (const hl of highlights) {
-        const p = clamp(hl.progress || 0);
-        if (p <= 0.005) continue;
-        const hx = x + hl.rx * w;
-        const hy = imgTop + hl.ry * scaledH;
-        const hw = hl.rw * w * p;
-        const hh = hl.rh * scaledH;
-
-        ctx.fillStyle = hl.fill || 'rgba(225, 29, 72, 0.24)';
-        roundRectPath(ctx, hx, hy, Math.max(4, hw), hh, 5);
-        ctx.fill();
-
-        if (hl.underline !== false) {
-          ctx.fillStyle = hl.stroke || COLORS.crimson;
-          ctx.fillRect(hx, hy + hh - 3, Math.max(4, hw), 3);
-        }
-      }
-      ctx.restore();
-    }
-  }
-  ctx.restore();
-  return { x, y, w, h, barH, imgTop, scaledH };
-}
-
-/**
- * Draw a real uploaded tweet screenshot inside a crisp dark-framed card with soft shadow.
- */
-export function drawTweetCard(ctx, img, cx, cy, maxW, maxH, opts = {}) {
-  const { radius = 20, shadowAlpha = 0.2 } = opts;
-  if (!img || !img.naturalWidth) return { x: cx, y: cy, w: 0, h: 0 };
-  const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
-  const w = img.naturalWidth * scale;
-  const h = img.naturalHeight * scale;
-  const x = cx - w / 2;
-  const y = cy - h / 2;
-
-  ctx.save();
-  ctx.shadowColor = `rgba(17, 19, 24, ${shadowAlpha})`;
-  ctx.shadowBlur = 38;
-  ctx.shadowOffsetY = 16;
-  roundRectPath(ctx, x, y, w, h, radius);
-  ctx.fillStyle = '#000000';
+  // Drop shadow
+  ctx.shadowColor = 'rgba(0,0,0,0.78)';
+  ctx.shadowBlur = 55;
+  ctx.shadowOffsetY = 28;
+  ctx.fillStyle = '#151214';
+  rr(ctx, -w / 2, -h / 2, w, h, 28);
   ctx.fill();
   ctx.shadowColor = 'transparent';
-  ctx.clip();
-  ctx.drawImage(img, x, y, w, h);
-  ctx.restore();
 
-  ctx.save();
-  roundRectPath(ctx, x, y, w, h, radius);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.restore();
-
-  return { x, y, w, h };
-}
-
-export function drawTweetHighlight(ctx, rect, rx, ry, rw, rh, progress, fill, underline) {
-  const p = clamp(progress);
-  if (p <= 0.005 || !rect || !rect.w) return;
-  const hx = rect.x + rect.w * rx;
-  const hy = rect.y + rect.h * ry;
-  const hw = rect.w * rw * p;
-  const hh = rect.h * rh;
-  ctx.save();
-  roundRectPath(ctx, hx, hy, Math.max(4, hw), hh, 6);
-  ctx.fillStyle = fill || 'rgba(225, 29, 72, 0.24)';
-  ctx.fill();
-  ctx.fillStyle = underline || COLORS.crimson;
-  ctx.fillRect(hx, hy + hh - 3, Math.max(4, hw), 3);
-  ctx.restore();
-}
-
-export function drawStamp(ctx, cx, cy, text, env, opts = {}) {
-  const {
-    color = COLORS.crimson,
-    bg = 'rgba(255, 241, 242, 0.94)',
-    scale = 1,
-    angle = -0.08,
-    size = 22,
-    padX = 18,
-    padY = 8,
-  } = opts;
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(angle);
-  ctx.scale(scale, scale);
-  ctx.font = fontSpec(900, size, env);
-  const tw = ctx.measureText(text).width;
-  const w = tw + padX * 2;
-  const h = size + padY * 2;
-  roundRectPath(ctx, -w / 2, -h / 2, w, h, 8);
-  ctx.fillStyle = bg;
-  ctx.fill();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 3.2;
+  // Rust-crimson border
+  ctx.strokeStyle = 'rgba(232,86,47,0.75)';
+  ctx.lineWidth = 4;
+  rr(ctx, -w / 2, -h / 2, w, h, 28);
   ctx.stroke();
 
-  ctx.fillStyle = color;
+  // Real Claude logo on left
+  if (claudeLogo) {
+    drawTintedLogo(ctx, 'cancel-claude', claudeLogo, -w / 2 + 82, -26, 76, '#E8562F');
+  }
+
+  // Title & price (all >= 46px)
+  ctx.fillStyle = V2.cream;
+  ctx.font = f.heavy(54, 900);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('CLAUDE MAX', -w / 2 + 144, -36);
+
+  ctx.fillStyle = '#A89F96';
+  ctx.font = f.heavy(44, 700);
+  ctx.fillText('$200 / MO', -w / 2 + 144, 34);
+
+  // Stamp across card
+  if (stampAge >= 0) {
+    drawStamp(ctx, {
+      text: 'CANCELED',
+      cx: 48,
+      cy: 8,
+      size: 64,
+      rot: -10,
+      color: V2.rust,
+      age: stampAge,
+      alpha: 0.96,
+    });
+  }
+  ctx.restore();
+}
+
+// Huge redaction row for Beat 8 (CRAWLERS / EMPLOYEES / TRAINING PIPELINES)
+export function drawRedactionRow(ctx, o) {
+  const { x, y, w, h, num, label, age, strikeAge } = o;
+  if (age < 0) return;
+  const inP = easeOutQuart(clamp(age / 0.26));
+  const slideX = lerp(-240, 0, inP);
+
+  ctx.save();
+  ctx.globalAlpha = clamp(age / 0.08);
+  ctx.translate(x + slideX, y);
+
+  // Dark terminal slab
+  ctx.shadowColor = 'rgba(0,0,0,0.68)';
+  ctx.shadowBlur = 40;
+  ctx.shadowOffsetY = 16;
+  ctx.fillStyle = '#0D130E';
+  rr(ctx, 0, 0, w, h, 20);
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+
+  // Glowing border shifts from green to rust-red when struck
+  const struck = strikeAge >= 0 ? clamp(strikeAge / 0.14) : 0;
+  ctx.strokeStyle = struck > 0.3 ? 'rgba(232,86,47,0.88)' : 'rgba(124,255,107,0.55)';
+  ctx.lineWidth = 4;
+  rr(ctx, 0, 0, w, h, 20);
+  ctx.stroke();
+
+  // Index pill
+  ctx.fillStyle = struck > 0.3 ? V2.rust : V2.green;
+  rr(ctx, 18, 18, 96, h - 36, 12);
+  ctx.fill();
+  ctx.fillStyle = '#090D0A';
+  ctx.font = f.heavy(48, 900);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 0, 1);
+  ctx.fillText(num, 66, h / 2 + 2);
+
+  // Giant label (auto-fit so longer labels like TRAINING PIPELINES never touch the right BARRED stamp)
+  ctx.fillStyle = struck > 0.3 ? '#C8B9B2' : V2.cream;
+  let fs = 64;
+  ctx.font = f.heavy(fs, 900);
+  const maxLabelW = w - 415;
+  const lw = ctx.measureText(label).width;
+  if (lw > maxLabelW) {
+    fs = Math.max(46, Math.floor(fs * (maxLabelW / lw)));
+    ctx.font = f.heavy(fs, 900);
+  }
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, 140, h / 2 + 2);
+
+  // Thick animated rust-red strike-through bar
+  if (strikeAge >= 0) {
+    const sp = easeOutCubic(clamp(strikeAge / 0.22));
+    const strikeLen = Math.min(ctx.measureText(label).width + 18, maxLabelW + 12);
+    ctx.strokeStyle = V2.rust;
+    ctx.lineWidth = 12;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(134, h / 2 + 4);
+    ctx.lineTo(134 + strikeLen * sp, h / 2 - 4);
+    ctx.stroke();
+
+    // Bold BARRED stamp tag on right edge
+    if (strikeAge > 0.08) {
+      drawStamp(ctx, {
+        text: 'BARRED',
+        cx: w - 135,
+        cy: h / 2,
+        size: 46,
+        rot: -7,
+        color: V2.rust,
+        age: strikeAge - 0.08,
+      });
+    }
+  }
+
   ctx.restore();
 }
 
-export function drawStarIcon(ctx, cx, cy, outerR, color = COLORS.amber) {
-  const innerR = outerR * 0.44;
+// Crisp 5-point vector star for Beat 9
+export function drawStarIcon(ctx, cx, cy, r, color = V2.yellow, glow = true) {
   ctx.save();
+  ctx.translate(cx, cy);
+  if (glow) {
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 44;
+  }
+  ctx.fillStyle = color;
   ctx.beginPath();
   for (let i = 0; i < 10; i++) {
-    const r = i % 2 === 0 ? outerR : innerR;
+    const rad = i % 2 === 0 ? r : r * 0.44;
     const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    const px = cx + Math.cos(a) * r;
-    const py = cy + Math.sin(a) * r;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
+    if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
   }
   ctx.closePath();
-  ctx.fillStyle = color;
   ctx.fill();
   ctx.restore();
 }
 
-export function drawCheckBadge(ctx, cx, cy, r, bg = COLORS.emeraldSoft, stroke = COLORS.emerald) {
+// Full-bleed atmospheric cinema footage with rich grading + vignette
+export function drawFootageFull(ctx, W, H, img, o = {}) {
+  if (!img) return;
+  const zoom = o.zoom ?? 1.05;
+  const alpha = o.alpha ?? 1;
   ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(W / 2 + (o.dx ?? 0), H / 2 + (o.dy ?? 0));
+  ctx.scale(zoom, zoom);
+  coverDraw(ctx, img, -W / 2, -H / 2, W, H, o.fx ?? 0.5, o.fy ?? 0.46);
+  ctx.restore();
+
+  // Atmospheric terminal/warm tint veil
+  if (o.tint) {
+    ctx.save();
+    ctx.fillStyle = o.tint;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  // Bottom readability scrim
+  if (o.scrim !== false) {
+    const sg = ctx.createLinearGradient(0, H * 0.32, 0, H);
+    sg.addColorStop(0, 'rgba(4,10,5,0.12)');
+    sg.addColorStop(0.55, 'rgba(4,10,5,0.52)');
+    sg.addColorStop(1, 'rgba(4,10,5,0.92)');
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+// Giant graphic unplugging terminal cords + electric spark burst (Beat 16)
+export function drawUnplugCables(ctx, W, H, pullP, sparkP, t) {
+  const cy = H * 0.50;
+  const sep = easeOutQuart(clamp(pullP)) * 680;
+  const leftEnd = W / 2 - 42 - sep;
+  const rightEnd = W / 2 + 42 + sep;
+
+  ctx.save();
+  // Cable wave whip as it detaches
+  const whip = Math.sin(clamp(pullP) * Math.PI) * 58;
+
+  // Left power cord (high-contrast armored terminal cable)
+  ctx.lineCap = 'round';
+  ctx.shadowColor = 'rgba(0,0,0,0.75)';
+  ctx.shadowBlur = 32;
+  ctx.strokeStyle = '#334638';
+  ctx.lineWidth = 44;
   ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fillStyle = bg;
-  ctx.fill();
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 2;
+  ctx.moveTo(-80, cy + 40);
+  ctx.bezierCurveTo(leftEnd * 0.35, cy - whip, leftEnd * 0.72, cy + whip * 0.7, leftEnd - 100, cy);
   ctx.stroke();
 
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 3;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.beginPath();
-  ctx.moveTo(cx - r * 0.4, cy + r * 0.04);
-  ctx.lineTo(cx - r * 0.1, cy + r * 0.34);
-  ctx.lineTo(cx + r * 0.44, cy - r * 0.3);
+  // Subtle cable specular ridge so cord stays crisp even after power drops
+  ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = 'rgba(200,235,205,0.22)';
+  ctx.lineWidth = 10;
   ctx.stroke();
+
+  // Glowing green data stripe inside cable (dims as unplugged)
+  const powerAlpha = clamp(1 - pullP * 1.4);
+  if (powerAlpha > 0.01) {
+    ctx.strokeStyle = `rgba(124,255,107,${0.85 * powerAlpha})`;
+    ctx.lineWidth = 8;
+    ctx.setLineDash([42, 34]);
+    ctx.lineDashOffset = -t * 420;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Left connector plug housing
+  ctx.shadowColor = 'rgba(0,0,0,0.8)';
+  ctx.fillStyle = '#252C27';
+  rr(ctx, leftEnd - 155, cy - 52, 140, 104, 18);
+  ctx.fill();
+  ctx.strokeStyle = pullP > 0.1 ? V2.rust : V2.green;
+  ctx.lineWidth = 5;
+  rr(ctx, leftEnd - 155, cy - 52, 140, 104, 18);
+  ctx.stroke();
+
+  // Exposed metallic prongs on left plug
+  ctx.fillStyle = '#D9D6CE';
+  rr(ctx, leftEnd - 16, cy - 28, 66, 16, 4); ctx.fill();
+  rr(ctx, leftEnd - 16, cy + 12, 66, 16, 4); ctx.fill();
+
+  // Right socket cord
+  ctx.strokeStyle = '#334638';
+  ctx.lineWidth = 44;
+  ctx.beginPath();
+  ctx.moveTo(W + 80, cy - 35);
+  ctx.bezierCurveTo(W - (W - rightEnd) * 0.35, cy + whip, rightEnd + (W - rightEnd) * 0.25, cy - whip * 0.6, rightEnd + 110, cy);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(200,235,205,0.22)';
+  ctx.lineWidth = 10;
+  ctx.stroke();
+
+  // Right socket housing
+  ctx.fillStyle = '#252C27';
+  rr(ctx, rightEnd, cy - 56, 148, 112, 18);
+  ctx.fill();
+  ctx.strokeStyle = pullP > 0.1 ? V2.rust : V2.green;
+  ctx.lineWidth = 5;
+  rr(ctx, rightEnd, cy - 56, 148, 112, 18);
+  ctx.stroke();
+
+  // Status LED on socket turns red on unplug
+  ctx.fillStyle = pullP > 0.08 ? V2.rust : V2.green;
+  ctx.beginPath();
+  ctx.arc(rightEnd + 74, cy, 14, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Electric spark bolts bursting at center as plugs snap apart
+  if (sparkP > 0 && sparkP < 1) {
+    const sa = 1 - sparkP;
+    const r = rng(Math.floor(t * 30) * 97 + 11);
+    drawGlow(ctx, W, H, W / 2, cy, 420 * (0.4 + sparkP), '232,86,47', 0.65 * sa);
+    drawGlow(ctx, W, H, W / 2, cy, 240, '255,248,220', 0.7 * sa);
+    ctx.strokeStyle = `rgba(255,245,215,${sa})`;
+    ctx.lineWidth = 7;
+    for (let i = 0; i < 8; i++) {
+      const ang = (i / 8) * Math.PI * 2 + r() * 0.4;
+      const dist = lerp(40, 260, sparkP) * (0.65 + r() * 0.5);
+      const midDist = dist * 0.5;
+      const j = (r() - 0.5) * 65;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, cy);
+      ctx.lineTo(W / 2 + Math.cos(ang) * midDist + j, cy + Math.sin(ang) * midDist - j);
+      ctx.lineTo(W / 2 + Math.cos(ang) * dist, cy + Math.sin(ang) * dist);
+      ctx.stroke();
+    }
+  }
+
   ctx.restore();
 }
 
-export function drawCrossBadge(ctx, cx, cy, r, bg = COLORS.crimsonSoft, stroke = COLORS.crimson) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fillStyle = bg;
-  ctx.fill();
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 2;
-  ctx.stroke();
+// Warm cream paper sheet (creamMarker world) whipping across from right for sec06 handoff!
+export function drawCreamPaperWipe(ctx, W, H, p, t) {
+  if (p <= 0) return;
+  const ep = easeOutQuart(clamp(p));
+  // Leading edge sweeps from x = W + 140 down to x = -40 (full cover by p = 1, leaving live motion!)
+  const leadX = lerp(W + 140, -60, ep);
 
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 3;
-  ctx.lineCap = 'round';
+  ctx.save();
+  // Build torn-paper left edge polygon
+  const steps = 26;
+  const r = rng(50691);
   ctx.beginPath();
-  ctx.moveTo(cx - r * 0.34, cy - r * 0.34);
-  ctx.lineTo(cx + r * 0.34, cy + r * 0.34);
-  ctx.moveTo(cx + r * 0.34, cy - r * 0.34);
-  ctx.lineTo(cx - r * 0.34, cy + r * 0.34);
-  ctx.stroke();
+  ctx.moveTo(W + 120, -40);
+  ctx.lineTo(leadX, -40);
+  for (let i = 0; i <= steps; i++) {
+    const yy = (i / steps) * (H + 80) - 40;
+    const jag = (r() - 0.5) * 34;
+    ctx.lineTo(leadX + jag, yy);
+  }
+  ctx.lineTo(W + 120, H + 40);
+  ctx.closePath();
+
+  // Deep shadow cast over the departing terminal world
+  ctx.shadowColor = 'rgba(0,0,0,0.72)';
+  ctx.shadowBlur = 95;
+  ctx.shadowOffsetX = -32;
+  ctx.fillStyle = '#EFE6D2';
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+
+  // Clip inside the cream paper sheet and render exact creamMarker surface feel
+  ctx.save();
+  ctx.clip();
+
+  // Warm cream base + subtle warm highlight + rust glow bottom-right (matching v2_world creamMarker!)
+  ctx.fillStyle = '#EFE6D2';
+  ctx.fillRect(0, 0, W, H);
+  drawGlow(ctx, W, H, W * 0.3, H * 0.2, W * 0.7, '255,250,235', 0.5);
+  drawGlow(ctx, W, H, W * 0.86, H * 0.85, W * 0.55, '232,86,47', 0.14);
+
+  // Subtle hand-drawn rust-red editorial accent line already starting to sketch on the fresh sheet
+  const lineP = clamp((p - 0.52) / 0.48);
+  if (lineP > 0) {
+    ctx.strokeStyle = V2.rust;
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.globalAlpha = 0.88;
+    ctx.beginPath();
+    ctx.moveTo(160, H * 0.50);
+    ctx.lineTo(160 + 520 * easeOutCubic(lineP), H * 0.50 - 6 * lineP);
+    ctx.stroke();
+  }
+
+  // Soft edge vignette matching v2_world creamMarker (vig 0.45)
+  const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, W * 0.75);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.42)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.restore();
+
+  // Masking tape strip on the incoming paper corner for tactile Dekosophy energy
+  if (leadX > 40 && leadX < W - 40) {
+    drawTape(ctx, leadX + 55, 165, 190, 56, -24);
+  }
   ctx.restore();
 }

@@ -1,137 +1,217 @@
-import { drawPaperCanvas, drawSourceTag } from './ui.js';
-import { drawAct1And2, drawAct3, drawAct4And5 } from './scenes.js';
+// Section 4 (2:27 - 3:22, 55.44s): "04 THE RECEIPTS"
+// V2 Dekosophy cinematic X-Dark world rebuild — full-bleed dark X feed, dramatic spotlights,
+// HUGE 3D-tilted phones/tweets, taped Polaroid portraits, giant rolling view counters,
+// hand-drawn red marker annotations, real official logos, and the HUGE 6.6s Cat-Siren Meme!
+import { loadV2Fonts, clamp } from '/shared/v2_theme.js';
+import { drawWorld, drawChapterBar } from '/shared/v2_ui.js';
+import {
+  renderBeat1XFeedOpen,
+  renderBeat2Boundaries,
+  renderBeat3ElonPolaroid,
+  renderBeat4ElonTweetPhone,
+  renderBeat5TimSweeney,
+  renderBeat6MathResearch,
+  renderBeat7FutureSoftwareAI,
+  renderBeat8BroadBlocks,
+  renderBeat9ExchangeOnX,
+  renderBeat10OstrisTweet,
+  renderBeat11Paperweight200,
+  renderBeat12EdwinReply,
+  renderBeat13InspectMethods,
+  renderBeat14Viral23M,
+  renderBeat15CatSirenMeme,
+  renderBeat16CanceledHandoff,
+} from './scenes.js';
 
-const MEME_FRAME_COUNT = 197;
-
-const imgs = {
-  elon: null,
-  sweeney: null,
-  logoX: null,
-  logoEpic: null,
-  logoAnthropic: null,
-  logoClaude: null,
-  tweetElon: null,
-  tweetOstris: null,
-  tweetEdwin: null,
-  memeFrames: [],
-};
-
-function pad5(n) {
-  return String(n).padStart(5, '0');
-}
+let imgs = {};
 
 export default {
   async setup(env) {
-    // Load core portraits, official brand logos, and real tweet screenshots in parallel
+    const fontJob = loadV2Fonts(env);
+
+    // Preload real 6.6s Cat-Siren Meme Video (197 frames @ 30fps -> step 2 = 99 frames @ 15fps buttery smooth!)
+    const start = 1;
+    const end = 197;
+    const step = 2;
+    const memeUrls = [];
+    for (let f = start; f <= end; f += step) {
+      memeUrls.push(`/assets/clips/meme-clip/f${String(f).padStart(5, '0')}.jpg`);
+    }
+
     const [
-      elon,
-      sweeney,
-      logoX,
-      logoEpic,
-      logoAnthropic,
-      logoClaude,
-      tweetElon,
-      tweetOstris,
-      tweetEdwin,
+      xLogo,
+      epicLogo,
+      anthropic,
+      claude,
+      elonPhoto,
+      timPhoto,
+      ostrisAvatar,
+      edwinAvatar,
+      elonTweet,
+      ostrisTweet,
+      edwinTweet,
+      ...memeList
     ] = await Promise.all([
-      env.loadImage('/assets/people/elon-musk.jpg'),
-      env.loadImage('/assets/people/tim-sweeney.jpg'),
       env.loadImage('/assets/logos/x.svg'),
       env.loadImage('/assets/logos/epicgames.svg'),
       env.loadImage('/assets/logos/anthropic.svg'),
       env.loadImage('/assets/logos/claude.svg'),
+      env.loadImage('/assets/people/elon-musk.jpg'),
+      env.loadImage('/assets/people/tim-sweeney.jpg'),
+      env.loadImage('/assets/people/avatar-ostris.jpg'),
+      env.loadImage('/assets/people/avatar-edwin-arbus.jpg'),
       env.loadImage('/assets/creator-elon-musk-2-2m-view-tweet-on-safeguard-b-425796.jpg'),
       env.loadImage('/assets/creator-ostris-tweet-calling-claude-a-month-pape-174826.jpg'),
       env.loadImage('/assets/creator-edwin-arbus-anthropic-staff-reply-asking-11880d.jpg'),
+      ...memeUrls.map((u) => env.loadImage(u)),
     ]);
 
-    imgs.elon = elon;
-    imgs.sweeney = sweeney;
-    imgs.logoX = logoX;
-    imgs.logoEpic = logoEpic;
-    imgs.logoAnthropic = logoAnthropic;
-    imgs.logoClaude = logoClaude;
-    imgs.tweetElon = tweetElon;
-    imgs.tweetOstris = tweetOstris;
-    imgs.tweetEdwin = tweetEdwin;
+    await fontJob;
 
-    // Preload all 197 frames of the real cat-siren meme clip in batches of 24
-    const frames = new Array(MEME_FRAME_COUNT);
-    const BATCH = 24;
-    for (let start = 1; start <= MEME_FRAME_COUNT; start += BATCH) {
-      const end = Math.min(MEME_FRAME_COUNT, start + BATCH - 1);
-      const batchPromises = [];
-      for (let i = start; i <= end; i++) {
-        batchPromises.push(
-          env.loadImage(`/assets/clips/meme-clip/f${pad5(i)}.jpg`).then((img) => {
-            frames[i - 1] = img;
-          })
-        );
-      }
-      await Promise.all(batchPromises);
-    }
-    imgs.memeFrames = frames;
+    imgs = {
+      xLogo,
+      epicLogo,
+      anthropic,
+      claude,
+      elonPhoto,
+      timPhoto,
+      ostrisAvatar,
+      edwinAvatar,
+      elonTweet,
+      ostrisTweet,
+      edwinTweet,
+      memeFrames: { start, step, list: memeList },
+    };
   },
 
   render(ctx, t, env) {
     const W = env.width;
     const H = env.height;
+    const dur = env.duration || 55.44;
 
-    // Continuous subtle architectural paper grid with gentle motion
-    const panX = -t * 9;
-    const panY = -t * 3.5;
-    drawPaperCanvas(ctx, W, H, panX, panY);
+    // 1. Full-bleed sleek moody 'xDark' world with electric blue/rust light leaks, vignette & film grain
+    drawWorld(ctx, W, H, 'xDark', t, {
+      vig: 0.78,
+      grain: 0.11,
+    });
 
-    // Act 1 & 2: Opening X Rail -> Elon Musk 2.2M tweet + Blast Radius -> Tim Sweeney + Industry Risk
-    if (t < 25.0) {
-      drawAct1And2(ctx, t, env, imgs);
-    }
+    // 2. Sixteen tightly-paced Dekosophy visual beats with blur-whip transitions
+    renderBeat1XFeedOpen(ctx, t, env, imgs);
+    renderBeat2Boundaries(ctx, t, env, imgs);
+    renderBeat3ElonPolaroid(ctx, t, env, imgs);
+    renderBeat4ElonTweetPhone(ctx, t, env, imgs);
+    renderBeat5TimSweeney(ctx, t, env, imgs);
+    renderBeat6MathResearch(ctx, t, env, imgs);
+    renderBeat7FutureSoftwareAI(ctx, t, env, imgs);
+    renderBeat8BroadBlocks(ctx, t, env);
+    renderBeat9ExchangeOnX(ctx, t, env, imgs);
+    renderBeat10OstrisTweet(ctx, t, env, imgs);
+    renderBeat11Paperweight200(ctx, t, env, imgs);
+    renderBeat12EdwinReply(ctx, t, env, imgs);
+    renderBeat13InspectMethods(ctx, t, env, imgs);
+    renderBeat14Viral23M(ctx, t, env, imgs);
+    renderBeat15CatSirenMeme(ctx, t, env, imgs);
+    renderBeat16CanceledHandoff(ctx, t, env, imgs);
 
-    // Act 3: Ostris $200/mo paperweight tweet -> Edwin Arbus 2.3M-view reply + Inspection Gate
-    if (t >= 24.0 && t < 53.3) {
-      drawAct3(ctx, t, env, imgs);
-    }
-
-    // Act 4 & 5: Real 197-frame Cat-Siren meme video -> Finale Cancelled Claude Max stack
-    if (t >= 46.7) {
-      drawAct4And5(ctx, t, env, imgs);
-    }
-
-    // Subtle source attribution in bottom-right
-    let srcText = 'Source: X / @elonmusk (Dec 19, 2026)';
-    if (t >= 24.5 && t < 33.4) {
-      srcText = 'Source: X / @ostrisai (Dec 2026)';
-    } else if (t >= 33.4 && t < 47.0) {
-      srcText = 'Source: X / @ostrisai & @edwinarbus (Dec 2026)';
-    } else if (t >= 47.0) {
-      srcText = 'Source: X / @tk_vishal_tk, @edwinarbus & @ostrisai';
-    }
-    drawSourceTag(ctx, srcText, env, W, H, 0.72);
+    // 3. Persistent sleek segmented chapter bar along bottom: 04 THE RECEIPTS
+    // Note: o.dark=false renders bright cream text (#F4EFE6) on the dark X canvas!
+    drawChapterBar(ctx, W, H, 3, clamp(t / dur), { dark: false });
   },
 
   sounds() {
+    // Curated 54 punchy sound cues (strictly <= 60 cap so every cue through 55.44s plays cleanly!)
     return [
-      { at: 0.12, sound: 'whoosh-soft', duration: 0.54, volume: 0.24 },
-      { at: 4.82, sound: 'notification', volume: 0.30 },
-      { at: 7.42, sound: 'sub-drop', volume: 0.24 },
-      { at: 11.25, sound: 'swipe-ui', duration: 0.38, volume: 0.26 },
-      { at: 13.70, sound: 'stamp-heavy', volume: 0.36 },
-      { at: 17.65, sound: 'pop-soft', volume: 0.20 },
-      { at: 20.20, sound: 'beep-error', volume: 0.22 },
-      { at: 24.25, sound: 'whoosh-fast', duration: 0.42, volume: 0.26 },
-      { at: 25.55, sound: 'notification-ping', volume: 0.28 },
-      { at: 30.64, sound: 'stamp', volume: 0.32 },
-      { at: 33.45, sound: 'notification', volume: 0.30 },
-      { at: 39.15, sound: 'scanner-beep', volume: 0.22 },
-      { at: 45.15, sound: 'ding', volume: 0.26 },
-      { at: 46.85, sound: 'whoosh-synth', duration: 0.65, volume: 0.26 },
-      { at: 47.35, sound: 'siren', duration: 2.2, volume: 0.14 },
-      { at: 52.45, sound: 'whoosh-soft', duration: 0.54, volume: 0.24 },
-      { at: 52.65, sound: 'thud', volume: 0.24 },
-      { at: 53.05, sound: 'thud', volume: 0.24 },
-      { at: 53.45, sound: 'thud', volume: 0.24 },
-      { at: 53.85, sound: 'thud', volume: 0.24 },
-      { at: 54.25, sound: 'thud', volume: 0.24 },
+      // Beat 1 (0.00-2.52s): X feed whip-in + TECH LEADERS / PUSHED BACK
+      { at: 0.04, sound: 'whoosh-deep', duration: 0.38, volume: 0.72 },
+      { at: 0.75, sound: 'impact-deep', volume: 0.86 },
+      { at: 1.45, sound: 'slam', volume: 0.82 },
+      { at: 1.62, sound: 'signature', duration: 0.48, volume: 0.50 },
+
+      // Beat 2 (2.52-4.82s): Anthropic boundaries + ENFORCED stamp
+      { at: 2.52, sound: 'whoosh-fast', duration: 0.36, volume: 0.68 },
+      { at: 3.36, sound: 'punch', volume: 0.76 },
+      { at: 4.02, sound: 'stamp-heavy', volume: 0.90 },
+
+      // Beat 3 (4.82-7.38s): Elon Musk Polaroid + giant 2.2M VIEWS counter
+      { at: 4.82, sound: 'whoosh-fast', duration: 0.36, volume: 0.68 },
+      { at: 4.92, sound: 'camera-shutter', volume: 0.72 },
+      { at: 5.55, sound: 'counter-roll', duration: 1.15, volume: 0.56 },
+      { at: 6.68, sound: 'impact-deep', volume: 0.88 },
+
+      // Beat 4 (7.38-11.15s): Elon 2.2M tweet in 3D phone + blast radius circle + sticky note
+      { at: 7.38, sound: 'whoosh-deep', duration: 0.36, volume: 0.70 },
+      { at: 7.46, sound: 'signature', duration: 0.58, volume: 0.54 },
+      { at: 9.60, sound: 'signature', duration: 0.48, volume: 0.50 },
+      { at: 9.75, sound: 'paper', volume: 0.68 },
+
+      // Beat 5 (11.15-14.22s): Tim Sweeney Polaroid + Epic Games logo + SUSPENDED stamp
+      { at: 11.15, sound: 'whoosh-fast', duration: 0.36, volume: 0.68 },
+      { at: 11.24, sound: 'camera-shutter', volume: 0.72 },
+      { at: 12.35, sound: 'signature', duration: 0.52, volume: 0.50 },
+      { at: 13.65, sound: 'stamp-heavy', volume: 0.94 },
+      { at: 13.68, sound: 'sub-drop', volume: 0.76 },
+
+      // Beat 6 (14.22-16.62s): Macro zoom "for doing math research!" + yellow sticky note
+      { at: 14.22, sound: 'whoosh-fast', duration: 0.34, volume: 0.66 },
+      { at: 14.45, sound: 'signature', duration: 0.62, volume: 0.54 },
+      { at: 14.88, sound: 'paper', volume: 0.72 },
+
+      // Beat 7 (16.62-20.02s): Musk warning -> EVERY SOFTWARE + AI
+      { at: 16.62, sound: 'whoosh-deep', duration: 0.36, volume: 0.68 },
+      { at: 18.88, sound: 'impact-deep', volume: 0.86 },
+      { at: 19.22, sound: 'signature', duration: 0.50, volume: 0.52 },
+
+      // Beat 8 (20.02-24.30s): Broad blocks shockwave + 4 sector slashes + INDUSTRY
+      { at: 20.02, sound: 'whoosh-fast', duration: 0.36, volume: 0.68 },
+      { at: 20.38, sound: 'punch', volume: 0.72 },
+      { at: 21.02, sound: 'punch', volume: 0.74 },
+      { at: 21.75, sound: 'punch', volume: 0.76 },
+      { at: 22.45, sound: 'punch', volume: 0.78 },
+      { at: 22.88, sound: 'impact-deep', volume: 0.90 },
+
+      // Beat 9 (24.30-27.36s): Giant X flash + EVEN WORSE
+      { at: 24.30, sound: 'whoosh-deep', duration: 0.36, volume: 0.72 },
+      { at: 25.12, sound: 'electric-spark', volume: 0.70 },
+      { at: 26.50, sound: 'impact-deep', volume: 0.90 },
+
+      // Beat 10 (27.36-30.65s): Ostris Polaroid + huge tweet + CANCELLING stamp
+      { at: 27.36, sound: 'whoosh-fast', duration: 0.36, volume: 0.68 },
+      { at: 27.46, sound: 'camera-shutter', volume: 0.70 },
+      { at: 29.95, sound: 'stamp-heavy', volume: 0.90 },
+
+      // Beat 11 (30.65-33.18s): $200/MO slam + red underline on paperweight + sticky note
+      { at: 30.65, sound: 'whoosh-fast', duration: 0.34, volume: 0.68 },
+      { at: 30.80, sound: 'impact-deep', volume: 0.90 },
+      { at: 31.12, sound: 'signature', duration: 0.50, volume: 0.52 },
+      { at: 31.85, sound: 'paper', volume: 0.70 },
+
+      // Beat 12 (33.18-38.22s): Edwin Arbus Polaroid + Anthropic staff + huge reply tweet
+      { at: 33.18, sound: 'whoosh-deep', duration: 0.36, volume: 0.68 },
+      { at: 35.38, sound: 'swipe-ui', duration: 0.32, volume: 0.72 },
+      { at: 36.68, sound: 'signature', duration: 0.52, volume: 0.50 },
+
+      // Beat 13 (38.22-44.68s): Macro push-in -> exact methods circle + image tokenizer + ALLOWED?
+      { at: 38.22, sound: 'whoosh-fast', duration: 0.36, volume: 0.66 },
+      { at: 39.75, sound: 'signature', duration: 0.60, volume: 0.58 },
+      { at: 41.22, sound: 'signature', duration: 0.52, volume: 0.54 },
+      { at: 43.82, sound: 'stamp-heavy', volume: 0.90 },
+
+      // Beat 14 (44.68-47.46s): Giant rolling 2.3M VIEWS + receipt circle
+      { at: 44.68, sound: 'whoosh-fast', duration: 0.34, volume: 0.68 },
+      { at: 44.88, sound: 'counter-roll', duration: 1.44, volume: 0.58 },
+      { at: 46.28, sound: 'impact-deep', volume: 0.92 },
+
+      // Beat 15 (47.46-52.32s): HUGE Cat-Siren Meme Video + pulsing amber siren!
+      { at: 47.46, sound: 'whoosh-deep', duration: 0.36, volume: 0.72 },
+      { at: 47.62, sound: 'siren', duration: 2.85, volume: 0.42 },
+      { at: 50.35, sound: 'beep-error', volume: 0.70 },
+      { at: 51.62, sound: 'slam', volume: 0.82 },
+
+      // Beat 16 (52.32-55.44s): Rapid-fire CANCELED stamps + terminal green scanline handoff
+      { at: 53.28, sound: 'stamp-heavy', volume: 0.84 },
+      { at: 53.90, sound: 'stamp-heavy', volume: 0.88 },
+      { at: 54.45, sound: 'stamp-heavy', volume: 0.95 },
+      { at: 54.15, sound: 'scan-sweep', duration: 1.25, volume: 0.68 },
     ];
   },
 };

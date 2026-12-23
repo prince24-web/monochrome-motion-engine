@@ -10,6 +10,8 @@ dist/
 video-engine/public/audio/.cache/
 video-engine/.audio-backups/
 kinetic/projects/*/clips/
+kinetic/projects/*/final-out/
+kinetic/projects/*/v2-preview/
 kinetic/projects/*/video/audio/*.wav
 kinetic/projects/*/video/renders/
 kinetic/projects/*/*.mp4
