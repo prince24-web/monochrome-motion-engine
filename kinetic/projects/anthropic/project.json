@@ -7,14 +7,15 @@
   },
   "style": {
     "colors": {
-      "background": "#F8F9FB",
-      "text": "#111318",
-      "accent": "#5B4BFF",
-      "secondary": "#E11D48"
+      "background": "#0B0B0D",
+      "text": "#F4EFE6",
+      "accent": "#E8562F",
+      "secondary": "#7CFF6B"
     },
-    "font": "Inter",
-    "vibe": "energetic",
-    "sound": "subtle",
-    "notes": "Theme A light-mode BetterWay aesthetic with MANDATORY real-media first approach: real official logos ONLY (never drawn from scratch), frequent real article/blog/browser screenshots via kinetic capture, real human portraits of every person named, all 6 real uploaded tweet screenshots, and the real 6.6s meme video clip."
+    "font": "Archivo",
+    "vibe": "dramatic",
+    "sound": "punchy",
+    "music": "music-tense",
+    "notes": "V2 redesign. Full-bleed colour worlds per chapter (ink black + rust red, cream paper, corkboard evidence wall, X-dark feed, terminal green), HUGE real media (tweets, articles, portraits, footage) with 3D tilt and camera moves, hand-made marker/tape/sticky-note annotations, 2.5-3.5s beat pacing, kinetic typography at 180px+, nothing under 44px, chapter progress bar at the bottom. See directions.md."
   }
 }

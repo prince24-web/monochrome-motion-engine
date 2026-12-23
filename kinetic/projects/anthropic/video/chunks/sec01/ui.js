@@ -1,332 +1,167 @@
-// Local UI helpers for sec01 (uses /shared/theme.js read-only)
-import { COLORS, fontSpec } from '/shared/theme.js';
+// sec01 local visual helpers (Dekosophy dark editorial helpers built on V2 shared toolkit)
+import { V2, f, clamp, easeOutCubic } from '/shared/v2_theme.js';
+import { rr, coverDraw, drawTintedLogo } from '/shared/v2_ui.js';
 
-export function roundRectPath(ctx, x, y, w, h, r) {
-  const rad = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + rad, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rad);
-  ctx.arcTo(x + w, y + h, x, y + h, rad);
-  ctx.arcTo(x, y + h, x, y, rad);
-  ctx.arcTo(x, y, x + w, y, rad);
-  ctx.closePath();
+// Pick the smooth preloaded Opus 5.6 footage frame for a given frame index (245..450)
+export function getOpusFrame(opusFrames, frameNum) {
+  if (!opusFrames || !opusFrames.list.length) return null;
+  const { start, step, list } = opusFrames;
+  const idx = clamp(Math.round((frameNum - start) / step), 0, list.length - 1);
+  return list[idx];
 }
 
-export function drawPaperCanvas(ctx, W, H, panX = 0, panY = 0) {
-  ctx.fillStyle = COLORS.bg;
-  ctx.fillRect(0, 0, W, H);
-  const step = 48;
-  const ox = ((panX % step) + step) % step;
-  const oy = ((panY % step) + step) % step;
-  ctx.save();
-  ctx.strokeStyle = COLORS.gridLine;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let x = ox; x < W; x += step) {
-    ctx.moveTo(x + 0.5, 0);
-    ctx.lineTo(x + 0.5, H);
-  }
-  for (let y = oy; y < H; y += step) {
-    ctx.moveTo(0, y + 0.5);
-    ctx.lineTo(W, y + 0.5);
-  }
-  ctx.stroke();
-  ctx.fillStyle = COLORS.gridDot;
-  for (let x = ox; x < W; x += step) {
-    for (let y = oy; y < H; y += step) {
-      ctx.fillRect(x - 1, y - 1, 2, 2);
-    }
-  }
-  ctx.restore();
-}
-
-export function drawCard(ctx, x, y, w, h, opts = {}) {
-  const {
-    r = 18,
-    fill = COLORS.card,
-    border = COLORS.border,
-    shadow = true,
-    shadowColor = 'rgba(17, 19, 24, 0.08)',
-    shadowBlur = 28,
-    shadowY = 10,
-    lineWidth = 1.5,
-  } = opts;
-  ctx.save();
-  if (shadow) {
-    ctx.shadowColor = shadowColor;
-    ctx.shadowBlur = shadowBlur;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = shadowY;
-  }
-  roundRectPath(ctx, x, y, w, h, r);
-  ctx.fillStyle = fill;
-  ctx.fill();
-  ctx.shadowColor = 'transparent';
-  if (border) {
-    ctx.strokeStyle = border;
-    ctx.lineWidth = lineWidth;
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-export function drawPill(ctx, cx, cy, text, env, opts = {}) {
-  const {
-    bg = COLORS.indigoSoft,
-    color = COLORS.indigo,
-    border = null,
-    size = 17,
-    weight = 700,
-    padX = 18,
-    padY = 8,
-    dot = false,
-    dotPulse = 1,
-  } = opts;
-  ctx.save();
-  ctx.font = fontSpec(weight, size, env);
-  const tw = ctx.measureText(text).width;
-  const dotSpace = dot ? 16 : 0;
-  const w = tw + padX * 2 + dotSpace;
-  const h = size + padY * 2;
-  roundRectPath(ctx, cx - w / 2, cy - h / 2, w, h, h / 2);
-  ctx.fillStyle = bg;
-  ctx.fill();
-  if (border) {
-    ctx.strokeStyle = border;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
-  if (dot) {
-    const dx = cx - w / 2 + padX + 4;
-    ctx.beginPath();
-    ctx.arc(dx, cy, 4.2 * dotPulse, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-  }
-  ctx.fillStyle = color;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, cx + dotSpace / 2, cy + 1);
-  ctx.restore();
-  return { w, h };
-}
-
-export function drawSourceTag(ctx, text, env, W = 1920, H = 1080, alpha = 0.72) {
+// Subtle full-bleed cinema plate behind dark worlds (muted crimson footage texture)
+export function drawCinemaUnderlay(ctx, W, H, img, alpha = 0.22, zoom = 1.06) {
+  if (!img) return;
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.font = fontSpec(500, 16, env);
-  ctx.fillStyle = COLORS.slate;
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'bottom';
-  ctx.fillText(text, W - 56, H - 32);
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(zoom, zoom);
+  coverDraw(ctx, img, -W / 2, -H / 2, W, H, 0.5, 0.5);
   ctx.restore();
 }
 
-export function drawLogo(ctx, img, cx, cy, size) {
-  if (!img || !img.naturalWidth) return;
-  const aspect = img.naturalWidth / img.naturalHeight;
-  let w = size;
-  let h = size;
-  if (aspect > 1) h = size / aspect;
-  else w = size * aspect;
-  ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
+// Heavy bold padlock vector for Beat 10 PUBLIC side (>= 120px tall, razor crisp)
+export function drawBoldPadlock(ctx, cx, cy, size, color = '#9A968E', alpha = 1) {
+  const w = size * 0.82;
+  const h = size * 0.62;
+  const r = size * 0.25;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = alpha;
+  // shackle
+  ctx.strokeStyle = color;
+  ctx.lineWidth = size * 0.12;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(0, -h * 0.36, r, Math.PI, 0, false);
+  ctx.lineTo(r, -h * 0.05);
+  ctx.moveTo(-r, -h * 0.36);
+  ctx.lineTo(-r, -h * 0.05);
+  ctx.stroke();
+  // body
+  ctx.fillStyle = color;
+  rr(ctx, -w / 2, -h * 0.1, w, h, size * 0.12);
+  ctx.fill();
+  // keyhole cut
+  ctx.fillStyle = '#111216';
+  ctx.beginPath();
+  ctx.arc(0, h * 0.15, size * 0.085, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(-size * 0.042, h * 0.15, size * 0.084, size * 0.19);
+  ctx.restore();
 }
 
-/**
- * Draw a real article browser screenshot in a crisp light-mode macOS window.
- * Supports optional animated highlight rectangles specified in normalized image coords [nx, ny, nw, nh, progress].
- */
-export function drawBrowserShot(ctx, img, x, y, w, h, env, opts = {}) {
-  const { urlLabel = '', scrollFrac = 0, highlights = [] } = opts;
-  drawCard(ctx, x, y, w, h, {
-    r: 16,
-    shadowBlur: 36,
-    shadowY: 16,
-    shadowColor: 'rgba(17, 19, 24, 0.11)',
-    border: COLORS.borderStrong,
-  });
-  const barH = 42;
+// Build a crisp model hero card (used in Beat 9: Opus 5.6 glowing vs Older Claude dimmed)
+export function drawModelHeroCard(ctx, o) {
+  const { cx, cy, w, h, rot = 0, opusImg, claudeLogo, title, subtitle, mode = 'opus', alpha = 1 } = o;
   ctx.save();
-  roundRectPath(ctx, x, y, w, h, 16);
+  ctx.globalAlpha = alpha;
+  ctx.translate(cx, cy);
+  ctx.rotate((rot * Math.PI) / 180);
+
+  // deep elevation shadow + optional ember glow
+  ctx.save();
+  ctx.shadowColor = mode === 'opus' ? 'rgba(232,86,47,0.55)' : 'rgba(0,0,0,0.85)';
+  ctx.shadowBlur = mode === 'opus' ? 90 : 65;
+  ctx.shadowOffsetY = 32;
+  ctx.fillStyle = mode === 'opus' ? '#141114' : '#18191D';
+  rr(ctx, -w / 2, -h / 2, w, h, 34);
+  ctx.fill();
+  ctx.restore();
+
+  // clip interior
+  ctx.save();
+  rr(ctx, -w / 2, -h / 2, w, h, 34);
   ctx.clip();
 
-  // Browser chrome bar
-  ctx.fillStyle = '#F1F5F9';
-  ctx.fillRect(x, y, w, barH);
-  ctx.fillStyle = '#E2E8F0';
-  ctx.fillRect(x, y + barH - 1, w, 1);
-
-  // Window traffic lights
-  ['#EF4444', '#F59E0B', '#10B981'].forEach((col, i) => {
-    ctx.beginPath();
-    ctx.arc(x + 22 + i * 16, y + barH / 2, 5.2, 0, Math.PI * 2);
-    ctx.fillStyle = col;
-    ctx.fill();
-  });
-
-  if (urlLabel) {
-    const barW = Math.min(w - 116, 540);
-    roundRectPath(ctx, x + 84, y + 8, barW, 26, 7);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
-    ctx.strokeStyle = '#E2E8F0';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.font = fontSpec(500, 13, env);
-    ctx.fillStyle = COLORS.slate;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(urlLabel, x + 98, y + barH / 2 + 0.5);
-  }
-
-  // Content area clip
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(x, y + barH, w, h - barH);
-  ctx.clip();
-
-  if (img && img.naturalWidth) {
-    const contentH = h - barH;
-    // Scale slightly wider to crop out side cream margins so text is larger and crisper
-    const cropZoom = opts.cropZoom || 1.0;
-    const drawW = w * cropZoom;
-    const drawX = x - (drawW - w) / 2;
-    const scale = drawW / img.naturalWidth;
-    const scaledH = img.naturalHeight * scale;
-    const maxScroll = Math.max(0, scaledH - contentH);
-    const sy = maxScroll * scrollFrac;
-    const drawY = y + barH - sy;
-
-    ctx.drawImage(img, drawX, drawY, drawW, scaledH);
-
-    // Animated highlights in image normalized coordinates
-    for (const hl of highlights) {
-      if (!hl || hl.p <= 0.001) continue;
-      const hx = drawX + hl.nx * drawW;
-      const hy = drawY + hl.ny * scaledH;
-      const hw = hl.nw * drawW * hl.p;
-      const hh = hl.nh * scaledH;
+  if (mode === 'opus') {
+    ctx.fillStyle = '#0D0B0E';
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    if (opusImg) {
       ctx.save();
-      ctx.fillStyle = hl.color || 'rgba(225, 29, 72, 0.20)';
-      roundRectPath(ctx, hx, hy, hw, hh, 4);
-      ctx.fill();
-      if (hl.underline) {
-        ctx.fillStyle = hl.underline;
-        ctx.fillRect(hx, hy + hh - 2.5, hw, 2.5);
-      }
+      ctx.globalAlpha = 0.72;
+      coverDraw(ctx, opusImg, -w / 2, -h / 2, w, h, 0.5, 0.58);
       ctx.restore();
     }
+    const grad = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    grad.addColorStop(0, 'rgba(232,86,47,0.22)');
+    grad.addColorStop(0.5, 'rgba(11,11,13,0.35)');
+    grad.addColorStop(1, 'rgba(11,11,13,0.90)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+  } else {
+    ctx.fillStyle = '#1D1E22';
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    // subtle diagonal muted stripes for legacy/dimmed look
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+    ctx.lineWidth = 18;
+    for (let x = -w; x < w * 1.5; x += 56) {
+      ctx.beginPath();
+      ctx.moveTo(x, -h / 2);
+      ctx.lineTo(x - h, h / 2);
+      ctx.stroke();
+    }
   }
-  ctx.restore();
-  ctx.restore();
-}
 
-export function drawTweetCard(ctx, img, cx, cy, maxW, maxH) {
-  if (!img || !img.naturalWidth) return { x: cx, y: cy, w: 0, h: 0 };
-  const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
-  const w = img.naturalWidth * scale;
-  const h = img.naturalHeight * scale;
-  const x = cx - w / 2;
-  const y = cy - h / 2;
-
-  ctx.save();
-  ctx.shadowColor = 'rgba(17, 19, 24, 0.20)';
-  ctx.shadowBlur = 40;
-  ctx.shadowOffsetY = 16;
-  roundRectPath(ctx, x, y, w, h, 22);
-  ctx.fillStyle = '#000000';
-  ctx.fill();
-  ctx.shadowColor = 'transparent';
-  ctx.clip();
-  ctx.drawImage(img, x, y, w, h);
-  ctx.restore();
-
-  ctx.save();
-  roundRectPath(ctx, x, y, w, h, 22);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.restore();
-
-  return { x, y, w, h };
-}
-
-export function drawLockIcon(ctx, cx, cy, size, color = COLORS.crimson, lockedFrac = 1) {
-  ctx.save();
-  ctx.translate(cx, cy);
-  const s = size / 48;
-  ctx.scale(s, s);
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = 4;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-
-  // Shackle (drops into locked position as lockedFrac goes 0 -> 1)
-  const lift = (1 - lockedFrac) * 7;
-  ctx.beginPath();
-  ctx.arc(0, -8 - lift, 10, Math.PI, 0, false);
-  ctx.lineTo(10, 0 - lift * 0.5);
-  ctx.moveTo(-10, -8 - lift);
-  ctx.lineTo(-10, 0);
-  ctx.stroke();
-
-  // Body
-  roundRectPath(ctx, -16, -2, 32, 24, 6);
-  ctx.fill();
-
-  // Keyhole
-  ctx.fillStyle = '#FFFFFF';
-  ctx.beginPath();
-  ctx.arc(0, 8, 3.2, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillRect(-1.4, 9, 2.8, 6);
-  ctx.restore();
-}
-
-export function drawShieldBlockIcon(ctx, cx, cy, size, color = COLORS.crimson) {
-  ctx.save();
-  ctx.translate(cx, cy);
-  const r = size / 2;
-  ctx.beginPath();
-  ctx.arc(0, 0, r, 0, Math.PI * 2);
-  ctx.fillStyle = COLORS.crimsonSoft;
-  ctx.fill();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 3.2;
-  ctx.stroke();
-
-  // Slash / X
-  const d = r * 0.44;
-  ctx.beginPath();
-  ctx.moveTo(-d, -d);
-  ctx.lineTo(d, d);
-  ctx.moveTo(d, -d);
-  ctx.lineTo(-d, d);
-  ctx.lineCap = 'round';
-  ctx.stroke();
-  ctx.restore();
-}
-
-export function drawCubicBezierProgress(ctx, p0, p1, p2, p3, frac, steps = 40) {
-  if (frac <= 0) return;
-  const maxI = Math.max(1, Math.floor(steps * frac));
-  ctx.beginPath();
-  ctx.moveTo(p0.x, p0.y);
-  for (let i = 1; i <= maxI; i++) {
-    const u = (i / steps);
-    const inv = 1 - u;
-    const x = inv * inv * inv * p0.x + 3 * inv * inv * u * p1.x + 3 * inv * u * u * p2.x + u * u * u * p3.x;
-    const y = inv * inv * inv * p0.y + 3 * inv * inv * u * p1.y + 3 * inv * u * u * p2.y + u * u * u * p3.y;
-    ctx.lineTo(x, y);
+  // Claude real emblem
+  if (claudeLogo) {
+    drawTintedLogo(
+      ctx,
+      mode === 'opus' ? 'claude-opus-card' : 'claude-old-card',
+      claudeLogo,
+      -w / 2 + 95,
+      -h / 2 + 95,
+      86,
+      mode === 'opus' ? '#E8562F' : '#6A6C73',
+      mode === 'opus' ? 1 : 0.75
+    );
   }
+
+  // status pill top-right (>= 44px text!)
+  const pillText = mode === 'opus' ? 'FRONTIER' : 'FALLBACK';
+  ctx.font = f.heavy(44, 800);
+  const pw = ctx.measureText(pillText).width + 52;
+  ctx.fillStyle = mode === 'opus' ? 'rgba(232,86,47,0.24)' : 'rgba(255,255,255,0.08)';
+  rr(ctx, w / 2 - pw - 42, -h / 2 + 54, pw, 72, 36);
+  ctx.fill();
+  ctx.fillStyle = mode === 'opus' ? V2.rust : '#9A9B9F';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(pillText, w / 2 - pw / 2 - 42, -h / 2 + 91);
+
+  // Main title & subtitle
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = mode === 'opus' ? V2.cream : '#A2A3A8';
+  ctx.font = f.heavy(92, 900);
+  ctx.fillText(title, -w / 2 + 56, h / 2 - 148);
+
+  ctx.fillStyle = mode === 'opus' ? '#F2A388' : '#77787E';
+  ctx.font = f.serif(56, true);
+  ctx.fillText(subtitle, -w / 2 + 58, h / 2 - 64);
+
+  ctx.restore();
+
+  // crisp luminous border
+  ctx.strokeStyle = mode === 'opus' ? 'rgba(232,86,47,0.88)' : 'rgba(255,255,255,0.16)';
+  ctx.lineWidth = mode === 'opus' ? 5 : 3;
+  rr(ctx, -w / 2, -h / 2, w, h, 34);
   ctx.stroke();
+
+  ctx.restore();
 }
 
-export function sampleCubicBezier(p0, p1, p2, p3, u) {
-  const inv = 1 - u;
-  return {
-    x: inv * inv * inv * p0.x + 3 * inv * inv * u * p1.x + 3 * inv * u * u * p2.x + u * u * u * p3.x,
-    y: inv * inv * inv * p0.y + 3 * inv * inv * u * p1.y + 3 * inv * u * u * p2.y + u * u * u * p3.y,
-  };
+// Impact flash ring for big slams
+export function drawImpactRing(ctx, cx, cy, age, maxR = 650, color = V2.rust) {
+  if (age < 0 || age > 0.55) return;
+  const p = easeOutCubic(clamp(age / 0.55));
+  ctx.save();
+  ctx.globalAlpha = (1 - p) * 0.52;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = (1 - p) * 18 + 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 40 + p * maxR, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
 }

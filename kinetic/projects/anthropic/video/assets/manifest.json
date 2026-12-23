@@ -146,5 +146,17 @@
         "h": 30
       }
     ]
+  },
+  {
+    "path": "/assets/article-www-anthropic-com-28b61b.png",
+    "width": 2560,
+    "height": 1800,
+    "kind": "article",
+    "subject": null,
+    "caption": "block",
+    "sourceId": "s1",
+    "sourceUrl": "https://www.anthropic.com/news/expanding-our-safeguards-on-ai-research",
+    "headline": "",
+    "highlight": []
   }
 ]
